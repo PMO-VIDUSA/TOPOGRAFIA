@@ -1,0 +1,1105 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Incidencias Topografía — VIDUSA</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<style>
+/* ═══════════════════════════════════════════════
+   VIDUSA PMO DESIGN SYSTEM (clonado de BD 8D)
+═══════════════════════════════════════════════ */
+:root {
+  --bg:           #E9F2E7;
+  --bg2:          #DCE9DA;
+  --card-solid:   #E6EFE4;
+  --card:         rgba(255,255,255,0.72);
+
+  --primary:      #28534E;
+  --primary-dark: #1A504A;
+  --accent:       #01C84C;
+  --accent-pale:  #98C894;
+  --accent-dim:   rgba(1,200,76,0.12);
+  --primary-dim:  rgba(40,83,78,0.1);
+  --primary-dim2: rgba(40,83,78,0.18);
+
+  --text:   #0F2434;
+  --text2:  #2C4A3E;
+  --muted:  #6A8878;
+
+  --border:  rgba(40,83,78,0.12);
+  --border2: rgba(40,83,78,0.22);
+
+  --thead-bg:  #28534E;
+
+  --ok-bg:   rgba(1,200,76,0.1);
+  --ok-tx:   #016B2A;
+  --warn-bg: rgba(180,110,0,0.1);
+  --warn-tx: #7a4d00;
+  --err-bg:  rgba(185,28,28,0.09);
+  --err-tx:  #991b1b;
+
+  --sidebar: 232px;
+  --nav-h:   56px;
+  --blur:    blur(20px);
+  --blur-sm: blur(12px);
+  --r:    12px;
+  --r-sm: 8px;
+  --t:      all 0.2s cubic-bezier(0.4,0,0.2,1);
+  --t-slow: all 0.35s cubic-bezier(0.4,0,0.2,1);
+
+  --sb-text:        rgba(255,255,255,0.72);
+  --sb-text-hover:  rgba(255,255,255,0.92);
+  --sb-hover-bg:    rgba(255,255,255,0.08);
+  --sb-active-bg:   rgba(255,255,255,0.14);
+}
+
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Inter',system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--text);height:100vh;overflow:hidden;font-size:14px;-webkit-font-smoothing:antialiased}
+body::before{content:'';position:fixed;inset:0;background:radial-gradient(ellipse 70% 50% at 5% 0%,rgba(1,200,76,0.06) 0%,transparent 60%),radial-gradient(ellipse 50% 40% at 95% 100%,rgba(40,83,78,0.08) 0%,transparent 55%);pointer-events:none;z-index:0}
+a{color:var(--primary);text-decoration:none}
+
+::-webkit-scrollbar{width:5px;height:5px}
+::-webkit-scrollbar-track{background:transparent}
+::-webkit-scrollbar-thumb{background:rgba(40,83,78,0.18);border-radius:4px}
+::-webkit-scrollbar-thumb:hover{background:rgba(40,83,78,0.32)}
+
+/* ─── LOGIN ─── */
+#login-page{display:flex;align-items:center;justify-content:center;height:100vh;position:relative;z-index:1}
+.login-card{
+  background:rgba(255,255,255,0.9);
+  backdrop-filter:var(--blur);-webkit-backdrop-filter:var(--blur);
+  border:1px solid var(--border2);border-radius:22px;
+  padding:48px 44px;width:440px;
+  box-shadow:0 24px 64px rgba(40,83,78,0.18),0 2px 8px rgba(40,83,78,0.08);
+  animation:loginIn 0.55s cubic-bezier(0.34,1.4,0.64,1) both;
+  position:relative;overflow:hidden
+}
+.login-card::before{content:'';position:absolute;top:0;left:0;right:0;height:4px;background:linear-gradient(90deg,var(--primary-dark),var(--primary),var(--accent),var(--primary));border-radius:22px 22px 0 0}
+@keyframes loginIn{from{opacity:0;transform:translateY(32px) scale(0.95)}to{opacity:1;transform:translateY(0) scale(1)}}
+
+.login-brand{text-align:center;margin-bottom:36px}
+.login-brand .icon{width:60px;height:60px;border-radius:16px;background:linear-gradient(135deg,var(--primary),var(--primary-dark));display:flex;align-items:center;justify-content:center;margin:0 auto 16px;box-shadow:0 8px 24px rgba(40,83,78,0.3)}
+.login-brand .icon i{font-size:26px;color:#fff}
+.login-brand .name{font-size:22px;font-weight:900;color:var(--primary);letter-spacing:1.5px}
+.login-brand .sub{font-size:12px;color:var(--muted);margin-top:6px;letter-spacing:0.2px}
+
+.fgroup{margin-bottom:18px}
+.fgroup label{display:block;font-size:11px;color:var(--text2);margin-bottom:8px;font-weight:700;text-transform:uppercase;letter-spacing:0.6px}
+.fgroup input,.fgroup select,.fgroup textarea{
+  width:100%;background:#fff;border:1px solid var(--border2);
+  border-radius:var(--r-sm);padding:11px 15px;color:var(--text);
+  font-size:14px;font-family:inherit;transition:var(--t);outline:none
+}
+.fgroup input:focus,.fgroup select:focus,.fgroup textarea:focus{border-color:var(--primary);box-shadow:0 0 0 3px var(--primary-dim)}
+.fgroup input::placeholder{color:var(--muted)}
+.fgroup textarea{resize:vertical;min-height:76px}
+.fgroup .hint{font-size:11px;color:var(--muted);margin-top:6px}
+.fgroup.readonly input{background:var(--card-solid);color:var(--text2);cursor:not-allowed}
+
+.role-picker{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.role-opt{border:1px solid var(--border2);border-radius:var(--r-sm);padding:12px 6px;text-align:center;cursor:pointer;transition:var(--t);background:#fff}
+.role-opt i{display:block;font-size:17px;color:var(--muted);margin-bottom:6px}
+.role-opt span{font-size:11px;font-weight:700;color:var(--text2)}
+.role-opt.sel{border-color:var(--primary);background:var(--primary-dim);box-shadow:0 0 0 3px var(--primary-dim)}
+.role-opt.sel i,.role-opt.sel span{color:var(--primary)}
+
+.err-msg{color:var(--err-tx);font-size:12px;margin-top:10px;display:none;padding:10px 13px;background:var(--err-bg);border-radius:var(--r-sm);border:1px solid rgba(185,28,28,0.2)}
+
+/* ─── BUTTONS ─── */
+.btn{display:inline-flex;align-items:center;gap:7px;padding:9px 18px;border-radius:var(--r-sm);border:none;cursor:pointer;font-size:13px;font-weight:600;font-family:inherit;transition:var(--t);white-space:nowrap}
+.btn-primary{background:var(--primary);color:#fff;box-shadow:0 4px 14px rgba(40,83,78,0.28)}
+.btn-primary:hover{background:var(--primary-dark);box-shadow:0 6px 22px rgba(40,83,78,0.38);transform:translateY(-1px)}
+.btn-sec{background:rgba(40,83,78,0.08);color:var(--primary);border:1px solid var(--border2)}
+.btn-sec:hover{background:rgba(40,83,78,0.14)}
+.btn-ok{background:var(--ok-bg);color:var(--ok-tx);border:1px solid rgba(1,200,76,0.25)}
+.btn-ok:hover{background:rgba(1,200,76,0.2)}
+.btn-danger{background:var(--err-bg);color:var(--err-tx);border:1px solid rgba(185,28,28,0.2)}
+.btn-danger:hover{background:rgba(185,28,28,0.16)}
+.btn-warn{background:var(--warn-bg);color:var(--warn-tx);border:1px solid rgba(180,110,0,0.25)}
+.btn-warn:hover{background:rgba(180,110,0,0.18)}
+.btn-full{width:100%;justify-content:center}
+.btn-sm{padding:6px 12px;font-size:12px}
+
+/* ─── APP SHELL ─── */
+#app{display:none;height:100vh;flex-direction:column;position:relative;z-index:1}
+
+.navbar{
+  background:var(--primary);
+  border-bottom:1px solid rgba(0,0,0,0.12);
+  height:var(--nav-h);display:flex;align-items:center;
+  padding:0 20px;gap:14px;flex-shrink:0;z-index:100;position:relative;
+  box-shadow:0 2px 12px rgba(40,83,78,0.3)
+}
+.nb-logo-wrap{width:36px;height:36px;border-radius:8px;background:#fff;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.nb-logo-wrap i{color:var(--primary);font-size:16px}
+.nb-sep{width:1px;height:24px;background:rgba(255,255,255,0.2);flex-shrink:0}
+.nb-title{font-size:15px;font-weight:700;color:rgba(255,255,255,0.92);letter-spacing:1px}
+.nb-title span{color:rgba(255,255,255,0.55);font-weight:400;font-size:12px;margin-left:7px;letter-spacing:0.3px}
+.nb-spacer{flex:1}
+
+.ubadge{display:flex;align-items:center;gap:9px;background:rgba(255,255,255,0.1);border:1px solid rgba(255,255,255,0.18);border-radius:var(--r-sm);padding:6px 13px}
+.ubadge .uname{font-size:13px;font-weight:600;color:rgba(255,255,255,0.92)}
+.ubadge i{color:rgba(255,255,255,0.6)}
+
+.rbadge{font-size:10px;padding:2px 8px;border-radius:4px;font-weight:700;text-transform:uppercase;letter-spacing:0.3px}
+.r-admin{background:rgba(1,200,76,0.2);color:#01C84C;border:1px solid rgba(1,200,76,0.3)}
+.r-topografo{background:rgba(152,200,148,0.2);color:#98C894;border:1px solid rgba(152,200,148,0.3)}
+.r-obra{background:rgba(255,255,255,0.15);color:rgba(255,255,255,0.85);border:1px solid rgba(255,255,255,0.18)}
+
+.btn-logout{background:rgba(255,255,255,0.1);color:rgba(255,255,255,0.88);border:1px solid rgba(255,255,255,0.18);padding:6px 13px;font-size:12px}
+.btn-logout:hover{background:rgba(255,255,255,0.2)}
+
+.app-body{display:flex;flex:1;overflow:hidden}
+
+.sidebar{
+  width:var(--sidebar);
+  background:var(--primary-dark);
+  border-right:1px solid rgba(0,0,0,0.1);
+  display:flex;flex-direction:column;
+  padding:14px 0;flex-shrink:0;
+  overflow:hidden;position:relative;z-index:50;
+  box-shadow:2px 0 8px rgba(0,0,0,0.1)
+}
+.sidebar-divider{height:1px;background:rgba(255,255,255,0.1);margin:8px 16px}
+.sitem{
+  display:flex;align-items:center;gap:12px;
+  padding:11px 18px 11px 20px;cursor:pointer;
+  color:var(--sb-text);font-size:13px;font-weight:500;
+  transition:var(--t);border-left:3px solid transparent;
+  margin:1px 8px 1px 0;border-radius:0 var(--r-sm) var(--r-sm) 0;
+  white-space:nowrap
+}
+.sitem:hover{background:var(--sb-hover-bg);color:var(--sb-text-hover)}
+.sitem.active{background:var(--sb-active-bg);color:#fff;border-left-color:var(--accent)}
+.sitem.active i{color:var(--accent)}
+.sitem i{width:16px;text-align:center;flex-shrink:0;color:var(--sb-text)}
+.role-hide{display:none !important}
+
+.main{flex:1;overflow-y:auto;padding:24px}
+.page{display:none}
+.page.active{display:block;animation:pageIn 0.22s ease}
+@keyframes pageIn{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:translateY(0)}}
+
+/* ─── KPI CARDS ─── */
+.kpi-row{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;margin-bottom:24px}
+.kpi{
+  background:rgba(255,255,255,0.85);
+  backdrop-filter:var(--blur-sm);-webkit-backdrop-filter:var(--blur-sm);
+  border:1px solid var(--border);
+  border-radius:var(--r);padding:18px 20px;
+  position:relative;overflow:hidden;transition:var(--t-slow);
+  box-shadow:0 2px 10px rgba(40,83,78,0.08)
+}
+.kpi::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;border-radius:var(--r) var(--r) 0 0}
+.kpi-total::before{background:linear-gradient(90deg,var(--primary),#3a7068)}
+.kpi-pend::before{background:linear-gradient(90deg,#c99b2b,#e8b73c)}
+.kpi-proc::before{background:linear-gradient(90deg,var(--accent-pale),#b8dcb4)}
+.kpi-venc::before{background:linear-gradient(90deg,#b91c1c,#e14b4b)}
+.kpi-res::before{background:linear-gradient(90deg,var(--accent),#05e55a)}
+.kpi:hover{transform:translateY(-3px);box-shadow:0 10px 30px rgba(40,83,78,0.14)}
+.kpi .klabel{font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:1px;margin-bottom:8px;font-weight:700}
+.kpi .kval{font-size:32px;font-weight:900;line-height:1;letter-spacing:-1px}
+.kpi-total .kval{color:var(--primary)}
+.kpi-pend .kval{color:#a97a1a}
+.kpi-proc .kval{color:#4a7d3f}
+.kpi-venc .kval{color:#b91c1c}
+.kpi-res .kval{color:var(--ok-tx)}
+
+.sec-hdr{display:flex;align-items:center;gap:12px;margin-bottom:16px;flex-wrap:wrap}
+.sec-title{font-size:18px;font-weight:700;color:var(--text);letter-spacing:-0.3px}
+.sec-title i{color:var(--primary);margin-right:8px}
+
+.search-wrap{display:flex;align-items:center;gap:8px;background:rgba(255,255,255,0.8);border:1px solid var(--border2);border-radius:var(--r-sm);padding:8px 14px;flex:1;max-width:320px}
+.search-wrap input{background:none;border:none;outline:none;color:var(--text);font-size:13px;width:100%;font-family:inherit}
+.search-wrap i{color:var(--muted);font-size:13px}
+
+.filter-sel{background:#fff;border:1px solid var(--border2);border-radius:var(--r-sm);padding:8px 12px;font-size:12px;color:var(--text2);font-family:inherit;outline:none}
+
+/* ─── TABLE ─── */
+.table-wrap{background:#fff;border:1px solid var(--border);border-radius:var(--r);overflow:hidden;box-shadow:0 2px 12px rgba(40,83,78,0.08)}
+.table-scroll{overflow:auto;max-height:calc(100vh - 300px)}
+table{border-collapse:collapse;width:max-content;min-width:100%}
+thead th{background:var(--thead-bg);color:rgba(255,255,255,0.92);padding:11px 14px;text-align:left;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.5px;white-space:nowrap;position:sticky;top:0;z-index:10}
+tbody td{padding:10px 14px;font-size:12px;border-bottom:1px solid rgba(40,83,78,0.06);white-space:nowrap;max-width:220px;overflow:hidden;text-overflow:ellipsis;color:var(--text)}
+tbody tr:hover td{background:rgba(40,83,78,0.04)}
+.empty-row td{text-align:center;color:var(--muted);padding:40px;font-style:italic}
+
+.badge{font-size:10px;padding:3px 9px;border-radius:20px;font-weight:700;text-transform:uppercase;letter-spacing:0.3px;white-space:nowrap}
+.b-pendiente{background:var(--warn-bg);color:var(--warn-tx)}
+.b-proceso{background:rgba(40,83,78,0.12);color:var(--primary)}
+.b-resuelta{background:var(--ok-bg);color:var(--ok-tx)}
+.b-cancelada{background:rgba(100,100,100,0.12);color:#555}
+
+.dl-badge{font-size:11px;font-weight:700;padding:3px 9px;border-radius:6px}
+.dl-ok{background:var(--ok-bg);color:var(--ok-tx)}
+.dl-soon{background:var(--warn-bg);color:var(--warn-tx)}
+.dl-over{background:var(--err-bg);color:var(--err-tx)}
+
+.actions-cell{display:flex;gap:6px}
+
+/* ─── FORM CARD ─── */
+.form-card{background:#fff;border:1px solid var(--border);border-radius:var(--r);padding:28px;max-width:820px;box-shadow:0 2px 12px rgba(40,83,78,0.08)}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 20px}
+.form-grid .full{grid-column:1/-1}
+.form-foot{display:flex;justify-content:flex-end;gap:10px;margin-top:8px;padding-top:20px;border-top:1px solid var(--border)}
+.tp-toggle{display:flex;gap:10px}
+.tp-opt{flex:1;border:1px solid var(--border2);border-radius:var(--r-sm);padding:11px;text-align:center;cursor:pointer;font-size:13px;font-weight:600;color:var(--text2);transition:var(--t)}
+.tp-opt.sel{background:var(--primary);color:#fff;border-color:var(--primary)}
+
+.deadline-box{display:flex;align-items:center;gap:10px;background:var(--primary-dim);border:1px solid var(--border2);border-radius:var(--r-sm);padding:12px 15px;margin-top:4px}
+.deadline-box i{color:var(--primary);font-size:15px}
+.deadline-box .dtxt{font-size:12px;color:var(--text2)}
+.deadline-box .dtxt b{color:var(--primary)}
+
+.toast{position:fixed;bottom:24px;right:24px;background:var(--primary);color:#fff;padding:13px 20px;border-radius:var(--r-sm);font-size:13px;font-weight:600;box-shadow:0 8px 24px rgba(40,83,78,0.35);z-index:1000;display:flex;align-items:center;gap:10px;animation:toastIn 0.3s ease}
+.toast.er{background:#991b1b}
+@keyframes toastIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+
+/* ─── MODAL DETALLE ─── */
+.modal-overlay{display:none;position:fixed;inset:0;background:rgba(15,36,52,0.5);backdrop-filter:blur(3px);z-index:2000;align-items:center;justify-content:center;padding:20px}
+.modal-overlay.open{display:flex}
+.modal-card{background:#fff;border-radius:var(--r);width:600px;max-width:100%;max-height:86vh;display:flex;flex-direction:column;box-shadow:0 24px 64px rgba(0,0,0,0.3);animation:loginIn 0.3s cubic-bezier(0.34,1.4,0.64,1) both}
+.modal-hdr{display:flex;align-items:center;justify-content:space-between;padding:18px 22px;border-bottom:1px solid var(--border);flex-shrink:0}
+.modal-title{font-size:16px;font-weight:800;color:var(--primary)}
+.modal-close{width:30px;height:30px;border-radius:7px;border:none;background:rgba(40,83,78,0.08);color:var(--text2);cursor:pointer;font-size:14px}
+.modal-close:hover{background:rgba(40,83,78,0.16)}
+.modal-body{padding:22px;overflow-y:auto}
+.det-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px 20px;margin-bottom:18px}
+.det-item{}
+.det-item.full{grid-column:1/-1}
+.det-item .dlabel{font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:0.6px;font-weight:700;margin-bottom:4px}
+.det-item .dval{font-size:13px;color:var(--text);line-height:1.5;white-space:pre-wrap;word-break:break-word}
+.det-item .dval.empty{color:var(--muted);font-style:italic}
+
+@media(max-width:900px){.form-grid{grid-template-columns:1fr}.kpi-row{grid-template-columns:repeat(2,1fr)}}
+</style>
+</head>
+<body>
+
+<!-- ═══════════ LOGIN ═══════════ -->
+<div id="login-page">
+  <div class="login-card">
+    <div class="login-brand">
+      <div class="icon"><i class="fas fa-drafting-compass"></i></div>
+      <div class="name">TOPOGRAFÍA</div>
+      <div class="sub">Control de incidencias — VIDUSA</div>
+    </div>
+
+    <!-- vista: iniciar sesión -->
+    <div id="login-view">
+      <div class="fgroup">
+        <label>Correo electrónico</label>
+        <input type="email" id="li-user" placeholder="nombre@vidusa.com" autocomplete="username">
+      </div>
+      <div class="fgroup">
+        <label>Contraseña</label>
+        <input type="password" id="li-pass" placeholder="••••••••" autocomplete="current-password" onkeydown="if(event.key==='Enter')doLogin()">
+      </div>
+      <button class="btn btn-primary btn-full" onclick="doLogin()"><i class="fas fa-arrow-right-to-bracket"></i> Entrar</button>
+      <div class="err-msg" id="li-err">Correo o contraseña incorrectos.</div>
+      <p style="font-size:12px;color:var(--muted);text-align:center;margin-top:18px">
+        ¿No tienes cuenta? <a href="#" onclick="mostrarRegistro();return false">Crear cuenta</a>
+      </p>
+    </div>
+
+    <!-- vista: crear cuenta (autoservicio, solo Topógrafo / Obra) -->
+    <div id="register-view" style="display:none">
+      <div class="fgroup">
+        <label>Nombre completo</label>
+        <input type="text" id="rg-nombre" placeholder="Ej. Juan Pérez">
+      </div>
+      <div class="fgroup">
+        <label>Correo VIDUSA</label>
+        <input type="email" id="rg-correo" placeholder="nombre@vidusa.com" autocomplete="username">
+      </div>
+      <div class="fgroup">
+        <label>Rol</label>
+        <select id="rg-role">
+          <option value="obra">Obra (crea incidencias)</option>
+          <option value="topografo">Topógrafo (atiende incidencias)</option>
+        </select>
+      </div>
+      <div class="fgroup">
+        <label>Contraseña</label>
+        <input type="password" id="rg-pass" placeholder="••••••••" autocomplete="new-password">
+      </div>
+      <button class="btn btn-primary btn-full" onclick="crearCuentaPropia()"><i class="fas fa-user-plus"></i> Crear cuenta y entrar</button>
+      <div class="err-msg" id="rg-err">Revisa los datos capturados.</div>
+      <p style="font-size:12px;color:var(--muted);text-align:center;margin-top:18px">
+        ¿Ya tienes cuenta? <a href="#" onclick="mostrarLogin();return false">Iniciar sesión</a>
+      </p>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════ APP ═══════════ -->
+<div id="app">
+  <div class="navbar">
+    <div class="nb-logo-wrap"><i class="fas fa-drafting-compass"></i></div>
+    <div class="nb-sep"></div>
+    <div class="nb-title">TOPOGRAFÍA <span>Control de incidencias</span></div>
+    <div class="nb-spacer"></div>
+    <div class="ubadge">
+      <i class="fas fa-user"></i>
+      <span class="uname" id="nb-uname"></span>
+      <span class="rbadge" id="nb-role"></span>
+    </div>
+    <button class="btn btn-logout" onclick="doLogout()"><i class="fas fa-right-from-bracket"></i> Salir</button>
+  </div>
+
+  <div class="app-body">
+    <div class="sidebar">
+      <div class="sitem active" data-page="dashboard" onclick="nav('dashboard')"><i class="fas fa-gauge-high"></i> Dashboard</div>
+      <div class="sitem role-hide" data-page="nueva" data-roles="obra" onclick="cancelarEdicion();nav('nueva')"><i class="fas fa-plus-circle"></i> Nueva incidencia</div>
+      <div class="sitem role-hide" data-page="mias" data-roles="obra" onclick="nav('mias')"><i class="fas fa-list-check"></i> Mis incidencias</div>
+      <div class="sitem role-hide" data-page="cola" data-roles="topografo" onclick="nav('cola')"><i class="fas fa-inbox"></i> Incidencias asignadas</div>
+      <div class="sitem role-hide" data-page="todas" data-roles="admin" onclick="nav('todas')"><i class="fas fa-table-list"></i> Todas las incidencias</div>
+      <div class="sidebar-divider"></div>
+      <div class="sitem role-hide" data-page="usuarios" data-roles="admin" onclick="nav('usuarios')"><i class="fas fa-users-cog"></i> Usuarios</div>
+      <div class="sitem role-hide" data-page="movimientos" data-roles="admin" onclick="nav('movimientos')"><i class="fas fa-clock-rotate-left"></i> Movimientos</div>
+    </div>
+
+    <div class="main">
+      <!-- DASHBOARD -->
+      <div class="page active" id="page-dashboard">
+        <div class="sec-hdr"><div class="sec-title"><i class="fas fa-gauge-high"></i>Dashboard</div></div>
+        <div class="kpi-row">
+          <div class="kpi kpi-total"><div class="klabel">Total</div><div class="kval" id="k-total">0</div></div>
+          <div class="kpi kpi-pend"><div class="klabel">Pendientes</div><div class="kval" id="k-pend">0</div></div>
+          <div class="kpi kpi-proc"><div class="klabel">En proceso</div><div class="kval" id="k-proc">0</div></div>
+          <div class="kpi kpi-venc"><div class="klabel">Vencidas</div><div class="kval" id="k-venc">0</div></div>
+          <div class="kpi kpi-res"><div class="klabel">Resueltas</div><div class="kval" id="k-res">0</div></div>
+        </div>
+        <div class="sec-hdr">
+          <div class="search-wrap"><i class="fas fa-search"></i><input type="text" id="dash-search" placeholder="Buscar folio, fraccionamiento, calle..." oninput="renderDash()"></div>
+          <select class="filter-sel" id="dash-filter-status" onchange="renderDash()">
+            <option value="">Todos los estatus</option>
+            <option value="Pendiente">Pendiente</option>
+            <option value="En proceso">En proceso</option>
+            <option value="Resuelta">Resuelta</option>
+            <option value="Cancelada">Cancelada</option>
+          </select>
+        </div>
+        <div class="table-wrap"><div class="table-scroll">
+          <table><thead><tr>
+            <th>Folio</th><th>Fraccionamiento</th><th>Tipo</th><th>Manzana</th><th>Calle</th>
+            <th>Solicitante</th><th>Creación</th><th>Fecha límite</th><th>Estatus</th><th>Acciones</th>
+          </tr></thead><tbody id="dash-tbody"></tbody></table>
+        </div></div>
+      </div>
+
+      <!-- NUEVA INCIDENCIA (Obra) -->
+      <div class="page" id="page-nueva">
+        <div class="sec-hdr"><div class="sec-title" id="nueva-titulo"><i class="fas fa-plus-circle"></i>Nueva incidencia</div></div>
+        <div class="form-card">
+          <div class="form-grid">
+            <div class="fgroup">
+              <label>Fraccionamiento</label>
+              <select id="f-fraccionamiento">
+                <option value="">Selecciona...</option>
+              </select>
+            </div>
+            <div class="fgroup">
+              <label>Tipo de proyecto</label>
+              <div class="tp-toggle">
+                <div class="tp-opt sel" data-tp="Urbanización" onclick="pickTipo('Urbanización')">Urbanización</div>
+                <div class="tp-opt" data-tp="Vivienda" onclick="pickTipo('Vivienda')">Vivienda</div>
+              </div>
+            </div>
+            <div class="fgroup">
+              <label>Manzana</label>
+              <input type="text" id="f-manzana" placeholder="Ej. 12">
+            </div>
+            <div class="fgroup">
+              <label>Cajón (metros lineales)</label>
+              <input type="number" id="f-cajon" placeholder="Ej. 45" min="0" step="0.1">
+            </div>
+            <div class="fgroup">
+              <label>Calle</label>
+              <input type="text" id="f-calle" placeholder="Ej. Av. Palmanova">
+            </div>
+            <div class="fgroup">
+              <label>Solicitante</label>
+              <input type="text" id="f-solicitante" readonly>
+            </div>
+            <div class="fgroup full">
+              <label>Descripción de solicitud</label>
+              <textarea id="f-desc-solicitud" placeholder="¿Qué se necesita que topografía revise/trace?"></textarea>
+            </div>
+            <div class="fgroup full">
+              <label>Descripción de actividad</label>
+              <textarea id="f-desc-actividad" placeholder="Actividad específica a realizar en campo"></textarea>
+            </div>
+            <div class="fgroup full">
+              <label>Comentarios</label>
+              <textarea id="f-comentarios" placeholder="Comentarios adicionales (opcional)"></textarea>
+            </div>
+            <div class="fgroup full">
+              <label>Motivo de cancelación <span style="text-transform:none;font-weight:400">(solo si aplica)</span></label>
+              <input type="text" id="f-motivo-cancelacion" placeholder="Dejar en blanco al crear la solicitud">
+            </div>
+            <div class="fgroup full readonly">
+              <label>Fecha de creación</label>
+              <input type="text" id="f-fecha-creacion" readonly>
+              <div class="deadline-box">
+                <i class="fas fa-hourglass-half"></i>
+                <div class="dtxt">Fecha límite de atención (máx. 7 días): <b id="f-fecha-limite">—</b></div>
+              </div>
+            </div>
+          </div>
+          <div class="form-foot">
+            <button class="btn btn-sec" id="btn-cancelar-edicion" style="display:none" onclick="cancelarEdicion()">Cancelar edición</button>
+            <button class="btn btn-sec" onclick="limpiarForm()">Limpiar</button>
+            <button class="btn btn-primary" id="btn-guardar-incidencia" onclick="guardarIncidencia()"><i class="fas fa-paper-plane"></i> Enviar incidencia</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- MIS INCIDENCIAS (Obra) -->
+      <div class="page" id="page-mias">
+        <div class="sec-hdr"><div class="sec-title"><i class="fas fa-list-check"></i>Mis incidencias</div></div>
+        <div class="table-wrap"><div class="table-scroll">
+          <table><thead><tr>
+            <th>Folio</th><th>Fraccionamiento</th><th>Tipo</th><th>Manzana</th><th>Calle</th>
+            <th>Creación</th><th>Fecha límite</th><th>Estatus</th><th>Acciones</th>
+          </tr></thead><tbody id="mias-tbody"></tbody></table>
+        </div></div>
+      </div>
+
+      <!-- COLA TOPOGRAFO -->
+      <div class="page" id="page-cola">
+        <div class="sec-hdr"><div class="sec-title"><i class="fas fa-inbox"></i>Incidencias asignadas</div></div>
+        <div class="kpi-row" style="grid-template-columns:repeat(3,1fr)">
+          <div class="kpi kpi-pend"><div class="klabel">Pendientes</div><div class="kval" id="kc-pend">0</div></div>
+          <div class="kpi kpi-proc"><div class="klabel">En proceso</div><div class="kval" id="kc-proc">0</div></div>
+          <div class="kpi kpi-venc"><div class="klabel">Vencidas</div><div class="kval" id="kc-venc">0</div></div>
+        </div>
+        <div class="table-wrap"><div class="table-scroll">
+          <table><thead><tr>
+            <th>Folio</th><th>Fraccionamiento</th><th>Tipo</th><th>Manzana</th><th>Calle</th><th>Cajón (ml)</th>
+            <th>Solicitante</th><th>Fecha límite</th><th>Estatus</th><th>Acciones</th>
+          </tr></thead><tbody id="cola-tbody"></tbody></table>
+        </div></div>
+      </div>
+
+      <!-- TODAS (Admin) -->
+      <div class="page" id="page-todas">
+        <div class="sec-hdr"><div class="sec-title"><i class="fas fa-table-list"></i>Todas las incidencias</div></div>
+        <div class="sec-hdr">
+          <div class="search-wrap"><i class="fas fa-search"></i><input type="text" id="todas-search" placeholder="Buscar..." oninput="renderTodas()"></div>
+          <select class="filter-sel" id="todas-filter-frac" onchange="renderTodas()"><option value="">Todos los fraccionamientos</option></select>
+          <select class="filter-sel" id="todas-filter-status" onchange="renderTodas()">
+            <option value="">Todos los estatus</option>
+            <option value="Pendiente">Pendiente</option>
+            <option value="En proceso">En proceso</option>
+            <option value="Resuelta">Resuelta</option>
+            <option value="Cancelada">Cancelada</option>
+          </select>
+        </div>
+        <div class="table-wrap"><div class="table-scroll">
+          <table><thead><tr>
+            <th>Folio</th><th>Fraccionamiento</th><th>Tipo</th><th>Manzana</th><th>Calle</th><th>Cajón (ml)</th>
+            <th>Solicitante</th><th>Creación</th><th>Fecha límite</th><th>Estatus</th><th>Acciones</th>
+          </tr></thead><tbody id="todas-tbody"></tbody></table>
+        </div></div>
+      </div>
+
+      <!-- USUARIOS (Admin) -->
+      <div class="page" id="page-usuarios">
+        <div class="sec-hdr"><div class="sec-title"><i class="fas fa-users-cog"></i>Usuarios y permisos</div></div>
+        <div class="form-card" style="max-width:640px;margin-bottom:24px">
+          <div class="form-grid">
+            <div class="fgroup"><label>Nombre completo</label><input type="text" id="nu-nombre" placeholder="Ej. Juan Pérez"></div>
+            <div class="fgroup"><label>Correo electrónico</label><input type="email" id="nu-user" placeholder="nombre@vidusa.com"></div>
+            <div class="fgroup"><label>Contraseña</label><input type="password" id="nu-pass" placeholder="••••••••"></div>
+            <div class="fgroup">
+              <label>Rol / permisos</label>
+              <select id="nu-role">
+                <option value="obra">Obra (crea incidencias)</option>
+                <option value="topografo">Topógrafo (atiende incidencias)</option>
+                <option value="admin">Admin (control total)</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-foot">
+            <button class="btn btn-primary" onclick="crearUsuario()"><i class="fas fa-user-plus"></i> Crear usuario</button>
+          </div>
+        </div>
+        <div class="table-wrap"><div class="table-scroll">
+          <table><thead><tr><th>Nombre</th><th>Correo</th><th>Rol</th><th>Acciones</th></tr></thead>
+          <tbody id="usuarios-tbody"></tbody></table>
+        </div></div>
+      </div>
+
+      <!-- MOVIMIENTOS (Admin) -->
+      <div class="page" id="page-movimientos">
+        <div class="sec-hdr"><div class="sec-title"><i class="fas fa-clock-rotate-left"></i>Registro de movimientos</div></div>
+        <p style="font-size:12px;color:var(--muted);margin-bottom:14px">Historial de modificaciones hechas por Obra sobre incidencias ya creadas. Visible solo para Admin.</p>
+        <div class="sec-hdr">
+          <div class="search-wrap"><i class="fas fa-search"></i><input type="text" id="mov-search" placeholder="Buscar por folio o usuario..." oninput="renderMovimientos()"></div>
+        </div>
+        <div class="table-wrap"><div class="table-scroll">
+          <table><thead><tr>
+            <th>Fecha</th><th>Folio</th><th>Usuario</th><th>Campo modificado</th><th>Valor anterior</th><th>Valor nuevo</th>
+          </tr></thead><tbody id="movimientos-tbody"></tbody></table>
+        </div></div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════ MODAL DETALLE INCIDENCIA ═══════════ -->
+<div id="detalle-overlay" class="modal-overlay" onclick="if(event.target===this)cerrarDetalle()">
+  <div class="modal-card">
+    <div class="modal-hdr">
+      <div class="modal-title" id="det-titulo">Detalle de incidencia</div>
+      <button class="modal-close" onclick="cerrarDetalle()"><i class="fas fa-xmark"></i></button>
+    </div>
+    <div class="modal-body" id="det-body"></div>
+  </div>
+</div>
+
+<script>
+const FRACCIONAMIENTOS = ["ADARA","ALCAZAR","ALTAVIA","AMIRA","FUENTES DE JUAREZ","LOS LINOS","MAGNOLIAS","PALMANOVA","PILARES ANTARES","PORTALES DE LINCOLN","PORTO ALEGRE","PORTO BELO","PRIVADA ALBERTA (CANADA)","PUERTA JARDIN","PUERTA ORIENTE","RINCONADA PARAISO","SAN GABRIEL","SAN MANUEL","SOLANA","UNIVERSIDAD GARCIA","VALLE REAL 2","VILLA DE PALMANOVA","VISTAS DEL PARQUE"];
+const DEADLINE_DIAS = 7;
+
+let CU = null;       // usuario actual {username, nombre, role}
+let selTipo = 'Urbanización';
+let editingId = null; // id de la incidencia que se está editando (Obra), null = alta nueva
+
+const CAMPOS_EDITABLES = [
+  { key:'fraccionamiento', label:'Fraccionamiento', input:'f-fraccionamiento' },
+  { key:'tipoProyecto',    label:'Tipo de proyecto', input:null },
+  { key:'manzana',         label:'Manzana',          input:'f-manzana' },
+  { key:'cajon',           label:'Cajón (ml)',       input:'f-cajon' },
+  { key:'calle',           label:'Calle',            input:'f-calle' },
+  { key:'descSolicitud',   label:'Descripción de solicitud', input:'f-desc-solicitud' },
+  { key:'descActividad',   label:'Descripción de actividad', input:'f-desc-actividad' },
+  { key:'comentarios',     label:'Comentarios',      input:'f-comentarios' },
+  { key:'motivoCancelacion', label:'Motivo de cancelación', input:'f-motivo-cancelacion' }
+];
+
+function loadUsers(){
+  let users;
+  try { users = JSON.parse(localStorage.getItem('topo_users') || 'null'); }
+  catch(e){ users = null; }
+  if(!users || !users.length){
+    users = [{ username:'admin@vidusa.com', password:'admin123', nombre:'Administrador', role:'admin' }];
+    saveUsers(users);
+  }
+  return users;
+}
+function saveUsers(users){ localStorage.setItem('topo_users', JSON.stringify(users)); }
+
+function esCorreoVidusa(correo){
+  return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(correo) && correo.toLowerCase().includes('@vidusa');
+}
+
+function mostrarRegistro(){
+  document.getElementById('login-view').style.display='none';
+  document.getElementById('register-view').style.display='block';
+}
+function mostrarLogin(){
+  document.getElementById('register-view').style.display='none';
+  document.getElementById('login-view').style.display='block';
+}
+
+function crearCuentaPropia(){
+  const nombre = document.getElementById('rg-nombre').value.trim();
+  const correo = document.getElementById('rg-correo').value.trim();
+  const role = document.getElementById('rg-role').value; // solo obra | topografo (fijo en el <select>)
+  const password = document.getElementById('rg-pass').value;
+  const err = document.getElementById('rg-err');
+
+  if(!nombre || !correo || !password){
+    err.textContent = 'Completa nombre, correo y contraseña.'; err.style.display='block'; return;
+  }
+  if(!esCorreoVidusa(correo)){
+    err.textContent = 'Usa tu correo institucional VIDUSA (@vidusa...).'; err.style.display='block'; return;
+  }
+  const users = loadUsers();
+  if(users.some(u=>u.username.toLowerCase()===correo.toLowerCase())){
+    err.textContent = 'Ya existe una cuenta con ese correo.'; err.style.display='block'; return;
+  }
+  err.style.display='none';
+
+  const nuevo = { username:correo, password, nombre, role };
+  users.push(nuevo);
+  saveUsers(users);
+
+  CU = { username:nuevo.username, nombre:nuevo.nombre, role:nuevo.role };
+  localStorage.setItem('topo_sess', JSON.stringify(CU));
+  enterApp();
+}
+
+function doLogin(){
+  const username = document.getElementById('li-user').value.trim();
+  const password = document.getElementById('li-pass').value;
+  const err = document.getElementById('li-err');
+  const users = loadUsers();
+  const u = users.find(x=>x.username.toLowerCase()===username.toLowerCase() && x.password===password);
+  if(!u){ err.style.display='block'; return; }
+  err.style.display='none';
+  CU = { username:u.username, nombre:u.nombre, role:u.role };
+  localStorage.setItem('topo_sess', JSON.stringify(CU));
+  enterApp();
+}
+
+function crearUsuario(){
+  const nombre = document.getElementById('nu-nombre').value.trim();
+  const username = document.getElementById('nu-user').value.trim();
+  const password = document.getElementById('nu-pass').value;
+  const role = document.getElementById('nu-role').value;
+  if(!nombre || !username || !password){ toast('Completa nombre, usuario y contraseña', 'er'); return; }
+  const users = loadUsers();
+  if(users.some(u=>u.username.toLowerCase()===username.toLowerCase())){
+    toast('Ese usuario ya existe', 'er'); return;
+  }
+  users.push({ username, password, nombre, role });
+  saveUsers(users);
+  toast('Usuario ' + nombre + ' creado con rol ' + role);
+  ['nu-nombre','nu-user','nu-pass'].forEach(id=>document.getElementById(id).value='');
+  renderUsuarios();
+}
+
+function eliminarUsuario(username){
+  if(username==='admin'){ toast('No puedes eliminar al admin principal', 'er'); return; }
+  const users = loadUsers().filter(u=>u.username!==username);
+  saveUsers(users);
+  toast('Usuario eliminado');
+  renderUsuarios();
+}
+
+function renderUsuarios(){
+  const tb = document.getElementById('usuarios-tbody');
+  if(!tb) return;
+  const users = loadUsers();
+  const roleLabel = {admin:'Admin', topografo:'Topógrafo', obra:'Obra'};
+  tb.innerHTML = users.map(u=>{
+    const del = u.username==='admin' ? '' : '<button class="btn btn-sm btn-danger" onclick="eliminarUsuario(\''+u.username+'\')"><i class="fas fa-trash"></i></button>';
+    return '<tr><td>'+esc(u.nombre)+'</td><td>'+esc(u.username)+'</td><td><span class="rbadge r-'+u.role+'">'+roleLabel[u.role]+'</span></td><td><div class="actions-cell">'+del+'</div></td></tr>';
+  }).join('');
+}
+
+function doLogout(){
+  localStorage.removeItem('topo_sess');
+  CU = null;
+  editingId = null;
+  document.getElementById('app').style.display='none';
+  document.getElementById('login-page').style.display='flex';
+}
+
+function enterApp(){
+  document.getElementById('login-page').style.display='none';
+  document.getElementById('app').style.display='flex';
+  document.getElementById('nb-uname').textContent = CU.nombre;
+  const rb = document.getElementById('nb-role');
+  const roleLabel = {admin:'Admin', topografo:'Topógrafo', obra:'Obra'}[CU.role];
+  rb.textContent = roleLabel;
+  rb.className = 'rbadge r-' + CU.role;
+
+  document.querySelectorAll('.sitem[data-roles]').forEach(el=>{
+    const roles = el.dataset.roles.split(',');
+    el.classList.toggle('role-hide', !roles.includes(CU.role));
+  });
+
+  const defaultPage = CU.role==='obra' ? 'nueva' : CU.role==='topografo' ? 'cola' : 'dashboard';
+  nav(defaultPage);
+
+  if(CU.role==='obra'){
+    document.getElementById('f-solicitante').value = CU.nombre;
+    setFechaCreacion();
+  }
+  renderAll();
+}
+
+function nav(page){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.sitem').forEach(s=>s.classList.remove('active'));
+  const target = document.getElementById('page-'+page);
+  if(target) target.classList.add('active');
+  const item = document.querySelector('.sitem[data-page="'+page+'"]');
+  if(item) item.classList.add('active');
+  renderAll();
+}
+
+function pickTipo(t){
+  selTipo = t;
+  document.querySelectorAll('.tp-opt').forEach(el=>el.classList.toggle('sel', el.dataset.tp===t));
+}
+
+function setFechaCreacion(){
+  const now = new Date();
+  document.getElementById('f-fecha-creacion').value = fmtFecha(now);
+  const limite = new Date(now.getTime());
+  limite.setDate(limite.getDate() + DEADLINE_DIAS);
+  document.getElementById('f-fecha-limite').textContent = fmtFecha(limite);
+}
+
+function fmtFecha(d){
+  return d.toLocaleDateString('es-MX', { day:'2-digit', month:'2-digit', year:'numeric' });
+}
+
+function loadRecs(){
+  try { return JSON.parse(localStorage.getItem('topo_incidencias') || '[]'); }
+  catch(e){ return []; }
+}
+function saveRecs(recs){ localStorage.setItem('topo_incidencias', JSON.stringify(recs)); }
+
+function nextFolio(){
+  const recs = loadRecs();
+  const n = recs.length + 1;
+  return 'TOPO-' + String(n).padStart(4,'0');
+}
+
+function limpiarForm(){
+  ['f-manzana','f-cajon','f-calle','f-desc-solicitud','f-desc-actividad','f-comentarios','f-motivo-cancelacion'].forEach(id=>{
+    document.getElementById(id).value = '';
+  });
+  document.getElementById('f-fraccionamiento').value = '';
+  pickTipo('Urbanización');
+}
+
+function leerFormValues(){
+  return {
+    fraccionamiento: document.getElementById('f-fraccionamiento').value,
+    tipoProyecto: selTipo,
+    manzana: document.getElementById('f-manzana').value.trim(),
+    calle: document.getElementById('f-calle').value.trim(),
+    cajon: document.getElementById('f-cajon').value.trim(),
+    descSolicitud: document.getElementById('f-desc-solicitud').value.trim(),
+    descActividad: document.getElementById('f-desc-actividad').value.trim(),
+    comentarios: document.getElementById('f-comentarios').value.trim(),
+    motivoCancelacion: document.getElementById('f-motivo-cancelacion').value.trim()
+  };
+}
+
+function guardarIncidencia(){
+  const vals = leerFormValues();
+  if(!vals.fraccionamiento || !vals.manzana || !vals.calle || !vals.descSolicitud){
+    toast('Completa al menos: Fraccionamiento, Manzana, Calle y Descripción de solicitud', 'er');
+    return;
+  }
+
+  if(editingId){
+    actualizarIncidencia(editingId, vals);
+    return;
+  }
+
+  const now = new Date();
+  const limite = new Date(now.getTime());
+  limite.setDate(limite.getDate() + DEADLINE_DIAS);
+
+  const rec = Object.assign({
+    id: 'id_' + Date.now(),
+    folio: nextFolio(),
+    solicitante: CU.nombre,
+    fechaCreacionISO: now.toISOString(),
+    fechaLimiteISO: limite.toISOString(),
+    estatus: 'Pendiente',
+    topografoAsignado: ''
+  }, vals);
+
+  const recs = loadRecs();
+  recs.push(rec);
+  saveRecs(recs);
+  toast('Incidencia ' + rec.folio + ' enviada correctamente');
+  limpiarForm();
+  setFechaCreacion();
+  renderAll();
+}
+
+function actualizarIncidencia(id, vals){
+  const recs = loadRecs();
+  const rec = recs.find(r=>r.id===id);
+  if(!rec){ toast('No se encontró la incidencia', 'er'); return; }
+
+  const cambios = [];
+  CAMPOS_EDITABLES.forEach(c=>{
+    const antes = rec[c.key] == null ? '' : String(rec[c.key]);
+    const despues = vals[c.key] == null ? '' : String(vals[c.key]);
+    if(antes !== despues){
+      cambios.push({ campo: c.label, antes: antes || '(vacío)', despues: despues || '(vacío)' });
+      rec[c.key] = vals[c.key];
+    }
+  });
+
+  if(!cambios.length){
+    toast('No hubo cambios que guardar', 'er');
+    return;
+  }
+
+  saveRecs(recs);
+  registrarMovimientos(rec.folio, cambios);
+  toast('Incidencia ' + rec.folio + ' actualizada (' + cambios.length + ' cambio(s) registrados)');
+  cancelarEdicion();
+  renderAll();
+}
+
+function iniciarEdicion(id){
+  const rec = loadRecs().find(r=>r.id===id);
+  if(!rec) return;
+  editingId = id;
+
+  document.getElementById('f-fraccionamiento').value = rec.fraccionamiento;
+  pickTipo(rec.tipoProyecto);
+  document.getElementById('f-manzana').value = rec.manzana;
+  document.getElementById('f-cajon').value = rec.cajon;
+  document.getElementById('f-calle').value = rec.calle;
+  document.getElementById('f-desc-solicitud').value = rec.descSolicitud;
+  document.getElementById('f-desc-actividad').value = rec.descActividad;
+  document.getElementById('f-comentarios').value = rec.comentarios;
+  document.getElementById('f-motivo-cancelacion').value = rec.motivoCancelacion;
+  document.getElementById('f-fecha-creacion').value = fmtFecha(new Date(rec.fechaCreacionISO));
+  document.getElementById('f-fecha-limite').textContent = fmtFecha(new Date(rec.fechaLimiteISO));
+
+  document.getElementById('nueva-titulo').innerHTML = '<i class="fas fa-pen"></i>Editar incidencia ' + esc(rec.folio);
+  document.getElementById('btn-guardar-incidencia').innerHTML = '<i class="fas fa-save"></i> Guardar cambios';
+  document.getElementById('btn-cancelar-edicion').style.display = 'inline-flex';
+
+  nav('nueva');
+}
+
+function cancelarEdicion(){
+  editingId = null;
+  limpiarForm();
+  setFechaCreacion();
+  document.getElementById('nueva-titulo').innerHTML = '<i class="fas fa-plus-circle"></i>Nueva incidencia';
+  document.getElementById('btn-guardar-incidencia').innerHTML = '<i class="fas fa-paper-plane"></i> Enviar incidencia';
+  document.getElementById('btn-cancelar-edicion').style.display = 'none';
+}
+
+function loadMovimientos(){
+  try { return JSON.parse(localStorage.getItem('topo_movimientos') || '[]'); }
+  catch(e){ return []; }
+}
+function saveMovimientos(movs){ localStorage.setItem('topo_movimientos', JSON.stringify(movs)); }
+
+function registrarMovimientos(folio, cambios){
+  const movs = loadMovimientos();
+  const ahora = new Date().toISOString();
+  cambios.forEach(c=>{
+    movs.push({ fechaISO: ahora, folio, usuario: CU.nombre, campo: c.campo, antes: c.antes, despues: c.despues });
+  });
+  saveMovimientos(movs);
+}
+
+function renderMovimientos(){
+  const tb = document.getElementById('movimientos-tbody');
+  if(!tb) return;
+  const q = (document.getElementById('mov-search').value||'').toLowerCase();
+  let movs = loadMovimientos().filter(m=>{
+    if(q && !(m.folio+m.usuario).toLowerCase().includes(q)) return false;
+    return true;
+  }).sort((a,b)=> new Date(b.fechaISO)-new Date(a.fechaISO));
+
+  if(!movs.length){ tb.innerHTML = '<tr class="empty-row"><td colspan="6">Sin movimientos registrados</td></tr>'; return; }
+  tb.innerHTML = movs.map(m=>{
+    const f = new Date(m.fechaISO);
+    const fechaTxt = fmtFecha(f) + ' ' + f.toLocaleTimeString('es-MX',{hour:'2-digit',minute:'2-digit'});
+    return '<tr><td>'+fechaTxt+'</td><td>'+esc(m.folio)+'</td><td>'+esc(m.usuario)+'</td><td>'+esc(m.campo)+'</td><td>'+esc(m.antes)+'</td><td>'+esc(m.despues)+'</td></tr>';
+  }).join('');
+}
+
+function deadlineInfo(rec){
+  const limite = new Date(rec.fechaLimiteISO);
+  const now = new Date();
+  const diffDias = Math.ceil((limite - now) / 86400000);
+  let cls = 'dl-ok', label = fmtFecha(limite);
+  if(rec.estatus==='Resuelta' || rec.estatus==='Cancelada'){
+    return { cls:'dl-ok', label: fmtFecha(limite), diffDias };
+  }
+  if(diffDias < 0) cls = 'dl-over';
+  else if(diffDias <= 2) cls = 'dl-soon';
+  return { cls, label, diffDias };
+}
+
+function dv(label, valor){
+  const vacio = (valor==null || String(valor).trim()==='');
+  return '<div class="det-item"><div class="dlabel">'+esc(label)+'</div><div class="dval'+(vacio?' empty':'')+'">'+(vacio?'Sin capturar':esc(valor))+'</div></div>';
+}
+function dvFull(label, valor){
+  const vacio = (valor==null || String(valor).trim()==='');
+  return '<div class="det-item full"><div class="dlabel">'+esc(label)+'</div><div class="dval'+(vacio?' empty':'')+'">'+(vacio?'Sin capturar':esc(valor))+'</div></div>';
+}
+
+function abrirDetalle(id){
+  const rec = loadRecs().find(r=>r.id===id);
+  if(!rec) return;
+  document.getElementById('det-titulo').innerHTML = '<i class="fas fa-circle-info"></i> ' + esc(rec.folio) + ' &nbsp;' + estadoBadge(rec.estatus);
+  const html =
+    '<div class="det-grid">' +
+      dv('Fraccionamiento', rec.fraccionamiento) +
+      dv('Tipo de proyecto', rec.tipoProyecto) +
+      dv('Manzana', rec.manzana) +
+      dv('Calle', rec.calle) +
+      dv('Cajón (metros lineales)', rec.cajon) +
+      dv('Solicitante', rec.solicitante) +
+      dv('Fecha de creación', fmtFecha(new Date(rec.fechaCreacionISO))) +
+      dv('Fecha límite (7 días)', fmtFecha(new Date(rec.fechaLimiteISO))) +
+      dv('Topógrafo asignado', rec.topografoAsignado) +
+      dvFull('Descripción de solicitud', rec.descSolicitud) +
+      dvFull('Descripción de actividad', rec.descActividad) +
+      dvFull('Comentarios', rec.comentarios) +
+      dvFull('Motivo de cancelación', rec.motivoCancelacion) +
+    '</div>';
+  document.getElementById('det-body').innerHTML = html;
+  document.getElementById('detalle-overlay').classList.add('open');
+}
+function cerrarDetalle(){
+  document.getElementById('detalle-overlay').classList.remove('open');
+}
+
+function estadoBadge(estatus){
+  const map = { 'Pendiente':'b-pendiente','En proceso':'b-proceso','Resuelta':'b-resuelta','Cancelada':'b-cancelada' };
+  return '<span class="badge ' + (map[estatus]||'b-pendiente') + '">' + estatus + '</span>';
+}
+
+function esc(s){ return (s==null?'':String(s)).replace(/[&<>"']/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+
+function cambiarEstatus(id, nuevo){
+  const recs = loadRecs();
+  const rec = recs.find(r=>r.id===id);
+  if(!rec) return;
+  if(nuevo==='En proceso') rec.topografoAsignado = CU.nombre;
+  rec.estatus = nuevo;
+  saveRecs(recs);
+  toast('Incidencia ' + rec.folio + ' actualizada a "' + nuevo + '"');
+  renderAll();
+}
+
+function toast(msg, type){
+  const t = document.createElement('div');
+  t.className = 'toast' + (type==='er' ? ' er' : '');
+  t.innerHTML = '<i class="fas fa-' + (type==='er'?'circle-exclamation':'circle-check') + '"></i>' + esc(msg);
+  document.body.appendChild(t);
+  setTimeout(()=>t.remove(), 3200);
+}
+
+function renderAll(){
+  if(!CU) return;
+  populateFraccSelects();
+  renderDash();
+  if(CU.role==='obra') renderMias();
+  if(CU.role==='topografo') renderCola();
+  if(CU.role==='admin'){ renderTodas(); renderUsuarios(); renderMovimientos(); }
+}
+
+function populateFraccSelects(){
+  const sel = document.getElementById('f-fraccionamiento');
+  if(sel && sel.options.length<=1){
+    FRACCIONAMIENTOS.forEach(f=>{
+      const o = document.createElement('option'); o.value=f; o.textContent=f; sel.appendChild(o);
+    });
+  }
+  const filt = document.getElementById('todas-filter-frac');
+  if(filt && filt.options.length<=1){
+    FRACCIONAMIENTOS.forEach(f=>{
+      const o = document.createElement('option'); o.value=f; o.textContent=f; filt.appendChild(o);
+    });
+  }
+}
+
+function renderDash(){
+  const recs = loadRecs();
+  document.getElementById('k-total').textContent = recs.length;
+  document.getElementById('k-pend').textContent = recs.filter(r=>r.estatus==='Pendiente').length;
+  document.getElementById('k-proc').textContent = recs.filter(r=>r.estatus==='En proceso').length;
+  document.getElementById('k-res').textContent = recs.filter(r=>r.estatus==='Resuelta').length;
+  document.getElementById('k-venc').textContent = recs.filter(r=>{
+    if(r.estatus==='Resuelta'||r.estatus==='Cancelada') return false;
+    return deadlineInfo(r).diffDias < 0;
+  }).length;
+
+  const q = (document.getElementById('dash-search').value||'').toLowerCase();
+  const st = document.getElementById('dash-filter-status').value;
+  let rows = recs.filter(r=>{
+    if(st && r.estatus!==st) return false;
+    if(q && !(r.folio+r.fraccionamiento+r.calle+r.manzana).toLowerCase().includes(q)) return false;
+    return true;
+  }).sort((a,b)=> new Date(b.fechaCreacionISO)-new Date(a.fechaCreacionISO));
+
+  const tb = document.getElementById('dash-tbody');
+  if(!rows.length){ tb.innerHTML = '<tr class="empty-row"><td colspan="10">Sin incidencias registradas</td></tr>'; return; }
+  tb.innerHTML = rows.map(r=>{
+    const dl = deadlineInfo(r);
+    const acts = '<button class="btn btn-sm btn-sec" onclick="abrirDetalle(\''+r.id+'\')"><i class="fas fa-eye"></i> Ver</button>';
+    return '<tr><td>'+esc(r.folio)+'</td><td>'+esc(r.fraccionamiento)+'</td><td>'+esc(r.tipoProyecto)+'</td><td>'+esc(r.manzana)+'</td><td>'+esc(r.calle)+'</td><td>'+esc(r.solicitante)+'</td><td>'+fmtFecha(new Date(r.fechaCreacionISO))+'</td><td><span class="dl-badge '+dl.cls+'">'+dl.label+'</span></td><td>'+estadoBadge(r.estatus)+'</td><td><div class="actions-cell">'+acts+'</div></td></tr>';
+  }).join('');
+}
+
+function renderMias(){
+  const recs = loadRecs().filter(r=>r.solicitante===CU.nombre).sort((a,b)=> new Date(b.fechaCreacionISO)-new Date(a.fechaCreacionISO));
+  const tb = document.getElementById('mias-tbody');
+  if(!recs.length){ tb.innerHTML = '<tr class="empty-row"><td colspan="9">Aún no has creado incidencias</td></tr>'; return; }
+  tb.innerHTML = recs.map(r=>{
+    const dl = deadlineInfo(r);
+    const editable = (r.estatus==='Pendiente' || r.estatus==='En proceso');
+    let acts = '<button class="btn btn-sm btn-sec" onclick="abrirDetalle(\''+r.id+'\')"><i class="fas fa-eye"></i> Ver</button>';
+    acts += editable
+      ? '<button class="btn btn-sm btn-sec" onclick="iniciarEdicion(\''+r.id+'\')"><i class="fas fa-pen"></i> Editar</button>'
+      : '<span style="color:var(--muted);font-size:11px">No editable</span>';
+    return '<tr><td>'+esc(r.folio)+'</td><td>'+esc(r.fraccionamiento)+'</td><td>'+esc(r.tipoProyecto)+'</td><td>'+esc(r.manzana)+'</td><td>'+esc(r.calle)+'</td><td>'+fmtFecha(new Date(r.fechaCreacionISO))+'</td><td><span class="dl-badge '+dl.cls+'">'+dl.label+'</span></td><td>'+estadoBadge(r.estatus)+'</td><td><div class="actions-cell">'+acts+'</div></td></tr>';
+  }).join('');
+}
+
+function renderCola(){
+  const recs = loadRecs().filter(r=>r.estatus!=='Resuelta' && r.estatus!=='Cancelada').sort((a,b)=> new Date(a.fechaLimiteISO)-new Date(b.fechaLimiteISO));
+  document.getElementById('kc-pend').textContent = recs.filter(r=>r.estatus==='Pendiente').length;
+  document.getElementById('kc-proc').textContent = recs.filter(r=>r.estatus==='En proceso').length;
+  document.getElementById('kc-venc').textContent = recs.filter(r=>deadlineInfo(r).diffDias<0).length;
+
+  const tb = document.getElementById('cola-tbody');
+  if(!recs.length){ tb.innerHTML = '<tr class="empty-row"><td colspan="10">No hay incidencias pendientes</td></tr>'; return; }
+  tb.innerHTML = recs.map(r=>{
+    const dl = deadlineInfo(r);
+    let acts = '<button class="btn btn-sm btn-sec" onclick="abrirDetalle(\''+r.id+'\')"><i class="fas fa-eye"></i> Ver</button>';
+    if(r.estatus==='Pendiente') acts += '<button class="btn btn-sm btn-ok" onclick="cambiarEstatus(\''+r.id+'\',\'En proceso\')"><i class="fas fa-play"></i> Iniciar</button>';
+    if(r.estatus==='En proceso') acts += '<button class="btn btn-sm btn-ok" onclick="cambiarEstatus(\''+r.id+'\',\'Resuelta\')"><i class="fas fa-check"></i> Resolver</button>';
+    acts += '<button class="btn btn-sm btn-danger" onclick="cambiarEstatus(\''+r.id+'\',\'Cancelada\')"><i class="fas fa-ban"></i> Cancelar</button>';
+    return '<tr><td>'+esc(r.folio)+'</td><td>'+esc(r.fraccionamiento)+'</td><td>'+esc(r.tipoProyecto)+'</td><td>'+esc(r.manzana)+'</td><td>'+esc(r.calle)+'</td><td>'+esc(r.cajon)+'</td><td>'+esc(r.solicitante)+'</td><td><span class="dl-badge '+dl.cls+'">'+dl.label+'</span></td><td>'+estadoBadge(r.estatus)+'</td><td><div class="actions-cell">'+acts+'</div></td></tr>';
+  }).join('');
+}
+
+function renderTodas(){
+  const q = (document.getElementById('todas-search').value||'').toLowerCase();
+  const frac = document.getElementById('todas-filter-frac').value;
+  const st = document.getElementById('todas-filter-status').value;
+  let recs = loadRecs().filter(r=>{
+    if(frac && r.fraccionamiento!==frac) return false;
+    if(st && r.estatus!==st) return false;
+    if(q && !(r.folio+r.fraccionamiento+r.calle+r.manzana+r.solicitante).toLowerCase().includes(q)) return false;
+    return true;
+  }).sort((a,b)=> new Date(b.fechaCreacionISO)-new Date(a.fechaCreacionISO));
+
+  const tb = document.getElementById('todas-tbody');
+  if(!recs.length){ tb.innerHTML = '<tr class="empty-row"><td colspan="11">Sin incidencias registradas</td></tr>'; return; }
+  tb.innerHTML = recs.map(r=>{
+    const dl = deadlineInfo(r);
+    let acts = '<button class="btn btn-sm btn-sec" onclick="abrirDetalle(\''+r.id+'\')"><i class="fas fa-eye"></i> Ver</button><button class="btn btn-sm btn-danger" onclick="eliminarRec(\''+r.id+'\')"><i class="fas fa-trash"></i></button>';
+    return '<tr><td>'+esc(r.folio)+'</td><td>'+esc(r.fraccionamiento)+'</td><td>'+esc(r.tipoProyecto)+'</td><td>'+esc(r.manzana)+'</td><td>'+esc(r.calle)+'</td><td>'+esc(r.cajon)+'</td><td>'+esc(r.solicitante)+'</td><td>'+fmtFecha(new Date(r.fechaCreacionISO))+'</td><td><span class="dl-badge '+dl.cls+'">'+dl.label+'</span></td><td>'+estadoBadge(r.estatus)+'</td><td><div class="actions-cell">'+acts+'</div></td></tr>';
+  }).join('');
+}
+
+function eliminarRec(id){
+  const recs = loadRecs().filter(r=>r.id!==id);
+  saveRecs(recs);
+  toast('Incidencia eliminada');
+  renderAll();
+}
+
+// restaurar sesión
+(function(){
+  const s = localStorage.getItem('topo_sess');
+  if(s){
+    try { CU = JSON.parse(s); enterApp(); } catch(e){ localStorage.removeItem('topo_sess'); }
+  }
+})();
+</script>
+</body>
+</html>
