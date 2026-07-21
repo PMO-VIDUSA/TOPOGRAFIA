@@ -9,7 +9,8 @@ var SHEET_MOVIMIENTOS = 'MOVIMIENTOS';
 var HEADERS_INCIDENCIAS = [
   'ID', 'Folio', 'Fraccionamiento', 'TipoProyecto', 'Manzana', 'Calle', 'Cajon',
   'DescSolicitud', 'DescActividad', 'Comentarios', 'MotivoCancelacion',
-  'Solicitante', 'FechaCreacion', 'FechaLimite', 'Estatus', 'TopografoAsignado'
+  'Solicitante', 'FechaCreacion', 'FechaLimite', 'Estatus', 'TopografoAsignado',
+  'Solucion'
 ];
 
 var HEADERS_USUARIOS = ['Nombre', 'Correo', 'Password', 'Rol'];
@@ -31,7 +32,13 @@ function getOrCreateSheet_(name, headers) {
 }
 
 function getIncidenciasSheet() {
-  return getOrCreateSheet_(SHEET_INCIDENCIAS, HEADERS_INCIDENCIAS);
+  var sheet = getOrCreateSheet_(SHEET_INCIDENCIAS, HEADERS_INCIDENCIAS);
+  // Migración: si la hoja ya existía con menos columnas (versión anterior sin
+  // 'Solucion'), extiende el encabezado sin tocar los datos existentes.
+  if (sheet.getLastColumn() < HEADERS_INCIDENCIAS.length) {
+    sheet.getRange(1, 1, 1, HEADERS_INCIDENCIAS.length).setValues([HEADERS_INCIDENCIAS]);
+  }
+  return sheet;
 }
 
 function getUsuariosSheet() {
@@ -179,9 +186,13 @@ function doPost(e) {
       if (method === 'CAMBIAR_ESTATUS') {
         var colEstatus = HEADERS_INCIDENCIAS.indexOf('Estatus') + 1;
         var colTopo = HEADERS_INCIDENCIAS.indexOf('TopografoAsignado') + 1;
+        var colSolucion = HEADERS_INCIDENCIAS.indexOf('Solucion') + 1;
         sheet.getRange(rowNum, colEstatus).setValue(body.Estatus || '');
         if (body.TopografoAsignado !== undefined) {
           sheet.getRange(rowNum, colTopo).setValue(body.TopografoAsignado);
+        }
+        if (body.Solucion !== undefined) {
+          sheet.getRange(rowNum, colSolucion).setValue(body.Solucion);
         }
         return jsonOut({ status: 'ok', action: 'estatus_actualizado', id: body.ID });
       }

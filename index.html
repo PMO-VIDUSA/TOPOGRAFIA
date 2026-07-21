@@ -564,6 +564,27 @@ tbody tr:hover td{background:rgba(40,83,78,0.04)}
   </div>
 </div>
 
+<!-- ═══════════ MODAL RESOLVER INCIDENCIA ═══════════ -->
+<div id="resolver-overlay" class="modal-overlay" onclick="if(event.target===this)cerrarResolver()">
+  <div class="modal-card">
+    <div class="modal-hdr">
+      <div class="modal-title"><i class="fas fa-check"></i> Resolver incidencia</div>
+      <button class="modal-close" onclick="cerrarResolver()"><i class="fas fa-xmark"></i></button>
+    </div>
+    <div class="modal-body">
+      <div class="fgroup full">
+        <label>¿Cómo se solucionó?</label>
+        <textarea id="res-solucion" placeholder="Describe la solución aplicada en campo..." style="min-height:110px"></textarea>
+      </div>
+      <div class="err-msg" id="res-err">Describe cómo se solucionó la incidencia.</div>
+      <div class="form-foot" style="border-top:none;padding-top:6px">
+        <button class="btn btn-sec" onclick="cerrarResolver()">Cancelar</button>
+        <button class="btn btn-primary" onclick="confirmarResolver()"><i class="fas fa-check"></i> Marcar como resuelta</button>
+      </div>
+    </div>
+  </div>
+</div>
+
 <script>
 const API_URL = "https://script.google.com/macros/s/AKfycbziQnai-jWnSjmiIHO2JFHCSF8As1OizAPD8uI_1RA5cpfmpMsfA8DDf7w0I4eevC8DWg/exec";
 const FRACCIONAMIENTOS = ["ADARA","ALCAZAR","ALTAVIA","AMIRA","FUENTES DE JUAREZ","LOS LINOS","MAGNOLIAS","PALMANOVA","PILARES ANTARES","PORTALES DE LINCOLN","PORTO ALEGRE","PORTO BELO","PRIVADA ALBERTA (CANADA)","PUERTA JARDIN","PUERTA ORIENTE","RINCONADA PARAISO","SAN GABRIEL","SAN MANUEL","SOLANA","UNIVERSIDAD GARCIA","VALLE REAL 2","VILLA DE PALMANOVA","VISTAS DEL PARQUE"];
@@ -619,7 +640,7 @@ function recToApi(rec){
     Manzana: rec.manzana, Calle: rec.calle, Cajon: rec.cajon, DescSolicitud: rec.descSolicitud,
     DescActividad: rec.descActividad, Comentarios: rec.comentarios, MotivoCancelacion: rec.motivoCancelacion,
     Solicitante: rec.solicitante, FechaCreacion: rec.fechaCreacionISO, FechaLimite: rec.fechaLimiteISO,
-    Estatus: rec.estatus, TopografoAsignado: rec.topografoAsignado
+    Estatus: rec.estatus, TopografoAsignado: rec.topografoAsignado, Solucion: rec.solucion
   };
 }
 function apiToRec(o){
@@ -628,7 +649,7 @@ function apiToRec(o){
     manzana:o.Manzana, calle:o.Calle, cajon:o.Cajon, descSolicitud:o.DescSolicitud,
     descActividad:o.DescActividad, comentarios:o.Comentarios, motivoCancelacion:o.MotivoCancelacion,
     solicitante:o.Solicitante, fechaCreacionISO:o.FechaCreacion, fechaLimiteISO:o.FechaLimite,
-    estatus:o.Estatus, topografoAsignado:o.TopografoAsignado
+    estatus:o.Estatus, topografoAsignado:o.TopografoAsignado, solucion:o.Solucion
   };
 }
 
@@ -642,9 +663,10 @@ async function apiCrearIncidencia(rec){
 async function apiActualizarIncidencia(rec){
   return apiPost(Object.assign({ _method:'UPDATE_INCIDENCIA' }, recToApi(rec)));
 }
-async function apiCambiarEstatus(id, estatus, topografoAsignado){
+async function apiCambiarEstatus(id, estatus, topografoAsignado, solucion){
   const payload = { _method:'CAMBIAR_ESTATUS', ID:id, Estatus:estatus };
   if(topografoAsignado !== undefined) payload.TopografoAsignado = topografoAsignado;
+  if(solucion !== undefined) payload.Solucion = solucion;
   return apiPost(payload);
 }
 async function apiEliminarIncidencia(id){
@@ -1027,6 +1049,7 @@ async function abrirDetalle(id){
       dvFull('Descripción de solicitud', rec.descSolicitud) +
       dvFull('Descripción de actividad', rec.descActividad) +
       dvFull('Comentarios', rec.comentarios) +
+      dvFull('Cómo se solucionó', rec.solucion) +
       dvFull('Motivo de cancelación', rec.motivoCancelacion) +
     '</div>';
   document.getElementById('det-body').innerHTML = html;
@@ -1043,15 +1066,37 @@ function estadoBadge(estatus){
 
 function esc(s){ return (s==null?'':String(s)).replace(/[&<>"']/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
 
-async function cambiarEstatus(id, nuevo){
+async function cambiarEstatus(id, nuevo, solucion){
   try {
     const topografoAsignado = (nuevo==='En proceso') ? CU.nombre : undefined;
-    await apiCambiarEstatus(id, nuevo, topografoAsignado);
+    await apiCambiarEstatus(id, nuevo, topografoAsignado, solucion);
     toast('Incidencia actualizada a "' + nuevo + '"');
     renderAll();
   } catch(e){
     toast(e.message || 'No se pudo actualizar el estatus', 'er');
   }
+}
+
+let pendingResolverId = null;
+
+function abrirResolver(id){
+  pendingResolverId = id;
+  document.getElementById('res-solucion').value = '';
+  document.getElementById('res-err').style.display = 'none';
+  document.getElementById('resolver-overlay').classList.add('open');
+}
+function cerrarResolver(){
+  pendingResolverId = null;
+  document.getElementById('resolver-overlay').classList.remove('open');
+}
+async function confirmarResolver(){
+  const solucion = document.getElementById('res-solucion').value.trim();
+  const err = document.getElementById('res-err');
+  if(!solucion){ err.textContent = 'Describe cómo se solucionó la incidencia.'; err.style.display = 'block'; return; }
+  err.style.display = 'none';
+  const id = pendingResolverId;
+  cerrarResolver();
+  await cambiarEstatus(id, 'Resuelta', solucion);
 }
 
 function toast(msg, type){
@@ -1144,7 +1189,7 @@ function renderCola(recs){
     const dl = deadlineInfo(r);
     let acts = '<button class="btn btn-sm btn-sec" onclick="abrirDetalle(\''+r.id+'\')"><i class="fas fa-eye"></i> Ver</button>';
     if(r.estatus==='Pendiente') acts += '<button class="btn btn-sm btn-ok" onclick="cambiarEstatus(\''+r.id+'\',\'En proceso\')"><i class="fas fa-play"></i> Iniciar</button>';
-    if(r.estatus==='En proceso') acts += '<button class="btn btn-sm btn-ok" onclick="cambiarEstatus(\''+r.id+'\',\'Resuelta\')"><i class="fas fa-check"></i> Resolver</button>';
+    if(r.estatus==='En proceso') acts += '<button class="btn btn-sm btn-ok" onclick="abrirResolver(\''+r.id+'\')"><i class="fas fa-check"></i> Resolver</button>';
     acts += '<button class="btn btn-sm btn-danger" onclick="cambiarEstatus(\''+r.id+'\',\'Cancelada\')"><i class="fas fa-ban"></i> Cancelar</button>';
     return '<tr><td>'+esc(r.folio)+'</td><td>'+esc(r.fraccionamiento)+'</td><td>'+esc(r.tipoProyecto)+'</td><td>'+esc(r.manzana)+'</td><td>'+esc(r.calle)+'</td><td>'+esc(r.cajon)+'</td><td>'+esc(r.solicitante)+'</td><td><span class="dl-badge '+dl.cls+'">'+dl.label+'</span></td><td>'+estadoBadge(r.estatus)+'</td><td><div class="actions-cell">'+acts+'</div></td></tr>';
   }).join('');
