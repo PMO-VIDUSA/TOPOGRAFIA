@@ -375,8 +375,8 @@ tbody tr:hover td{background:rgba(40,83,78,0.04)}
           <div class="kpi kpi-res"><div class="klabel">Resueltas</div><div class="kval" id="k-res">0</div></div>
         </div>
         <div class="sec-hdr">
-          <div class="search-wrap"><i class="fas fa-search"></i><input type="text" id="dash-search" placeholder="Buscar folio, fraccionamiento, calle..." oninput="renderDash()"></div>
-          <select class="filter-sel" id="dash-filter-status" onchange="renderDash()">
+          <div class="search-wrap"><i class="fas fa-search"></i><input type="text" id="dash-search" placeholder="Buscar folio, fraccionamiento, calle..." oninput="renderAll()"></div>
+          <select class="filter-sel" id="dash-filter-status" onchange="renderAll()">
             <option value="">Todos los estatus</option>
             <option value="Pendiente">Pendiente</option>
             <option value="En proceso">En proceso</option>
@@ -490,9 +490,9 @@ tbody tr:hover td{background:rgba(40,83,78,0.04)}
       <div class="page" id="page-todas">
         <div class="sec-hdr"><div class="sec-title"><i class="fas fa-table-list"></i>Todas las incidencias</div></div>
         <div class="sec-hdr">
-          <div class="search-wrap"><i class="fas fa-search"></i><input type="text" id="todas-search" placeholder="Buscar..." oninput="renderTodas()"></div>
-          <select class="filter-sel" id="todas-filter-frac" onchange="renderTodas()"><option value="">Todos los fraccionamientos</option></select>
-          <select class="filter-sel" id="todas-filter-status" onchange="renderTodas()">
+          <div class="search-wrap"><i class="fas fa-search"></i><input type="text" id="todas-search" placeholder="Buscar..." oninput="renderAll()"></div>
+          <select class="filter-sel" id="todas-filter-frac" onchange="renderAll()"><option value="">Todos los fraccionamientos</option></select>
+          <select class="filter-sel" id="todas-filter-status" onchange="renderAll()">
             <option value="">Todos los estatus</option>
             <option value="Pendiente">Pendiente</option>
             <option value="En proceso">En proceso</option>
@@ -565,6 +565,7 @@ tbody tr:hover td{background:rgba(40,83,78,0.04)}
 </div>
 
 <script>
+const API_URL = "https://script.google.com/macros/s/AKfycbziQnai-jWnSjmiIHO2JFHCSF8As1OizAPD8uI_1RA5cpfmpMsfA8DDf7w0I4eevC8DWg/exec";
 const FRACCIONAMIENTOS = ["ADARA","ALCAZAR","ALTAVIA","AMIRA","FUENTES DE JUAREZ","LOS LINOS","MAGNOLIAS","PALMANOVA","PILARES ANTARES","PORTALES DE LINCOLN","PORTO ALEGRE","PORTO BELO","PRIVADA ALBERTA (CANADA)","PUERTA JARDIN","PUERTA ORIENTE","RINCONADA PARAISO","SAN GABRIEL","SAN MANUEL","SOLANA","UNIVERSIDAD GARCIA","VALLE REAL 2","VILLA DE PALMANOVA","VISTAS DEL PARQUE"];
 const DEADLINE_DIAS = 7;
 
@@ -584,17 +585,87 @@ const CAMPOS_EDITABLES = [
   { key:'motivoCancelacion', label:'Motivo de cancelación', input:'f-motivo-cancelacion' }
 ];
 
-function loadUsers(){
-  let users;
-  try { users = JSON.parse(localStorage.getItem('topo_users') || 'null'); }
-  catch(e){ users = null; }
-  if(!users || !users.length){
-    users = [{ username:'admin@vidusa.com', password:'admin123', nombre:'Administrador', role:'admin' }];
-    saveUsers(users);
-  }
-  return users;
+async function apiGet(){
+  const res = await fetch(API_URL);
+  const data = await res.json();
+  if(data.status !== 'ok') throw new Error(data.message || 'Error de API');
+  return data;
 }
-function saveUsers(users){ localStorage.setItem('topo_users', JSON.stringify(users)); }
+
+async function apiPost(payload){
+  const res = await fetch(API_URL, {
+    method: 'POST',
+    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+    body: JSON.stringify(payload)
+  });
+  const data = await res.json();
+  if(data.status !== 'ok') throw new Error(data.message || 'Error de API');
+  return data;
+}
+
+async function apiListUsuarios(){
+  const data = await apiGet();
+  return data.usuarios.map(u=>({ username:u.Correo, nombre:u.Nombre, role:u.Rol }));
+}
+
+async function apiCrearUsuario(nombre, correo, password, rol){
+  const data = await apiPost({ _method:'ADD_USER', nombre, correo, password, rol });
+  return { username:data.user.correo, nombre:data.user.nombre, role:data.user.rol };
+}
+
+function recToApi(rec){
+  return {
+    ID: rec.id, Folio: rec.folio, Fraccionamiento: rec.fraccionamiento, TipoProyecto: rec.tipoProyecto,
+    Manzana: rec.manzana, Calle: rec.calle, Cajon: rec.cajon, DescSolicitud: rec.descSolicitud,
+    DescActividad: rec.descActividad, Comentarios: rec.comentarios, MotivoCancelacion: rec.motivoCancelacion,
+    Solicitante: rec.solicitante, FechaCreacion: rec.fechaCreacionISO, FechaLimite: rec.fechaLimiteISO,
+    Estatus: rec.estatus, TopografoAsignado: rec.topografoAsignado
+  };
+}
+function apiToRec(o){
+  return {
+    id:o.ID, folio:o.Folio, fraccionamiento:o.Fraccionamiento, tipoProyecto:o.TipoProyecto,
+    manzana:o.Manzana, calle:o.Calle, cajon:o.Cajon, descSolicitud:o.DescSolicitud,
+    descActividad:o.DescActividad, comentarios:o.Comentarios, motivoCancelacion:o.MotivoCancelacion,
+    solicitante:o.Solicitante, fechaCreacionISO:o.FechaCreacion, fechaLimiteISO:o.FechaLimite,
+    estatus:o.Estatus, topografoAsignado:o.TopografoAsignado
+  };
+}
+
+async function apiListIncidencias(){
+  const data = await apiGet();
+  return data.incidencias.map(apiToRec);
+}
+async function apiCrearIncidencia(rec){
+  return apiPost(Object.assign({ _method:'ADD_INCIDENCIA' }, recToApi(rec)));
+}
+async function apiActualizarIncidencia(rec){
+  return apiPost(Object.assign({ _method:'UPDATE_INCIDENCIA' }, recToApi(rec)));
+}
+async function apiCambiarEstatus(id, estatus, topografoAsignado){
+  const payload = { _method:'CAMBIAR_ESTATUS', ID:id, Estatus:estatus };
+  if(topografoAsignado !== undefined) payload.TopografoAsignado = topografoAsignado;
+  return apiPost(payload);
+}
+async function apiEliminarIncidencia(id){
+  return apiPost({ _method:'DELETE_INCIDENCIA', ID:id });
+}
+
+async function apiListMovimientos(){
+  const data = await apiGet();
+  return data.movimientos.map(m=>({
+    fechaISO: m.Fecha, folio: m.Folio, usuario: m.Usuario,
+    campo: m.Campo, antes: m.ValorAnterior, despues: m.ValorNuevo
+  }));
+}
+
+async function apiLogMovimiento(folio, usuario, campo, antes, despues){
+  return apiPost({
+    _method: 'LOG_MOVIMIENTO',
+    Fecha: new Date().toISOString(), Folio: folio, Usuario: usuario,
+    Campo: campo, ValorAnterior: antes, ValorNuevo: despues
+  });
+}
 
 function esCorreoVidusa(correo){
   return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(correo) && correo.toLowerCase().includes('@vidusa');
@@ -609,7 +680,7 @@ function mostrarLogin(){
   document.getElementById('login-view').style.display='block';
 }
 
-function crearCuentaPropia(){
+async function crearCuentaPropia(){
   const nombre = document.getElementById('rg-nombre').value.trim();
   const correo = document.getElementById('rg-correo').value.trim();
   const role = document.getElementById('rg-role').value; // solo obra | topografo (fijo en el <select>)
@@ -622,68 +693,72 @@ function crearCuentaPropia(){
   if(!esCorreoVidusa(correo)){
     err.textContent = 'Usa tu correo institucional VIDUSA (@vidusa...).'; err.style.display='block'; return;
   }
-  const users = loadUsers();
-  if(users.some(u=>u.username.toLowerCase()===correo.toLowerCase())){
-    err.textContent = 'Ya existe una cuenta con ese correo.'; err.style.display='block'; return;
-  }
   err.style.display='none';
 
-  const nuevo = { username:correo, password, nombre, role };
-  users.push(nuevo);
-  saveUsers(users);
-
-  CU = { username:nuevo.username, nombre:nuevo.nombre, role:nuevo.role };
-  localStorage.setItem('topo_sess', JSON.stringify(CU));
-  enterApp();
+  try {
+    const nuevo = await apiCrearUsuario(nombre, correo, password, role);
+    CU = nuevo;
+    localStorage.setItem('topo_sess', JSON.stringify(CU));
+    enterApp();
+  } catch(e){
+    err.textContent = e.message || 'No se pudo crear la cuenta.';
+    err.style.display = 'block';
+  }
 }
 
-function doLogin(){
-  const username = document.getElementById('li-user').value.trim();
+async function doLogin(){
+  const correo = document.getElementById('li-user').value.trim();
   const password = document.getElementById('li-pass').value;
   const err = document.getElementById('li-err');
-  const users = loadUsers();
-  const u = users.find(x=>x.username.toLowerCase()===username.toLowerCase() && x.password===password);
-  if(!u){ err.style.display='block'; return; }
-  err.style.display='none';
-  CU = { username:u.username, nombre:u.nombre, role:u.role };
-  localStorage.setItem('topo_sess', JSON.stringify(CU));
-  enterApp();
+  err.style.display = 'none';
+  if(!correo || !password){ err.textContent='Escribe tu correo y contraseña.'; err.style.display='block'; return; }
+  try {
+    const data = await apiPost({ _method:'AUTH', correo, password });
+    CU = { username:data.user.correo, nombre:data.user.nombre, role:data.user.rol };
+    localStorage.setItem('topo_sess', JSON.stringify(CU));
+    enterApp();
+  } catch(e){
+    err.textContent = e.message || 'Correo o contraseña incorrectos.';
+    err.style.display = 'block';
+  }
 }
 
-function crearUsuario(){
+async function crearUsuario(){
   const nombre = document.getElementById('nu-nombre').value.trim();
   const username = document.getElementById('nu-user').value.trim();
   const password = document.getElementById('nu-pass').value;
   const role = document.getElementById('nu-role').value;
   if(!nombre || !username || !password){ toast('Completa nombre, usuario y contraseña', 'er'); return; }
-  const users = loadUsers();
-  if(users.some(u=>u.username.toLowerCase()===username.toLowerCase())){
-    toast('Ese usuario ya existe', 'er'); return;
+  try {
+    await apiCrearUsuario(nombre, username, password, role);
+    toast('Usuario ' + nombre + ' creado con rol ' + role);
+    ['nu-nombre','nu-user','nu-pass'].forEach(id=>document.getElementById(id).value='');
+    renderUsuarios();
+  } catch(e){
+    toast(e.message || 'No se pudo crear el usuario', 'er');
   }
-  users.push({ username, password, nombre, role });
-  saveUsers(users);
-  toast('Usuario ' + nombre + ' creado con rol ' + role);
-  ['nu-nombre','nu-user','nu-pass'].forEach(id=>document.getElementById(id).value='');
-  renderUsuarios();
 }
 
 function eliminarUsuario(username){
-  if(username==='admin'){ toast('No puedes eliminar al admin principal', 'er'); return; }
-  const users = loadUsers().filter(u=>u.username!==username);
-  saveUsers(users);
-  toast('Usuario eliminado');
-  renderUsuarios();
+  // El backend aún no expone DELETE_USER (fuera de alcance del MVP); ver README-DEPLOY.md
+  toast('Eliminar usuarios se hace directamente en la hoja USUARIOS por ahora', 'er');
 }
 
-function renderUsuarios(){
+async function renderUsuarios(){
   const tb = document.getElementById('usuarios-tbody');
   if(!tb) return;
-  const users = loadUsers();
-  const roleLabel = {admin:'Admin', topografo:'Topógrafo', obra:'Obra'};
-  tb.innerHTML = users.map(u=>{
-    const del = u.username==='admin' ? '' : '<button class="btn btn-sm btn-danger" onclick="eliminarUsuario(\''+u.username+'\')"><i class="fas fa-trash"></i></button>';
-    return '<tr><td>'+esc(u.nombre)+'</td><td>'+esc(u.username)+'</td><td><span class="rbadge r-'+u.role+'">'+roleLabel[u.role]+'</span></td><td><div class="actions-cell">'+del+'</div></td></tr>';
-  }).join('');
+  tb.innerHTML = '<tr class="empty-row"><td colspan="4">Cargando...</td></tr>';
+  try {
+    const users = await apiListUsuarios();
+    const roleLabel = {admin:'Admin', topografo:'Topógrafo', obra:'Obra'};
+    if(!users.length){ tb.innerHTML = '<tr class="empty-row"><td colspan="4">Sin usuarios registrados</td></tr>'; return; }
+    tb.innerHTML = users.map(u=>{
+      const del = u.username==='admin@vidusa.com' ? '' : '<button class="btn btn-sm btn-danger" onclick="eliminarUsuario(\''+u.username+'\')"><i class="fas fa-trash"></i></button>';
+      return '<tr><td>'+esc(u.nombre)+'</td><td>'+esc(u.username)+'</td><td><span class="rbadge r-'+u.role+'">'+(roleLabel[u.role]||u.role)+'</span></td><td><div class="actions-cell">'+del+'</div></td></tr>';
+    }).join('');
+  } catch(e){
+    tb.innerHTML = '<tr class="empty-row"><td colspan="4">Error al cargar usuarios: '+esc(e.message)+'</td></tr>';
+  }
 }
 
 function doLogout(){
@@ -745,14 +820,8 @@ function fmtFecha(d){
   return d.toLocaleDateString('es-MX', { day:'2-digit', month:'2-digit', year:'numeric' });
 }
 
-function loadRecs(){
-  try { return JSON.parse(localStorage.getItem('topo_incidencias') || '[]'); }
-  catch(e){ return []; }
-}
-function saveRecs(recs){ localStorage.setItem('topo_incidencias', JSON.stringify(recs)); }
-
-function nextFolio(){
-  const recs = loadRecs();
+async function nextFolio(){
+  const recs = await apiListIncidencias();
   const n = recs.length + 1;
   return 'TOPO-' + String(n).padStart(4,'0');
 }
@@ -779,7 +848,7 @@ function leerFormValues(){
   };
 }
 
-function guardarIncidencia(){
+async function guardarIncidencia(){
   const vals = leerFormValues();
   if(!vals.fraccionamiento || !vals.manzana || !vals.calle || !vals.descSolicitud){
     toast('Completa al menos: Fraccionamiento, Manzana, Calle y Descripción de solicitud', 'er');
@@ -787,7 +856,7 @@ function guardarIncidencia(){
   }
 
   if(editingId){
-    actualizarIncidencia(editingId, vals);
+    await actualizarIncidencia(editingId, vals);
     return;
   }
 
@@ -795,27 +864,33 @@ function guardarIncidencia(){
   const limite = new Date(now.getTime());
   limite.setDate(limite.getDate() + DEADLINE_DIAS);
 
-  const rec = Object.assign({
-    id: 'id_' + Date.now(),
-    folio: nextFolio(),
-    solicitante: CU.nombre,
-    fechaCreacionISO: now.toISOString(),
-    fechaLimiteISO: limite.toISOString(),
-    estatus: 'Pendiente',
-    topografoAsignado: ''
-  }, vals);
+  try {
+    const folio = await nextFolio();
+    const rec = Object.assign({
+      id: 'id_' + Date.now(),
+      folio,
+      solicitante: CU.nombre,
+      fechaCreacionISO: now.toISOString(),
+      fechaLimiteISO: limite.toISOString(),
+      estatus: 'Pendiente',
+      topografoAsignado: ''
+    }, vals);
 
-  const recs = loadRecs();
-  recs.push(rec);
-  saveRecs(recs);
-  toast('Incidencia ' + rec.folio + ' enviada correctamente');
-  limpiarForm();
-  setFechaCreacion();
-  renderAll();
+    await apiCrearIncidencia(rec);
+    toast('Incidencia ' + rec.folio + ' enviada correctamente');
+    limpiarForm();
+    setFechaCreacion();
+    renderAll();
+  } catch(e){
+    toast(e.message || 'No se pudo guardar la incidencia', 'er');
+  }
 }
 
-function actualizarIncidencia(id, vals){
-  const recs = loadRecs();
+async function actualizarIncidencia(id, vals){
+  let recs;
+  try { recs = await apiListIncidencias(); }
+  catch(e){ toast('No se pudo leer la incidencia: ' + e.message, 'er'); return; }
+
   const rec = recs.find(r=>r.id===id);
   if(!rec){ toast('No se encontró la incidencia', 'er'); return; }
 
@@ -834,15 +909,22 @@ function actualizarIncidencia(id, vals){
     return;
   }
 
-  saveRecs(recs);
-  registrarMovimientos(rec.folio, cambios);
-  toast('Incidencia ' + rec.folio + ' actualizada (' + cambios.length + ' cambio(s) registrados)');
-  cancelarEdicion();
-  renderAll();
+  try {
+    await apiActualizarIncidencia(rec);
+    await registrarMovimientos(rec.folio, cambios);
+    toast('Incidencia ' + rec.folio + ' actualizada (' + cambios.length + ' cambio(s) registrados)');
+    cancelarEdicion();
+    renderAll();
+  } catch(e){
+    toast(e.message || 'No se pudo actualizar la incidencia', 'er');
+  }
 }
 
-function iniciarEdicion(id){
-  const rec = loadRecs().find(r=>r.id===id);
+async function iniciarEdicion(id){
+  let recs;
+  try { recs = await apiListIncidencias(); }
+  catch(e){ toast('No se pudo cargar la incidencia: ' + e.message, 'er'); return; }
+  const rec = recs.find(r=>r.id===id);
   if(!rec) return;
   editingId = id;
 
@@ -874,36 +956,32 @@ function cancelarEdicion(){
   document.getElementById('btn-cancelar-edicion').style.display = 'none';
 }
 
-function loadMovimientos(){
-  try { return JSON.parse(localStorage.getItem('topo_movimientos') || '[]'); }
-  catch(e){ return []; }
-}
-function saveMovimientos(movs){ localStorage.setItem('topo_movimientos', JSON.stringify(movs)); }
-
-function registrarMovimientos(folio, cambios){
-  const movs = loadMovimientos();
-  const ahora = new Date().toISOString();
-  cambios.forEach(c=>{
-    movs.push({ fechaISO: ahora, folio, usuario: CU.nombre, campo: c.campo, antes: c.antes, despues: c.despues });
-  });
-  saveMovimientos(movs);
+async function registrarMovimientos(folio, cambios){
+  for(const c of cambios){
+    await apiLogMovimiento(folio, CU.nombre, c.campo, c.antes, c.despues);
+  }
 }
 
-function renderMovimientos(){
+async function renderMovimientos(){
   const tb = document.getElementById('movimientos-tbody');
   if(!tb) return;
-  const q = (document.getElementById('mov-search').value||'').toLowerCase();
-  let movs = loadMovimientos().filter(m=>{
-    if(q && !(m.folio+m.usuario).toLowerCase().includes(q)) return false;
-    return true;
-  }).sort((a,b)=> new Date(b.fechaISO)-new Date(a.fechaISO));
+  tb.innerHTML = '<tr class="empty-row"><td colspan="6">Cargando...</td></tr>';
+  try {
+    const q = (document.getElementById('mov-search').value||'').toLowerCase();
+    let movs = (await apiListMovimientos()).filter(m=>{
+      if(q && !(m.folio+m.usuario).toLowerCase().includes(q)) return false;
+      return true;
+    }).sort((a,b)=> new Date(b.fechaISO)-new Date(a.fechaISO));
 
-  if(!movs.length){ tb.innerHTML = '<tr class="empty-row"><td colspan="6">Sin movimientos registrados</td></tr>'; return; }
-  tb.innerHTML = movs.map(m=>{
-    const f = new Date(m.fechaISO);
-    const fechaTxt = fmtFecha(f) + ' ' + f.toLocaleTimeString('es-MX',{hour:'2-digit',minute:'2-digit'});
-    return '<tr><td>'+fechaTxt+'</td><td>'+esc(m.folio)+'</td><td>'+esc(m.usuario)+'</td><td>'+esc(m.campo)+'</td><td>'+esc(m.antes)+'</td><td>'+esc(m.despues)+'</td></tr>';
-  }).join('');
+    if(!movs.length){ tb.innerHTML = '<tr class="empty-row"><td colspan="6">Sin movimientos registrados</td></tr>'; return; }
+    tb.innerHTML = movs.map(m=>{
+      const f = new Date(m.fechaISO);
+      const fechaTxt = fmtFecha(f) + ' ' + f.toLocaleTimeString('es-MX',{hour:'2-digit',minute:'2-digit'});
+      return '<tr><td>'+fechaTxt+'</td><td>'+esc(m.folio)+'</td><td>'+esc(m.usuario)+'</td><td>'+esc(m.campo)+'</td><td>'+esc(m.antes)+'</td><td>'+esc(m.despues)+'</td></tr>';
+    }).join('');
+  } catch(e){
+    tb.innerHTML = '<tr class="empty-row"><td colspan="6">Error al cargar movimientos: '+esc(e.message)+'</td></tr>';
+  }
 }
 
 function deadlineInfo(rec){
@@ -928,8 +1006,11 @@ function dvFull(label, valor){
   return '<div class="det-item full"><div class="dlabel">'+esc(label)+'</div><div class="dval'+(vacio?' empty':'')+'">'+(vacio?'Sin capturar':esc(valor))+'</div></div>';
 }
 
-function abrirDetalle(id){
-  const rec = loadRecs().find(r=>r.id===id);
+async function abrirDetalle(id){
+  let recs;
+  try { recs = await apiListIncidencias(); }
+  catch(e){ toast('No se pudo cargar el detalle: ' + e.message, 'er'); return; }
+  const rec = recs.find(r=>r.id===id);
   if(!rec) return;
   document.getElementById('det-titulo').innerHTML = '<i class="fas fa-circle-info"></i> ' + esc(rec.folio) + ' &nbsp;' + estadoBadge(rec.estatus);
   const html =
@@ -962,15 +1043,15 @@ function estadoBadge(estatus){
 
 function esc(s){ return (s==null?'':String(s)).replace(/[&<>"']/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
 
-function cambiarEstatus(id, nuevo){
-  const recs = loadRecs();
-  const rec = recs.find(r=>r.id===id);
-  if(!rec) return;
-  if(nuevo==='En proceso') rec.topografoAsignado = CU.nombre;
-  rec.estatus = nuevo;
-  saveRecs(recs);
-  toast('Incidencia ' + rec.folio + ' actualizada a "' + nuevo + '"');
-  renderAll();
+async function cambiarEstatus(id, nuevo){
+  try {
+    const topografoAsignado = (nuevo==='En proceso') ? CU.nombre : undefined;
+    await apiCambiarEstatus(id, nuevo, topografoAsignado);
+    toast('Incidencia actualizada a "' + nuevo + '"');
+    renderAll();
+  } catch(e){
+    toast(e.message || 'No se pudo actualizar el estatus', 'er');
+  }
 }
 
 function toast(msg, type){
@@ -981,13 +1062,17 @@ function toast(msg, type){
   setTimeout(()=>t.remove(), 3200);
 }
 
-function renderAll(){
+async function renderAll(){
   if(!CU) return;
   populateFraccSelects();
-  renderDash();
-  if(CU.role==='obra') renderMias();
-  if(CU.role==='topografo') renderCola();
-  if(CU.role==='admin'){ renderTodas(); renderUsuarios(); renderMovimientos(); }
+  let recs = [];
+  try { recs = await apiListIncidencias(); }
+  catch(e){ toast('Error al cargar incidencias: ' + e.message, 'er'); }
+
+  renderDash(recs);
+  if(CU.role==='obra') renderMias(recs);
+  if(CU.role==='topografo') renderCola(recs);
+  if(CU.role==='admin'){ renderTodas(recs); renderUsuarios(); renderMovimientos(); }
 }
 
 function populateFraccSelects(){
@@ -1005,8 +1090,7 @@ function populateFraccSelects(){
   }
 }
 
-function renderDash(){
-  const recs = loadRecs();
+function renderDash(recs){
   document.getElementById('k-total').textContent = recs.length;
   document.getElementById('k-pend').textContent = recs.filter(r=>r.estatus==='Pendiente').length;
   document.getElementById('k-proc').textContent = recs.filter(r=>r.estatus==='En proceso').length;
@@ -1033,8 +1117,8 @@ function renderDash(){
   }).join('');
 }
 
-function renderMias(){
-  const recs = loadRecs().filter(r=>r.solicitante===CU.nombre).sort((a,b)=> new Date(b.fechaCreacionISO)-new Date(a.fechaCreacionISO));
+function renderMias(recs){
+  recs = recs.filter(r=>r.solicitante===CU.nombre).sort((a,b)=> new Date(b.fechaCreacionISO)-new Date(a.fechaCreacionISO));
   const tb = document.getElementById('mias-tbody');
   if(!recs.length){ tb.innerHTML = '<tr class="empty-row"><td colspan="9">Aún no has creado incidencias</td></tr>'; return; }
   tb.innerHTML = recs.map(r=>{
@@ -1048,8 +1132,8 @@ function renderMias(){
   }).join('');
 }
 
-function renderCola(){
-  const recs = loadRecs().filter(r=>r.estatus!=='Resuelta' && r.estatus!=='Cancelada').sort((a,b)=> new Date(a.fechaLimiteISO)-new Date(b.fechaLimiteISO));
+function renderCola(recs){
+  recs = recs.filter(r=>r.estatus!=='Resuelta' && r.estatus!=='Cancelada').sort((a,b)=> new Date(a.fechaLimiteISO)-new Date(b.fechaLimiteISO));
   document.getElementById('kc-pend').textContent = recs.filter(r=>r.estatus==='Pendiente').length;
   document.getElementById('kc-proc').textContent = recs.filter(r=>r.estatus==='En proceso').length;
   document.getElementById('kc-venc').textContent = recs.filter(r=>deadlineInfo(r).diffDias<0).length;
@@ -1066,11 +1150,11 @@ function renderCola(){
   }).join('');
 }
 
-function renderTodas(){
+function renderTodas(recs){
   const q = (document.getElementById('todas-search').value||'').toLowerCase();
   const frac = document.getElementById('todas-filter-frac').value;
   const st = document.getElementById('todas-filter-status').value;
-  let recs = loadRecs().filter(r=>{
+  recs = recs.filter(r=>{
     if(frac && r.fraccionamiento!==frac) return false;
     if(st && r.estatus!==st) return false;
     if(q && !(r.folio+r.fraccionamiento+r.calle+r.manzana+r.solicitante).toLowerCase().includes(q)) return false;
@@ -1086,11 +1170,14 @@ function renderTodas(){
   }).join('');
 }
 
-function eliminarRec(id){
-  const recs = loadRecs().filter(r=>r.id!==id);
-  saveRecs(recs);
-  toast('Incidencia eliminada');
-  renderAll();
+async function eliminarRec(id){
+  try {
+    await apiEliminarIncidencia(id);
+    toast('Incidencia eliminada');
+    renderAll();
+  } catch(e){
+    toast(e.message || 'No se pudo eliminar la incidencia', 'er');
+  }
 }
 
 // restaurar sesión
