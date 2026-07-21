@@ -585,6 +585,27 @@ tbody tr:hover td{background:rgba(40,83,78,0.04)}
   </div>
 </div>
 
+<!-- ═══════════ MODAL CAMBIAR CONTRASEÑA ═══════════ -->
+<div id="password-overlay" class="modal-overlay" onclick="if(event.target===this)cerrarCambiarPassword()">
+  <div class="modal-card" style="width:400px">
+    <div class="modal-hdr">
+      <div class="modal-title" id="pw-titulo"><i class="fas fa-key"></i> Cambiar contraseña</div>
+      <button class="modal-close" onclick="cerrarCambiarPassword()"><i class="fas fa-xmark"></i></button>
+    </div>
+    <div class="modal-body">
+      <div class="fgroup full">
+        <label>Nueva contraseña</label>
+        <input type="password" id="pw-nueva" placeholder="••••••••" autocomplete="new-password">
+      </div>
+      <div class="err-msg" id="pw-err">Escribe la nueva contraseña.</div>
+      <div class="form-foot" style="border-top:none;padding-top:6px">
+        <button class="btn btn-sec" onclick="cerrarCambiarPassword()">Cancelar</button>
+        <button class="btn btn-primary" onclick="confirmarCambiarPassword()"><i class="fas fa-key"></i> Guardar contraseña</button>
+      </div>
+    </div>
+  </div>
+</div>
+
 <script>
 const API_URL = "https://script.google.com/macros/s/AKfycbziQnai-jWnSjmiIHO2JFHCSF8As1OizAPD8uI_1RA5cpfmpMsfA8DDf7w0I4eevC8DWg/exec";
 const FRACCIONAMIENTOS = ["ADARA","ALCAZAR","ALTAVIA","AMIRA","FUENTES DE JUAREZ","LOS LINOS","MAGNOLIAS","PALMANOVA","PILARES ANTARES","PORTALES DE LINCOLN","PORTO ALEGRE","PORTO BELO","PRIVADA ALBERTA (CANADA)","PUERTA JARDIN","PUERTA ORIENTE","RINCONADA PARAISO","SAN GABRIEL","SAN MANUEL","SOLANA","UNIVERSIDAD GARCIA","VALLE REAL 2","VILLA DE PALMANOVA","VISTAS DEL PARQUE"];
@@ -632,6 +653,10 @@ async function apiListUsuarios(){
 async function apiCrearUsuario(nombre, correo, password, rol){
   const data = await apiPost({ _method:'ADD_USER', nombre, correo, password, rol });
   return { username:data.user.correo, nombre:data.user.nombre, role:data.user.rol };
+}
+
+async function apiCambiarPassword(correo, password){
+  return apiPost({ _method:'CAMBIAR_PASSWORD', correo, password });
 }
 
 function recToApi(rec){
@@ -766,6 +791,33 @@ function eliminarUsuario(username){
   toast('Eliminar usuarios se hace directamente en la hoja USUARIOS por ahora', 'er');
 }
 
+let pendingPasswordCorreo = null;
+
+function abrirCambiarPassword(correo, nombre){
+  pendingPasswordCorreo = correo;
+  document.getElementById('pw-titulo').innerHTML = '<i class="fas fa-key"></i> Cambiar contraseña — ' + esc(nombre);
+  document.getElementById('pw-nueva').value = '';
+  document.getElementById('pw-err').style.display = 'none';
+  document.getElementById('password-overlay').classList.add('open');
+}
+function cerrarCambiarPassword(){
+  pendingPasswordCorreo = null;
+  document.getElementById('password-overlay').classList.remove('open');
+}
+async function confirmarCambiarPassword(){
+  const nueva = document.getElementById('pw-nueva').value;
+  const err = document.getElementById('pw-err');
+  if(!nueva){ err.textContent = 'Escribe la nueva contraseña.'; err.style.display = 'block'; return; }
+  try {
+    await apiCambiarPassword(pendingPasswordCorreo, nueva);
+    toast('Contraseña actualizada correctamente');
+    cerrarCambiarPassword();
+  } catch(e){
+    err.textContent = e.message || 'No se pudo cambiar la contraseña.';
+    err.style.display = 'block';
+  }
+}
+
 async function renderUsuarios(){
   const tb = document.getElementById('usuarios-tbody');
   if(!tb) return;
@@ -775,8 +827,9 @@ async function renderUsuarios(){
     const roleLabel = {admin:'Admin', topografo:'Topógrafo', obra:'Obra'};
     if(!users.length){ tb.innerHTML = '<tr class="empty-row"><td colspan="4">Sin usuarios registrados</td></tr>'; return; }
     tb.innerHTML = users.map(u=>{
+      const pw = '<button class="btn btn-sm btn-sec" onclick="abrirCambiarPassword(\''+u.username+'\',\''+esc(u.nombre)+'\')" title="Cambiar contraseña"><i class="fas fa-key"></i></button>';
       const del = u.username==='admin@vidusa.com' ? '' : '<button class="btn btn-sm btn-danger" onclick="eliminarUsuario(\''+u.username+'\')"><i class="fas fa-trash"></i></button>';
-      return '<tr><td>'+esc(u.nombre)+'</td><td>'+esc(u.username)+'</td><td><span class="rbadge r-'+u.role+'">'+(roleLabel[u.role]||u.role)+'</span></td><td><div class="actions-cell">'+del+'</div></td></tr>';
+      return '<tr><td>'+esc(u.nombre)+'</td><td>'+esc(u.username)+'</td><td><span class="rbadge r-'+u.role+'">'+(roleLabel[u.role]||u.role)+'</span></td><td><div class="actions-cell">'+pw+del+'</div></td></tr>';
     }).join('');
   } catch(e){
     tb.innerHTML = '<tr class="empty-row"><td colspan="4">Error al cargar usuarios: '+esc(e.message)+'</td></tr>';

@@ -162,6 +162,32 @@ function doPost(e) {
     }
   }
 
+  if (method === 'CAMBIAR_PASSWORD') {
+    try {
+      var correoObjetivo = String(body.correo || '').trim().toLowerCase();
+      var passNueva = String(body.password || '');
+      if (!correoObjetivo || !passNueva) {
+        return jsonOut({ status: 'error', message: 'Correo y nueva contraseña son requeridos' });
+      }
+
+      var psheet = getUsuariosSheet();
+      var plr = psheet.getLastRow();
+      if (plr < 2) return jsonOut({ status: 'error', message: 'Sin usuarios registrados' });
+
+      var pcorreos = psheet.getRange(2, 1, plr - 1, HEADERS_USUARIOS.length).getValues();
+      for (var j = 0; j < pcorreos.length; j++) {
+        if (String(pcorreos[j][1]).trim().toLowerCase() === correoObjetivo) {
+          var colPassword = HEADERS_USUARIOS.indexOf('Password') + 1;
+          psheet.getRange(j + 2, colPassword).setValue(passNueva);
+          return jsonOut({ status: 'ok', message: 'Contraseña actualizada' });
+        }
+      }
+      return jsonOut({ status: 'error', message: 'No se encontró ese correo' });
+    } catch (err) {
+      return jsonOut({ status: 'error', message: err.message });
+    }
+  }
+
   if (method === 'ADD_INCIDENCIA' || method === 'UPDATE_INCIDENCIA' ||
       method === 'CAMBIAR_ESTATUS' || method === 'DELETE_INCIDENCIA') {
     try {
