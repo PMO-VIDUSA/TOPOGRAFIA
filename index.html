@@ -426,6 +426,30 @@ tbody tr:hover td{background:rgba(40,83,78,0.04)}
               <label>Solicitante</label>
               <input type="text" id="f-solicitante" readonly>
             </div>
+            <div class="fgroup">
+              <label>Calificación</label>
+              <input type="number" id="f-calificacion" placeholder="Ej. 8" min="0" step="1">
+            </div>
+            <div class="fgroup">
+              <label>Fecha de actividad</label>
+              <input type="date" id="f-fecha-actividad">
+            </div>
+            <div class="fgroup">
+              <label>Fecha requerida</label>
+              <input type="date" id="f-fecha-requerida">
+            </div>
+            <div class="fgroup">
+              <label>Programado</label>
+              <input type="text" id="f-programado" placeholder="Ej. Sí / No / Reprogramado">
+            </div>
+            <div class="fgroup">
+              <label>Semana</label>
+              <input type="text" id="f-semana" placeholder="Ej. Semana 30">
+            </div>
+            <div class="fgroup">
+              <label>Vivienda trazada (lotes)</label>
+              <input type="number" id="f-vivienda-trazada" placeholder="Ej. 12" min="0" step="1">
+            </div>
             <div class="fgroup full">
               <label>Descripción de solicitud</label>
               <textarea id="f-desc-solicitud" placeholder="¿Qué se necesita que topografía revise/trace?"></textarea>
@@ -624,7 +648,13 @@ const CAMPOS_EDITABLES = [
   { key:'descSolicitud',   label:'Descripción de solicitud', input:'f-desc-solicitud' },
   { key:'descActividad',   label:'Descripción de actividad', input:'f-desc-actividad' },
   { key:'comentarios',     label:'Comentarios',      input:'f-comentarios' },
-  { key:'motivoCancelacion', label:'Motivo de cancelación', input:'f-motivo-cancelacion' }
+  { key:'motivoCancelacion', label:'Motivo de cancelación', input:'f-motivo-cancelacion' },
+  { key:'calificacion',     label:'Calificación',        input:'f-calificacion' },
+  { key:'fechaActividad',   label:'Fecha de actividad',  input:'f-fecha-actividad' },
+  { key:'fechaRequerida',   label:'Fecha requerida',     input:'f-fecha-requerida' },
+  { key:'programado',       label:'Programado',          input:'f-programado' },
+  { key:'semana',           label:'Semana',              input:'f-semana' },
+  { key:'viviendaTrazada',  label:'Vivienda trazada (lotes)', input:'f-vivienda-trazada' }
 ];
 
 async function apiGet(){
@@ -665,7 +695,9 @@ function recToApi(rec){
     Manzana: rec.manzana, Calle: rec.calle, Cajon: rec.cajon, DescSolicitud: rec.descSolicitud,
     DescActividad: rec.descActividad, Comentarios: rec.comentarios, MotivoCancelacion: rec.motivoCancelacion,
     Solicitante: rec.solicitante, FechaCreacion: rec.fechaCreacionISO, FechaLimite: rec.fechaLimiteISO,
-    Estatus: rec.estatus, TopografoAsignado: rec.topografoAsignado, Solucion: rec.solucion
+    Estatus: rec.estatus, TopografoAsignado: rec.topografoAsignado, Solucion: rec.solucion,
+    Calificacion: rec.calificacion, FechaActividad: rec.fechaActividad, FechaRequerida: rec.fechaRequerida,
+    Programado: rec.programado, Semana: rec.semana, ViviendaTrazada: rec.viviendaTrazada
   };
 }
 function apiToRec(o){
@@ -674,7 +706,9 @@ function apiToRec(o){
     manzana:o.Manzana, calle:o.Calle, cajon:o.Cajon, descSolicitud:o.DescSolicitud,
     descActividad:o.DescActividad, comentarios:o.Comentarios, motivoCancelacion:o.MotivoCancelacion,
     solicitante:o.Solicitante, fechaCreacionISO:o.FechaCreacion, fechaLimiteISO:o.FechaLimite,
-    estatus:o.Estatus, topografoAsignado:o.TopografoAsignado, solucion:o.Solucion
+    estatus:o.Estatus, topografoAsignado:o.TopografoAsignado, solucion:o.Solucion,
+    calificacion:o.Calificacion, fechaActividad:o.FechaActividad, fechaRequerida:o.FechaRequerida,
+    programado:o.Programado, semana:o.Semana, viviendaTrazada:o.ViviendaTrazada
   };
 }
 
@@ -902,7 +936,8 @@ async function nextFolio(){
 }
 
 function limpiarForm(){
-  ['f-manzana','f-cajon','f-calle','f-desc-solicitud','f-desc-actividad','f-comentarios','f-motivo-cancelacion'].forEach(id=>{
+  ['f-manzana','f-cajon','f-calle','f-desc-solicitud','f-desc-actividad','f-comentarios','f-motivo-cancelacion',
+   'f-calificacion','f-fecha-actividad','f-fecha-requerida','f-programado','f-semana','f-vivienda-trazada'].forEach(id=>{
     document.getElementById(id).value = '';
   });
   document.getElementById('f-fraccionamiento').value = '';
@@ -919,7 +954,13 @@ function leerFormValues(){
     descSolicitud: document.getElementById('f-desc-solicitud').value.trim(),
     descActividad: document.getElementById('f-desc-actividad').value.trim(),
     comentarios: document.getElementById('f-comentarios').value.trim(),
-    motivoCancelacion: document.getElementById('f-motivo-cancelacion').value.trim()
+    motivoCancelacion: document.getElementById('f-motivo-cancelacion').value.trim(),
+    calificacion: document.getElementById('f-calificacion').value.trim(),
+    fechaActividad: document.getElementById('f-fecha-actividad').value,
+    fechaRequerida: document.getElementById('f-fecha-requerida').value,
+    programado: document.getElementById('f-programado').value.trim(),
+    semana: document.getElementById('f-semana').value.trim(),
+    viviendaTrazada: document.getElementById('f-vivienda-trazada').value.trim()
   };
 }
 
@@ -1012,6 +1053,12 @@ async function iniciarEdicion(id){
   document.getElementById('f-desc-actividad').value = rec.descActividad;
   document.getElementById('f-comentarios').value = rec.comentarios;
   document.getElementById('f-motivo-cancelacion').value = rec.motivoCancelacion;
+  document.getElementById('f-calificacion').value = rec.calificacion;
+  document.getElementById('f-fecha-actividad').value = rec.fechaActividad;
+  document.getElementById('f-fecha-requerida').value = rec.fechaRequerida;
+  document.getElementById('f-programado').value = rec.programado;
+  document.getElementById('f-semana').value = rec.semana;
+  document.getElementById('f-vivienda-trazada').value = rec.viviendaTrazada;
   document.getElementById('f-fecha-creacion').value = fmtFecha(new Date(rec.fechaCreacionISO));
   document.getElementById('f-fecha-limite').textContent = fmtFecha(new Date(rec.fechaLimiteISO));
 
@@ -1099,6 +1146,12 @@ async function abrirDetalle(id){
       dv('Fecha de creación', fmtFecha(new Date(rec.fechaCreacionISO))) +
       dv('Fecha límite (7 días)', fmtFecha(new Date(rec.fechaLimiteISO))) +
       dv('Topógrafo asignado', rec.topografoAsignado) +
+      dv('Calificación', rec.calificacion) +
+      dv('Fecha de actividad', rec.fechaActividad) +
+      dv('Fecha requerida', rec.fechaRequerida) +
+      dv('Programado', rec.programado) +
+      dv('Semana', rec.semana) +
+      dv('Vivienda trazada (lotes)', rec.viviendaTrazada) +
       dvFull('Descripción de solicitud', rec.descSolicitud) +
       dvFull('Descripción de actividad', rec.descActividad) +
       dvFull('Comentarios', rec.comentarios) +

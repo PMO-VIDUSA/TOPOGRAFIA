@@ -10,7 +10,8 @@ var HEADERS_INCIDENCIAS = [
   'ID', 'Folio', 'Fraccionamiento', 'TipoProyecto', 'Manzana', 'Calle', 'Cajon',
   'DescSolicitud', 'DescActividad', 'Comentarios', 'MotivoCancelacion',
   'Solicitante', 'FechaCreacion', 'FechaLimite', 'Estatus', 'TopografoAsignado',
-  'Solucion'
+  'Solucion', 'Calificacion', 'FechaActividad', 'FechaRequerida', 'Programado',
+  'Semana', 'ViviendaTrazada'
 ];
 
 var HEADERS_USUARIOS = ['Nombre', 'Correo', 'Password', 'Rol'];
