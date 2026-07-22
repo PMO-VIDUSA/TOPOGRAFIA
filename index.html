@@ -376,7 +376,7 @@ tbody tr:hover td{background:rgba(40,83,78,0.04)}
           <div class="kpi kpi-res"><div class="klabel">Resueltas</div><div class="kval" id="k-res">0</div></div>
         </div>
         <div class="sec-hdr">
-          <div class="search-wrap"><i class="fas fa-search"></i><input type="text" id="dash-search" placeholder="Buscar folio, fraccionamiento, calle..." oninput="renderAll()"></div>
+          <div class="search-wrap"><i class="fas fa-search"></i><input type="text" id="dash-search" placeholder="Buscar folio, proyecto, calle..." oninput="renderAll()"></div>
           <select class="filter-sel" id="dash-filter-status" onchange="renderAll()">
             <option value="">Todos los estatus</option>
             <option value="Pendiente">Pendiente</option>
@@ -387,7 +387,7 @@ tbody tr:hover td{background:rgba(40,83,78,0.04)}
         </div>
         <div class="table-wrap"><div class="table-scroll">
           <table><thead><tr>
-            <th>Folio</th><th>Fraccionamiento</th><th>Tipo</th><th>Manzana</th><th>Calle</th>
+            <th>Folio</th><th>Nombre del Proyecto</th><th>Tipo</th><th>Manzana</th><th>Calle</th>
             <th>Solicitante</th><th>Creación</th><th>Fecha límite</th><th>Estatus</th><th>Acciones</th>
           </tr></thead><tbody id="dash-tbody"></tbody></table>
         </div></div>
@@ -399,7 +399,7 @@ tbody tr:hover td{background:rgba(40,83,78,0.04)}
         <div class="form-card">
           <div class="form-grid">
             <div class="fgroup">
-              <label>Fraccionamiento</label>
+              <label>Nombre del Proyecto</label>
               <select id="f-fraccionamiento">
                 <option value="">Selecciona...</option>
               </select>
@@ -489,7 +489,7 @@ tbody tr:hover td{background:rgba(40,83,78,0.04)}
         <div class="sec-hdr"><div class="sec-title"><i class="fas fa-list-check"></i>Mis incidencias</div></div>
         <div class="table-wrap"><div class="table-scroll">
           <table><thead><tr>
-            <th>Folio</th><th>Fraccionamiento</th><th>Tipo</th><th>Manzana</th><th>Calle</th>
+            <th>Folio</th><th>Nombre del Proyecto</th><th>Tipo</th><th>Manzana</th><th>Calle</th>
             <th>Creación</th><th>Fecha límite</th><th>Estatus</th><th>Acciones</th>
           </tr></thead><tbody id="mias-tbody"></tbody></table>
         </div></div>
@@ -505,7 +505,7 @@ tbody tr:hover td{background:rgba(40,83,78,0.04)}
         </div>
         <div class="table-wrap"><div class="table-scroll">
           <table><thead><tr>
-            <th>Folio</th><th>Fraccionamiento</th><th>Tipo</th><th>Manzana</th><th>Calle</th><th>Cajón (ml)</th>
+            <th>Folio</th><th>Nombre del Proyecto</th><th>Tipo</th><th>Manzana</th><th>Calle</th><th>Cajón (ml)</th>
             <th>Solicitante</th><th>Fecha límite</th><th>Estatus</th><th>Acciones</th>
           </tr></thead><tbody id="cola-tbody"></tbody></table>
         </div></div>
@@ -516,7 +516,7 @@ tbody tr:hover td{background:rgba(40,83,78,0.04)}
         <div class="sec-hdr"><div class="sec-title"><i class="fas fa-table-list"></i>Todas las incidencias</div></div>
         <div class="sec-hdr">
           <div class="search-wrap"><i class="fas fa-search"></i><input type="text" id="todas-search" placeholder="Buscar..." oninput="renderAll()"></div>
-          <select class="filter-sel" id="todas-filter-frac" onchange="renderAll()"><option value="">Todos los fraccionamientos</option></select>
+          <select class="filter-sel" id="todas-filter-frac" onchange="renderAll()"><option value="">Todos los proyectos</option></select>
           <select class="filter-sel" id="todas-filter-status" onchange="renderAll()">
             <option value="">Todos los estatus</option>
             <option value="Pendiente">Pendiente</option>
@@ -527,7 +527,7 @@ tbody tr:hover td{background:rgba(40,83,78,0.04)}
         </div>
         <div class="table-wrap"><div class="table-scroll">
           <table><thead><tr>
-            <th>Folio</th><th>Fraccionamiento</th><th>Tipo</th><th>Manzana</th><th>Calle</th><th>Cajón (ml)</th>
+            <th>Folio</th><th>Nombre del Proyecto</th><th>Tipo</th><th>Manzana</th><th>Calle</th><th>Cajón (ml)</th>
             <th>Solicitante</th><th>Creación</th><th>Fecha límite</th><th>Estatus</th><th>Acciones</th>
           </tr></thead><tbody id="todas-tbody"></tbody></table>
         </div></div>
@@ -641,7 +641,7 @@ let selTipo = 'Urbanización';
 let editingId = null; // id de la incidencia que se está editando (Obra), null = alta nueva
 
 const CAMPOS_EDITABLES = [
-  { key:'fraccionamiento', label:'Fraccionamiento', input:'f-fraccionamiento' },
+  { key:'fraccionamiento', label:'Nombre del Proyecto', input:'f-fraccionamiento' },
   { key:'tipoProyecto',    label:'Tipo de proyecto', input:null },
   { key:'manzana',         label:'Manzana',          input:'f-manzana' },
   { key:'cajon',           label:'Cajón (ml)',       input:'f-cajon' },
@@ -968,7 +968,7 @@ function leerFormValues(){
 async function guardarIncidencia(){
   const vals = leerFormValues();
   if(!vals.fraccionamiento || !vals.manzana || !vals.calle || !vals.descSolicitud){
-    toast('Completa al menos: Fraccionamiento, Manzana, Calle y Descripción de solicitud', 'er');
+    toast('Completa al menos: Nombre del Proyecto, Manzana, Calle y Descripción de solicitud', 'er');
     return;
   }
 
@@ -1138,7 +1138,7 @@ async function abrirDetalle(id){
   document.getElementById('det-titulo').innerHTML = '<i class="fas fa-circle-info"></i> ' + esc(rec.folio) + ' &nbsp;' + estadoBadge(rec.estatus);
   const html =
     '<div class="det-grid">' +
-      dv('Fraccionamiento', rec.fraccionamiento) +
+      dv('Nombre del Proyecto', rec.fraccionamiento) +
       dv('Tipo de proyecto', rec.tipoProyecto) +
       dv('Manzana', rec.manzana) +
       dv('Calle', rec.calle) +

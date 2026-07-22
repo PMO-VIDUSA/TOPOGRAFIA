@@ -6,8 +6,22 @@ var SHEET_INCIDENCIAS = 'INCIDENCIAS';
 var SHEET_USUARIOS    = 'USUARIOS';
 var SHEET_MOVIMIENTOS = 'MOVIMIENTOS';
 
+// Claves internas — las usa la API para leer/escribir JSON. NO renombrar
+// (romper esto desalinea el contrato con index.html). Para cambiar cómo se
+// ve la columna en el Sheet, edita SHEET_HEADERS_INCIDENCIAS de abajo.
 var HEADERS_INCIDENCIAS = [
   'ID', 'Folio', 'Fraccionamiento', 'TipoProyecto', 'Manzana', 'Calle', 'Cajon',
+  'DescSolicitud', 'DescActividad', 'Comentarios', 'MotivoCancelacion',
+  'Solicitante', 'FechaCreacion', 'FechaLimite', 'Estatus', 'TopografoAsignado',
+  'Solucion', 'Calificacion', 'FechaActividad', 'FechaRequerida', 'Programado',
+  'Semana', 'ViviendaTrazada'
+];
+
+// Texto visible en la fila de encabezado del Google Sheet — mismo orden y
+// misma longitud que HEADERS_INCIDENCIAS (posición i = misma columna).
+var SHEET_HEADERS_INCIDENCIAS = [
+  'ID de lista de compr.', 'Folio', 'Nombre del Proyecto', 'TipoProyecto', 'Manzana', 'Calle',
+  'Cajón (metros lineales)',
   'DescSolicitud', 'DescActividad', 'Comentarios', 'MotivoCancelacion',
   'Solicitante', 'FechaCreacion', 'FechaLimite', 'Estatus', 'TopografoAsignado',
   'Solucion', 'Calificacion', 'FechaActividad', 'FechaRequerida', 'Programado',
@@ -33,12 +47,13 @@ function getOrCreateSheet_(name, headers) {
 }
 
 function getIncidenciasSheet() {
-  var sheet = getOrCreateSheet_(SHEET_INCIDENCIAS, HEADERS_INCIDENCIAS);
-  // Migración: si la hoja ya existía con menos columnas (versión anterior sin
-  // 'Solucion'), extiende el encabezado sin tocar los datos existentes.
-  if (sheet.getLastColumn() < HEADERS_INCIDENCIAS.length) {
-    sheet.getRange(1, 1, 1, HEADERS_INCIDENCIAS.length).setValues([HEADERS_INCIDENCIAS]);
-  }
+  var ss = SpreadsheetApp.getActiveSpreadsheet();
+  var sheet = ss.getSheetByName(SHEET_INCIDENCIAS);
+  if (!sheet) sheet = ss.insertSheet(SHEET_INCIDENCIAS);
+  // Siempre sincroniza el texto del encabezado visible (fila 1) con
+  // SHEET_HEADERS_INCIDENCIAS. Solo toca la fila 1, nunca los datos.
+  sheet.getRange(1, 1, 1, SHEET_HEADERS_INCIDENCIAS.length).setValues([SHEET_HEADERS_INCIDENCIAS]);
+  sheet.setFrozenRows(1);
   return sheet;
 }
 
