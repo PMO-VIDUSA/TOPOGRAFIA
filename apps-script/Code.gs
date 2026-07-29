@@ -49,11 +49,19 @@ function getOrCreateSheet_(name, headers) {
 function getIncidenciasSheet() {
   var ss = SpreadsheetApp.getActiveSpreadsheet();
   var sheet = ss.getSheetByName(SHEET_INCIDENCIAS);
-  if (!sheet) sheet = ss.insertSheet(SHEET_INCIDENCIAS);
-  // Siempre sincroniza el texto del encabezado visible (fila 1) con
-  // SHEET_HEADERS_INCIDENCIAS. Solo toca la fila 1, nunca los datos.
-  sheet.getRange(1, 1, 1, SHEET_HEADERS_INCIDENCIAS.length).setValues([SHEET_HEADERS_INCIDENCIAS]);
-  sheet.setFrozenRows(1);
+  if (!sheet) {
+    sheet = ss.insertSheet(SHEET_INCIDENCIAS);
+    sheet.getRange(1, 1, 1, SHEET_HEADERS_INCIDENCIAS.length).setValues([SHEET_HEADERS_INCIDENCIAS]);
+    sheet.setFrozenRows(1);
+    return sheet;
+  }
+  // Solo reescribe el encabezado (fila 1) si de verdad cambió — evita una
+  // escritura innecesaria en cada lectura (doGet se llama muy seguido).
+  var actual = sheet.getRange(1, 1, 1, SHEET_HEADERS_INCIDENCIAS.length).getValues()[0];
+  var distinto = actual.some(function(v, i) { return v !== SHEET_HEADERS_INCIDENCIAS[i]; });
+  if (distinto) {
+    sheet.getRange(1, 1, 1, SHEET_HEADERS_INCIDENCIAS.length).setValues([SHEET_HEADERS_INCIDENCIAS]);
+  }
   return sheet;
 }
 
@@ -254,6 +262,24 @@ function doPost(e) {
       var newMov = HEADERS_MOVIMIENTOS.map(function(h) { return body[h] !== undefined ? body[h] : ''; });
       msheet.appendRow(newMov);
       return jsonOut({ status: 'ok', action: 'movimiento_registrado' });
+    } catch (err) {
+      return jsonOut({ status: 'error', message: err.message });
+    }
+  }
+
+  // Registra varios cambios de una sola vez (una edición con N campos
+  // modificados) en un solo viaje de red, en vez de N POSTs seguidos.
+  if (method === 'LOG_MOVIMIENTOS') {
+    try {
+      var mmsheet = getMovimientosSheet();
+      var cambios = body.cambios || [];
+      if (cambios.length) {
+        var rows = cambios.map(function(c) {
+          return [c.Fecha || new Date().toISOString(), c.Folio, c.Usuario, c.Campo, c.ValorAnterior, c.ValorNuevo];
+        });
+        mmsheet.getRange(mmsheet.getLastRow() + 1, 1, rows.length, HEADERS_MOVIMIENTOS.length).setValues(rows);
+      }
+      return jsonOut({ status: 'ok', action: 'movimientos_registrados', count: cambios.length });
     } catch (err) {
       return jsonOut({ status: 'error', message: err.message });
     }

@@ -376,8 +376,8 @@ tbody tr:hover td{background:rgba(40,83,78,0.04)}
           <div class="kpi kpi-res"><div class="klabel">Resueltas</div><div class="kval" id="k-res">0</div></div>
         </div>
         <div class="sec-hdr">
-          <div class="search-wrap"><i class="fas fa-search"></i><input type="text" id="dash-search" placeholder="Buscar folio, proyecto, calle..." oninput="renderAll()"></div>
-          <select class="filter-sel" id="dash-filter-status" onchange="renderAll()">
+          <div class="search-wrap"><i class="fas fa-search"></i><input type="text" id="dash-search" placeholder="Buscar folio, proyecto, calle..." oninput="renderFromCache()"></div>
+          <select class="filter-sel" id="dash-filter-status" onchange="renderFromCache()">
             <option value="">Todos los estatus</option>
             <option value="Pendiente">Pendiente</option>
             <option value="En proceso">En proceso</option>
@@ -515,9 +515,9 @@ tbody tr:hover td{background:rgba(40,83,78,0.04)}
       <div class="page" id="page-todas">
         <div class="sec-hdr"><div class="sec-title"><i class="fas fa-table-list"></i>Todas las incidencias</div></div>
         <div class="sec-hdr">
-          <div class="search-wrap"><i class="fas fa-search"></i><input type="text" id="todas-search" placeholder="Buscar..." oninput="renderAll()"></div>
-          <select class="filter-sel" id="todas-filter-frac" onchange="renderAll()"><option value="">Todos los proyectos</option></select>
-          <select class="filter-sel" id="todas-filter-status" onchange="renderAll()">
+          <div class="search-wrap"><i class="fas fa-search"></i><input type="text" id="todas-search" placeholder="Buscar..." oninput="renderFromCache()"></div>
+          <select class="filter-sel" id="todas-filter-frac" onchange="renderFromCache()"><option value="">Todos los proyectos</option></select>
+          <select class="filter-sel" id="todas-filter-status" onchange="renderFromCache()">
             <option value="">Todos los estatus</option>
             <option value="Pendiente">Pendiente</option>
             <option value="En proceso">En proceso</option>
@@ -565,7 +565,7 @@ tbody tr:hover td{background:rgba(40,83,78,0.04)}
         <div class="sec-hdr"><div class="sec-title"><i class="fas fa-clock-rotate-left"></i>Registro de movimientos</div></div>
         <p style="font-size:12px;color:var(--muted);margin-bottom:14px">Historial de modificaciones hechas por Obra sobre incidencias ya creadas. Visible solo para Admin.</p>
         <div class="sec-hdr">
-          <div class="search-wrap"><i class="fas fa-search"></i><input type="text" id="mov-search" placeholder="Buscar por folio o usuario..." oninput="renderMovimientos()"></div>
+          <div class="search-wrap"><i class="fas fa-search"></i><input type="text" id="mov-search" placeholder="Buscar por folio o usuario..." oninput="renderFromCache()"></div>
         </div>
         <div class="table-wrap"><div class="table-scroll">
           <table><thead><tr>
@@ -640,6 +640,10 @@ let CU = null;       // usuario actual {username, nombre, role}
 let selTipo = 'Urbanización';
 let editingId = null; // id de la incidencia que se está editando (Obra), null = alta nueva
 
+// Caché en memoria del último doGet — evita volver a pedir todo al servidor
+// en cada tecleo de búsqueda/filtro o cada vez que se abre un detalle.
+let DATA_CACHE = { incidencias: [], usuarios: [], movimientos: [] };
+
 const CAMPOS_EDITABLES = [
   { key:'fraccionamiento', label:'Nombre del Proyecto', input:'f-fraccionamiento' },
   { key:'tipoProyecto',    label:'Tipo de proyecto', input:null },
@@ -676,11 +680,6 @@ async function apiPost(payload){
   return data;
 }
 
-async function apiListUsuarios(){
-  const data = await apiGet();
-  return data.usuarios.map(u=>({ username:u.Correo, nombre:u.Nombre, role:u.Rol }));
-}
-
 async function apiCrearUsuario(nombre, correo, password, rol){
   const data = await apiPost({ _method:'ADD_USER', nombre, correo, password, rol });
   return { username:data.user.correo, nombre:data.user.nombre, role:data.user.rol };
@@ -713,10 +712,6 @@ function apiToRec(o){
   };
 }
 
-async function apiListIncidencias(){
-  const data = await apiGet();
-  return data.incidencias.map(apiToRec);
-}
 async function apiCrearIncidencia(rec){
   return apiPost(Object.assign({ _method:'ADD_INCIDENCIA' }, recToApi(rec)));
 }
@@ -733,19 +728,14 @@ async function apiEliminarIncidencia(id){
   return apiPost({ _method:'DELETE_INCIDENCIA', ID:id });
 }
 
-async function apiListMovimientos(){
-  const data = await apiGet();
-  return data.movimientos.map(m=>({
-    fechaISO: m.Fecha, folio: m.Folio, usuario: m.Usuario,
-    campo: m.Campo, antes: m.ValorAnterior, despues: m.ValorNuevo
-  }));
-}
-
-async function apiLogMovimiento(folio, usuario, campo, antes, despues){
+async function apiLogMovimientos(folio, usuario, cambios){
+  const fecha = new Date().toISOString();
   return apiPost({
-    _method: 'LOG_MOVIMIENTO',
-    Fecha: new Date().toISOString(), Folio: folio, Usuario: usuario,
-    Campo: campo, ValorAnterior: antes, ValorNuevo: despues
+    _method: 'LOG_MOVIMIENTOS',
+    cambios: cambios.map(c => ({
+      Fecha: fecha, Folio: folio, Usuario: usuario,
+      Campo: c.campo, ValorAnterior: c.antes, ValorNuevo: c.despues
+    }))
   });
 }
 
@@ -815,7 +805,7 @@ async function crearUsuario(){
     await apiCrearUsuario(nombre, username, password, role);
     toast('Usuario ' + nombre + ' creado con rol ' + role);
     ['nu-nombre','nu-user','nu-pass'].forEach(id=>document.getElementById(id).value='');
-    renderUsuarios();
+    renderAll();
   } catch(e){
     toast(e.message || 'No se pudo crear el usuario', 'er');
   }
@@ -853,22 +843,16 @@ async function confirmarCambiarPassword(){
   }
 }
 
-async function renderUsuarios(){
+function renderUsuarios(users){
   const tb = document.getElementById('usuarios-tbody');
   if(!tb) return;
-  tb.innerHTML = '<tr class="empty-row"><td colspan="4">Cargando...</td></tr>';
-  try {
-    const users = await apiListUsuarios();
-    const roleLabel = {admin:'Admin', topografo:'Topógrafo', obra:'Obra'};
-    if(!users.length){ tb.innerHTML = '<tr class="empty-row"><td colspan="4">Sin usuarios registrados</td></tr>'; return; }
-    tb.innerHTML = users.map(u=>{
-      const pw = '<button class="btn btn-sm btn-sec" onclick="abrirCambiarPassword(\''+u.username+'\',\''+esc(u.nombre)+'\')" title="Cambiar contraseña"><i class="fas fa-key"></i></button>';
-      const del = u.username==='admin@vidusa.com' ? '' : '<button class="btn btn-sm btn-danger" onclick="eliminarUsuario(\''+u.username+'\')"><i class="fas fa-trash"></i></button>';
-      return '<tr><td>'+esc(u.nombre)+'</td><td>'+esc(u.username)+'</td><td><span class="rbadge r-'+u.role+'">'+(roleLabel[u.role]||u.role)+'</span></td><td><div class="actions-cell">'+pw+del+'</div></td></tr>';
-    }).join('');
-  } catch(e){
-    tb.innerHTML = '<tr class="empty-row"><td colspan="4">Error al cargar usuarios: '+esc(e.message)+'</td></tr>';
-  }
+  const roleLabel = {admin:'Admin', topografo:'Topógrafo', obra:'Obra'};
+  if(!users.length){ tb.innerHTML = '<tr class="empty-row"><td colspan="4">Sin usuarios registrados</td></tr>'; return; }
+  tb.innerHTML = users.map(u=>{
+    const pw = '<button class="btn btn-sm btn-sec" onclick="abrirCambiarPassword(\''+u.username+'\',\''+esc(u.nombre)+'\')" title="Cambiar contraseña"><i class="fas fa-key"></i></button>';
+    const del = u.username==='admin@vidusa.com' ? '' : '<button class="btn btn-sm btn-danger" onclick="eliminarUsuario(\''+u.username+'\')"><i class="fas fa-trash"></i></button>';
+    return '<tr><td>'+esc(u.nombre)+'</td><td>'+esc(u.username)+'</td><td><span class="rbadge r-'+u.role+'">'+(roleLabel[u.role]||u.role)+'</span></td><td><div class="actions-cell">'+pw+del+'</div></td></tr>';
+  }).join('');
 }
 
 function doLogout(){
@@ -931,8 +915,7 @@ function fmtFecha(d){
 }
 
 async function nextFolio(){
-  const recs = await apiListIncidencias();
-  const n = recs.length + 1;
+  const n = DATA_CACHE.incidencias.length + 1;
   return 'TOPO-' + String(n).padStart(4,'0');
 }
 
@@ -1004,11 +987,7 @@ async function guardarIncidencia(){
 }
 
 async function actualizarIncidencia(id, vals){
-  let recs;
-  try { recs = await apiListIncidencias(); }
-  catch(e){ toast('No se pudo leer la incidencia: ' + e.message, 'er'); return; }
-
-  const rec = recs.find(r=>r.id===id);
+  const rec = DATA_CACHE.incidencias.find(r=>r.id===id);
   if(!rec){ toast('No se encontró la incidencia', 'er'); return; }
 
   const cambios = [];
@@ -1038,10 +1017,7 @@ async function actualizarIncidencia(id, vals){
 }
 
 async function iniciarEdicion(id){
-  let recs;
-  try { recs = await apiListIncidencias(); }
-  catch(e){ toast('No se pudo cargar la incidencia: ' + e.message, 'er'); return; }
-  const rec = recs.find(r=>r.id===id);
+  const rec = DATA_CACHE.incidencias.find(r=>r.id===id);
   if(!rec) return;
   editingId = id;
 
@@ -1080,31 +1056,25 @@ function cancelarEdicion(){
 }
 
 async function registrarMovimientos(folio, cambios){
-  for(const c of cambios){
-    await apiLogMovimiento(folio, CU.nombre, c.campo, c.antes, c.despues);
-  }
+  if(!cambios.length) return;
+  await apiLogMovimientos(folio, CU.nombre, cambios);
 }
 
-async function renderMovimientos(){
+function renderMovimientos(movs){
   const tb = document.getElementById('movimientos-tbody');
   if(!tb) return;
-  tb.innerHTML = '<tr class="empty-row"><td colspan="6">Cargando...</td></tr>';
-  try {
-    const q = (document.getElementById('mov-search').value||'').toLowerCase();
-    let movs = (await apiListMovimientos()).filter(m=>{
-      if(q && !(m.folio+m.usuario).toLowerCase().includes(q)) return false;
-      return true;
-    }).sort((a,b)=> new Date(b.fechaISO)-new Date(a.fechaISO));
+  const q = (document.getElementById('mov-search').value||'').toLowerCase();
+  movs = movs.filter(m=>{
+    if(q && !(m.folio+m.usuario).toLowerCase().includes(q)) return false;
+    return true;
+  }).sort((a,b)=> new Date(b.fechaISO)-new Date(a.fechaISO));
 
-    if(!movs.length){ tb.innerHTML = '<tr class="empty-row"><td colspan="6">Sin movimientos registrados</td></tr>'; return; }
-    tb.innerHTML = movs.map(m=>{
-      const f = new Date(m.fechaISO);
-      const fechaTxt = fmtFecha(f) + ' ' + f.toLocaleTimeString('es-MX',{hour:'2-digit',minute:'2-digit'});
-      return '<tr><td>'+fechaTxt+'</td><td>'+esc(m.folio)+'</td><td>'+esc(m.usuario)+'</td><td>'+esc(m.campo)+'</td><td>'+esc(m.antes)+'</td><td>'+esc(m.despues)+'</td></tr>';
-    }).join('');
-  } catch(e){
-    tb.innerHTML = '<tr class="empty-row"><td colspan="6">Error al cargar movimientos: '+esc(e.message)+'</td></tr>';
-  }
+  if(!movs.length){ tb.innerHTML = '<tr class="empty-row"><td colspan="6">Sin movimientos registrados</td></tr>'; return; }
+  tb.innerHTML = movs.map(m=>{
+    const f = new Date(m.fechaISO);
+    const fechaTxt = fmtFecha(f) + ' ' + f.toLocaleTimeString('es-MX',{hour:'2-digit',minute:'2-digit'});
+    return '<tr><td>'+fechaTxt+'</td><td>'+esc(m.folio)+'</td><td>'+esc(m.usuario)+'</td><td>'+esc(m.campo)+'</td><td>'+esc(m.antes)+'</td><td>'+esc(m.despues)+'</td></tr>';
+  }).join('');
 }
 
 function deadlineInfo(rec){
@@ -1129,11 +1099,8 @@ function dvFull(label, valor){
   return '<div class="det-item full"><div class="dlabel">'+esc(label)+'</div><div class="dval'+(vacio?' empty':'')+'">'+(vacio?'Sin capturar':esc(valor))+'</div></div>';
 }
 
-async function abrirDetalle(id){
-  let recs;
-  try { recs = await apiListIncidencias(); }
-  catch(e){ toast('No se pudo cargar el detalle: ' + e.message, 'er'); return; }
-  const rec = recs.find(r=>r.id===id);
+function abrirDetalle(id){
+  const rec = DATA_CACHE.incidencias.find(r=>r.id===id);
   if(!rec) return;
   document.getElementById('det-titulo').innerHTML = '<i class="fas fa-circle-info"></i> ' + esc(rec.folio) + ' &nbsp;' + estadoBadge(rec.estatus);
   const html =
@@ -1214,17 +1181,34 @@ function toast(msg, type){
   setTimeout(()=>t.remove(), 3200);
 }
 
-async function renderAll(){
+// Repinta con lo último guardado en DATA_CACHE, sin volver a pedir nada al
+// servidor. Úsalo para búsquedas/filtros locales (oninput/onchange).
+function renderFromCache(){
   if(!CU) return;
-  populateFraccSelects();
-  let recs = [];
-  try { recs = await apiListIncidencias(); }
-  catch(e){ toast('Error al cargar incidencias: ' + e.message, 'er'); }
-
+  const recs = DATA_CACHE.incidencias;
   renderDash(recs);
   if(CU.role==='obra') renderMias(recs);
   if(CU.role==='topografo') renderCola(recs);
-  if(CU.role==='admin'){ renderTodas(recs); renderUsuarios(); renderMovimientos(); }
+  if(CU.role==='admin'){ renderTodas(recs); renderUsuarios(DATA_CACHE.usuarios); renderMovimientos(DATA_CACHE.movimientos); }
+}
+
+// Trae TODO del servidor en un solo viaje de red (antes eran hasta 3: uno
+// por incidencias, uno por usuarios y uno por movimientos) y repinta.
+async function renderAll(){
+  if(!CU) return;
+  populateFraccSelects();
+  try {
+    const data = await apiGet();
+    DATA_CACHE.incidencias = data.incidencias.map(apiToRec);
+    DATA_CACHE.usuarios = data.usuarios.map(u=>({ username:u.Correo, nombre:u.Nombre, role:u.Rol }));
+    DATA_CACHE.movimientos = data.movimientos.map(m=>({
+      fechaISO: m.Fecha, folio: m.Folio, usuario: m.Usuario,
+      campo: m.Campo, antes: m.ValorAnterior, despues: m.ValorNuevo
+    }));
+  } catch(e){
+    toast('Error al cargar datos: ' + e.message, 'er');
+  }
+  renderFromCache();
 }
 
 function populateFraccSelects(){
