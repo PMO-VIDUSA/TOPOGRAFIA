@@ -14,9 +14,9 @@
    VIDUSA PMO DESIGN SYSTEM (clonado de BD 8D)
 ═══════════════════════════════════════════════ */
 :root {
-  --bg:           #E9F2E7;
-  --bg2:          #DCE9DA;
-  --card-solid:   #E6EFE4;
+  --bg:           #EEF3F1;
+  --bg2:          #E4EBE8;
+  --card-solid:   #F3F6F4;
   --card:         rgba(255,255,255,0.72);
 
   --primary:      #28534E;
@@ -60,7 +60,8 @@
 
 *,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
 body{font-family:'Inter',system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--text);height:100vh;overflow:hidden;font-size:14px;-webkit-font-smoothing:antialiased}
-body::before{content:'';position:fixed;inset:0;background:radial-gradient(ellipse 70% 50% at 5% 0%,rgba(1,200,76,0.06) 0%,transparent 60%),radial-gradient(ellipse 50% 40% at 95% 100%,rgba(40,83,78,0.08) 0%,transparent 55%);pointer-events:none;z-index:0}
+body::before{content:'';position:fixed;inset:0;background:radial-gradient(ellipse 60% 45% at 8% 0%,rgba(1,200,76,0.07) 0%,transparent 58%),radial-gradient(ellipse 45% 38% at 96% 100%,rgba(40,83,78,0.09) 0%,transparent 52%),linear-gradient(180deg,#F6F9F7,#EAF0EC);pointer-events:none;z-index:0}
+body::after{content:'';position:fixed;inset:0;background-image:linear-gradient(rgba(40,83,78,0.025) 1px,transparent 1px),linear-gradient(90deg,rgba(40,83,78,0.025) 1px,transparent 1px);background-size:34px 34px;pointer-events:none;z-index:0}
 a{color:var(--primary);text-decoration:none}
 
 ::-webkit-scrollbar{width:5px;height:5px}
@@ -68,168 +69,246 @@ a{color:var(--primary);text-decoration:none}
 ::-webkit-scrollbar-thumb{background:rgba(40,83,78,0.18);border-radius:4px}
 ::-webkit-scrollbar-thumb:hover{background:rgba(40,83,78,0.32)}
 
-/* ─── LOGIN ─── */
-#login-page{display:flex;align-items:center;justify-content:center;height:100vh;position:relative;z-index:1}
+/* ─── LOGIN — "Topografía en movimiento" ─── */
+#login-page{
+  display:flex;align-items:center;justify-content:center;height:100vh;
+  position:relative;z-index:1;overflow:hidden;
+  background:
+    radial-gradient(ellipse 55% 50% at 12% 15%, rgba(1,200,76,0.14) 0%, transparent 62%),
+    radial-gradient(ellipse 45% 45% at 92% 88%, rgba(255,170,0,0.10) 0%, transparent 58%),
+    linear-gradient(160deg,#081815 0%,#0C2420 42%,#081B22 100%);
+}
+/* blueprint grid */
+#login-page::after{
+  content:'';position:absolute;inset:-2px;pointer-events:none;
+  background-image:
+    linear-gradient(rgba(255,255,255,0.05) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(255,255,255,0.05) 1px,transparent 1px);
+  background-size:44px 44px;
+  -webkit-mask-image:radial-gradient(ellipse 85% 80% at 50% 45%,#000 35%,transparent 92%);
+  mask-image:radial-gradient(ellipse 85% 80% at 50% 45%,#000 35%,transparent 92%);
+}
+.topo-contours{position:absolute;inset:0;width:100%;height:100%;opacity:0.5;animation:contourDrift 46s ease-in-out infinite}
+.topo-contours path{fill:none;stroke:rgba(1,200,76,0.55);stroke-width:1}
+.topo-contours path:nth-child(3n){stroke:rgba(255,170,0,0.35)}
+.topo-contours path:nth-child(5n){stroke:rgba(255,255,255,0.16)}
+@keyframes contourDrift{0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(-2.5%,-2%) scale(1.04)}}
+.scan-line{position:absolute;top:0;bottom:0;width:1px;z-index:1;pointer-events:none;
+  background:linear-gradient(180deg,transparent 5%,rgba(1,200,76,0.85) 50%,transparent 95%);
+  box-shadow:0 0 24px 3px rgba(1,200,76,0.45);
+  animation:scanMove 7s cubic-bezier(0.65,0,0.35,1) infinite}
+@keyframes scanMove{0%,100%{left:6%}50%{left:94%}}
+.geo-readout{position:absolute;z-index:1;font-family:'Courier New',monospace;font-size:11px;letter-spacing:1px;color:rgba(1,200,76,0.55);pointer-events:none;text-transform:uppercase}
+.geo-readout.tl{top:26px;left:30px}
+.geo-readout.br{bottom:26px;right:30px;text-align:right}
+.geo-readout .l2{color:rgba(255,255,255,0.32);margin-top:3px}
+
 .login-card{
-  background:rgba(255,255,255,0.9);
-  backdrop-filter:var(--blur);-webkit-backdrop-filter:var(--blur);
-  border:1px solid var(--border2);border-radius:22px;
-  padding:48px 44px;width:440px;
-  box-shadow:0 24px 64px rgba(40,83,78,0.18),0 2px 8px rgba(40,83,78,0.08);
-  animation:loginIn 0.55s cubic-bezier(0.34,1.4,0.64,1) both;
+  background:rgba(10,26,23,0.68);
+  backdrop-filter:var(--blur) saturate(140%);-webkit-backdrop-filter:var(--blur) saturate(140%);
+  border:1px solid rgba(1,200,76,0.2);border-radius:20px;
+  padding:48px 44px;width:440px;z-index:2;
+  box-shadow:0 30px 80px rgba(0,0,0,0.55),0 0 0 1px rgba(255,255,255,0.04) inset,0 0 60px rgba(1,200,76,0.06);
+  animation:loginIn 0.6s cubic-bezier(0.34,1.4,0.64,1) both;
   position:relative;overflow:hidden
 }
-.login-card::before{content:'';position:absolute;top:0;left:0;right:0;height:4px;background:linear-gradient(90deg,var(--primary-dark),var(--primary),var(--accent),var(--primary));border-radius:22px 22px 0 0}
+.login-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,transparent,var(--accent),#ffaa00,var(--accent),transparent);background-size:200% 100%;animation:sweepBar 5s linear infinite}
+@keyframes sweepBar{0%{background-position:0% 0}100%{background-position:200% 0}}
 @keyframes loginIn{from{opacity:0;transform:translateY(32px) scale(0.95)}to{opacity:1;transform:translateY(0) scale(1)}}
 
-.login-brand{text-align:center;margin-bottom:36px}
-.login-brand .icon{width:60px;height:60px;border-radius:16px;background:linear-gradient(135deg,var(--primary),var(--primary-dark));display:flex;align-items:center;justify-content:center;margin:0 auto 16px;box-shadow:0 8px 24px rgba(40,83,78,0.3)}
-.login-brand .icon i{font-size:26px;color:#fff}
-.login-brand .name{font-size:22px;font-weight:900;color:var(--primary);letter-spacing:1.5px}
-.login-brand .sub{font-size:12px;color:var(--muted);margin-top:6px;letter-spacing:0.2px}
-
-.fgroup{margin-bottom:18px}
-.fgroup label{display:block;font-size:11px;color:var(--text2);margin-bottom:8px;font-weight:700;text-transform:uppercase;letter-spacing:0.6px}
-.fgroup input,.fgroup select,.fgroup textarea{
-  width:100%;background:#fff;border:1px solid var(--border2);
-  border-radius:var(--r-sm);padding:11px 15px;color:var(--text);
-  font-size:14px;font-family:inherit;transition:var(--t);outline:none
+.login-brand{text-align:center;margin-bottom:34px}
+.login-brand .icon{
+  width:64px;height:64px;border-radius:16px;position:relative;
+  background:linear-gradient(135deg,#0F3830,#0A2420);
+  border:1px solid rgba(1,200,76,0.35);
+  display:flex;align-items:center;justify-content:center;margin:0 auto 16px;
+  box-shadow:0 8px 24px rgba(0,0,0,0.4)
 }
-.fgroup input:focus,.fgroup select:focus,.fgroup textarea:focus{border-color:var(--primary);box-shadow:0 0 0 3px var(--primary-dim)}
-.fgroup input::placeholder{color:var(--muted)}
-.fgroup textarea{resize:vertical;min-height:76px}
+.login-brand .icon::before{content:'';position:absolute;inset:-8px;border-radius:22px;border:1px solid rgba(1,200,76,0.3);animation:radarPulse 2.6s ease-out infinite}
+.login-brand .icon::after{content:'';position:absolute;inset:-16px;border-radius:26px;border:1px solid rgba(1,200,76,0.16);animation:radarPulse 2.6s ease-out 0.6s infinite}
+@keyframes radarPulse{0%{transform:scale(0.85);opacity:0.9}100%{transform:scale(1.25);opacity:0}}
+.login-brand .icon i{font-size:26px;color:var(--accent);animation:compassSpin 8s linear infinite}
+@keyframes compassSpin{from{transform:rotate(0)}to{transform:rotate(360deg)}}
+.login-brand .name{font-size:23px;font-weight:900;color:#fff;letter-spacing:3px;background:linear-gradient(90deg,#fff,#c9f2d6);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.login-brand .sub{font-size:11px;color:rgba(1,200,76,0.7);margin-top:8px;letter-spacing:1.5px;text-transform:uppercase;font-weight:600}
+
+#login-page .fgroup label{color:rgba(255,255,255,0.55)}
+#login-page .fgroup input,#login-page .fgroup select{
+  background:rgba(255,255,255,0.04);border:1px solid rgba(1,200,76,0.22);color:#eafff2
+}
+#login-page .fgroup input::placeholder{color:rgba(255,255,255,0.28)}
+#login-page .fgroup input:focus,#login-page .fgroup select:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(1,200,76,0.16)}
+#login-page .role-opt{background:rgba(255,255,255,0.03);border-color:rgba(1,200,76,0.22)}
+#login-page .role-opt i,#login-page .role-opt span{color:rgba(255,255,255,0.5)}
+#login-page .role-opt.sel{background:rgba(1,200,76,0.14);border-color:var(--accent)}
+#login-page .role-opt.sel i,#login-page .role-opt.sel span{color:var(--accent)}
+#login-page .btn-primary{background:linear-gradient(135deg,#01C84C,#00A83F);color:#052b16;font-weight:800;box-shadow:0 6px 20px rgba(1,200,76,0.3)}
+#login-page .btn-primary:hover{background:linear-gradient(135deg,#05e55a,#01C84C);box-shadow:0 8px 26px rgba(1,200,76,0.42);transform:translateY(-1px)}
+#login-page .err-msg{background:rgba(185,28,28,0.14);color:#ff9a9a;border-color:rgba(255,90,90,0.3)}
+#login-page a{color:var(--accent)}
+#login-page p{color:rgba(255,255,255,0.4) !important}
+
+.fgroup{margin-bottom:20px}
+.fgroup label{display:flex;align-items:center;gap:6px;font-size:10.5px;color:var(--text2);margin-bottom:8px;font-weight:700;text-transform:uppercase;letter-spacing:0.7px}
+.fgroup input,.fgroup select,.fgroup textarea{
+  width:100%;background:#fff;border:1.5px solid var(--border2);
+  border-radius:10px;padding:11px 15px;color:var(--text);
+  font-size:14px;font-family:inherit;transition:var(--t);outline:none;
+  box-shadow:0 1px 2px rgba(15,36,52,0.03)
+}
+.fgroup input:hover,.fgroup select:hover,.fgroup textarea:hover{border-color:rgba(40,83,78,0.36)}
+.fgroup input:focus,.fgroup select:focus,.fgroup textarea:focus{border-color:var(--primary);box-shadow:0 0 0 4px var(--primary-dim)}
+.fgroup input::placeholder,.fgroup textarea::placeholder{color:var(--muted)}
+.fgroup textarea{resize:vertical;min-height:76px;line-height:1.5}
 .fgroup .hint{font-size:11px;color:var(--muted);margin-top:6px}
-.fgroup.readonly input{background:var(--card-solid);color:var(--text2);cursor:not-allowed}
+.fgroup.readonly input{background:var(--card-solid);color:var(--text2);cursor:not-allowed;box-shadow:none}
 
 .role-picker{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
-.role-opt{border:1px solid var(--border2);border-radius:var(--r-sm);padding:12px 6px;text-align:center;cursor:pointer;transition:var(--t);background:#fff}
-.role-opt i{display:block;font-size:17px;color:var(--muted);margin-bottom:6px}
+.role-opt{border:1.5px solid var(--border2);border-radius:10px;padding:14px 6px;text-align:center;cursor:pointer;transition:var(--t);background:#fff}
+.role-opt:hover{border-color:var(--primary);transform:translateY(-1px)}
+.role-opt i{display:block;font-size:18px;color:var(--muted);margin-bottom:7px}
 .role-opt span{font-size:11px;font-weight:700;color:var(--text2)}
 .role-opt.sel{border-color:var(--primary);background:var(--primary-dim);box-shadow:0 0 0 3px var(--primary-dim)}
 .role-opt.sel i,.role-opt.sel span{color:var(--primary)}
 
-.err-msg{color:var(--err-tx);font-size:12px;margin-top:10px;display:none;padding:10px 13px;background:var(--err-bg);border-radius:var(--r-sm);border:1px solid rgba(185,28,28,0.2)}
+.err-msg{color:var(--err-tx);font-size:12px;margin-top:10px;display:none;padding:10px 13px;background:var(--err-bg);border-radius:10px;border:1px solid rgba(185,28,28,0.2)}
 
 /* ─── BUTTONS ─── */
-.btn{display:inline-flex;align-items:center;gap:7px;padding:9px 18px;border-radius:var(--r-sm);border:none;cursor:pointer;font-size:13px;font-weight:600;font-family:inherit;transition:var(--t);white-space:nowrap}
-.btn-primary{background:var(--primary);color:#fff;box-shadow:0 4px 14px rgba(40,83,78,0.28)}
-.btn-primary:hover{background:var(--primary-dark);box-shadow:0 6px 22px rgba(40,83,78,0.38);transform:translateY(-1px)}
-.btn-sec{background:rgba(40,83,78,0.08);color:var(--primary);border:1px solid var(--border2)}
-.btn-sec:hover{background:rgba(40,83,78,0.14)}
+.btn{display:inline-flex;align-items:center;gap:7px;padding:10px 19px;border-radius:10px;border:none;cursor:pointer;font-size:13px;font-weight:700;font-family:inherit;transition:var(--t);white-space:nowrap;letter-spacing:0.1px}
+.btn-primary{background:linear-gradient(135deg,var(--primary),var(--primary-dark));color:#fff;box-shadow:0 4px 14px rgba(40,83,78,0.3),0 0 0 1px rgba(1,200,76,0.12) inset}
+.btn-primary:hover{box-shadow:0 8px 24px rgba(40,83,78,0.4),0 0 0 1px rgba(1,200,76,0.2) inset;transform:translateY(-1px)}
+.btn-primary:active{transform:translateY(0)}
+.btn-sec{background:#fff;color:var(--primary);border:1.5px solid var(--border2)}
+.btn-sec:hover{background:rgba(40,83,78,0.06);border-color:var(--primary);transform:translateY(-1px)}
 .btn-ok{background:var(--ok-bg);color:var(--ok-tx);border:1px solid rgba(1,200,76,0.25)}
-.btn-ok:hover{background:rgba(1,200,76,0.2)}
+.btn-ok:hover{background:rgba(1,200,76,0.2);transform:translateY(-1px)}
 .btn-danger{background:var(--err-bg);color:var(--err-tx);border:1px solid rgba(185,28,28,0.2)}
-.btn-danger:hover{background:rgba(185,28,28,0.16)}
+.btn-danger:hover{background:rgba(185,28,28,0.16);transform:translateY(-1px)}
 .btn-warn{background:var(--warn-bg);color:var(--warn-tx);border:1px solid rgba(180,110,0,0.25)}
-.btn-warn:hover{background:rgba(180,110,0,0.18)}
+.btn-warn:hover{background:rgba(180,110,0,0.18);transform:translateY(-1px)}
 .btn-full{width:100%;justify-content:center}
-.btn-sm{padding:6px 12px;font-size:12px}
+.btn-sm{padding:6px 13px;font-size:11.5px;border-radius:8px;gap:5px;font-weight:700}
+.actions-cell{display:flex;gap:7px;align-items:center}
+.actions-cell span{color:var(--muted);font-size:11px;font-style:italic}
 
 /* ─── APP SHELL ─── */
 #app{display:none;height:100vh;flex-direction:column;position:relative;z-index:1}
 
 .navbar{
-  background:var(--primary);
+  background:linear-gradient(115deg,var(--primary-dark),var(--primary) 60%,#245b52);
   border-bottom:1px solid rgba(0,0,0,0.12);
   height:var(--nav-h);display:flex;align-items:center;
-  padding:0 20px;gap:14px;flex-shrink:0;z-index:100;position:relative;
-  box-shadow:0 2px 12px rgba(40,83,78,0.3)
+  padding:0 22px;gap:14px;flex-shrink:0;z-index:100;position:relative;
+  box-shadow:0 2px 16px rgba(40,83,78,0.35)
 }
-.nb-logo-wrap{width:36px;height:36px;border-radius:8px;background:#fff;display:flex;align-items:center;justify-content:center;flex-shrink:0}
-.nb-logo-wrap i{color:var(--primary);font-size:16px}
-.nb-sep{width:1px;height:24px;background:rgba(255,255,255,0.2);flex-shrink:0}
-.nb-title{font-size:15px;font-weight:700;color:rgba(255,255,255,0.92);letter-spacing:1px}
-.nb-title span{color:rgba(255,255,255,0.55);font-weight:400;font-size:12px;margin-left:7px;letter-spacing:0.3px}
+.navbar::after{content:'';position:absolute;left:0;right:0;bottom:-1px;height:2px;background:linear-gradient(90deg,transparent,rgba(1,200,76,0.7),transparent)}
+.nb-logo-wrap{width:36px;height:36px;border-radius:9px;background:linear-gradient(150deg,#fff,#dff4e6);display:flex;align-items:center;justify-content:center;flex-shrink:0;box-shadow:0 2px 8px rgba(0,0,0,0.2)}
+.nb-logo-wrap i{color:var(--primary-dark);font-size:16px}
+.nb-sep{width:1px;height:24px;background:rgba(255,255,255,0.18);flex-shrink:0}
+.nb-title{font-size:15px;font-weight:800;color:rgba(255,255,255,0.95);letter-spacing:1.5px}
+.nb-title span{color:rgba(255,255,255,0.55);font-weight:400;font-size:12px;margin-left:8px;letter-spacing:0.3px}
 .nb-spacer{flex:1}
 
-.ubadge{display:flex;align-items:center;gap:9px;background:rgba(255,255,255,0.1);border:1px solid rgba(255,255,255,0.18);border-radius:var(--r-sm);padding:6px 13px}
+.ubadge{display:flex;align-items:center;gap:9px;background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.16);border-radius:24px;padding:5px 15px 5px 6px}
+.ubadge .ub-avatar{width:24px;height:24px;border-radius:50%;background:rgba(1,200,76,0.28);display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:800;color:#c9f2d6;flex-shrink:0}
 .ubadge .uname{font-size:13px;font-weight:600;color:rgba(255,255,255,0.92)}
 .ubadge i{color:rgba(255,255,255,0.6)}
 
-.rbadge{font-size:10px;padding:2px 8px;border-radius:4px;font-weight:700;text-transform:uppercase;letter-spacing:0.3px}
-.r-admin{background:rgba(1,200,76,0.2);color:#01C84C;border:1px solid rgba(1,200,76,0.3)}
-.r-topografo{background:rgba(152,200,148,0.2);color:#98C894;border:1px solid rgba(152,200,148,0.3)}
+.rbadge{font-size:9.5px;padding:2px 9px;border-radius:20px;font-weight:800;text-transform:uppercase;letter-spacing:0.4px}
+.r-admin{background:rgba(1,200,76,0.22);color:#01C84C;border:1px solid rgba(1,200,76,0.32)}
+.r-topografo{background:rgba(152,200,148,0.22);color:#98C894;border:1px solid rgba(152,200,148,0.32)}
 .r-obra{background:rgba(255,255,255,0.15);color:rgba(255,255,255,0.85);border:1px solid rgba(255,255,255,0.18)}
 
-.btn-logout{background:rgba(255,255,255,0.1);color:rgba(255,255,255,0.88);border:1px solid rgba(255,255,255,0.18);padding:6px 13px;font-size:12px}
-.btn-logout:hover{background:rgba(255,255,255,0.2)}
+.btn-logout{background:rgba(255,255,255,0.08);color:rgba(255,255,255,0.88);border:1px solid rgba(255,255,255,0.16);padding:7px 14px;font-size:12px}
+.btn-logout:hover{background:rgba(255,255,255,0.18);border-color:rgba(255,255,255,0.28)}
 
 .app-body{display:flex;flex:1;overflow:hidden}
 
 .sidebar{
   width:var(--sidebar);
-  background:var(--primary-dark);
-  border-right:1px solid rgba(0,0,0,0.1);
+  background:linear-gradient(180deg,var(--primary-dark),#123834 85%);
+  border-right:1px solid rgba(0,0,0,0.14);
   display:flex;flex-direction:column;
-  padding:14px 0;flex-shrink:0;
+  padding:18px 0;flex-shrink:0;
   overflow:hidden;position:relative;z-index:50;
-  box-shadow:2px 0 8px rgba(0,0,0,0.1)
+  box-shadow:2px 0 12px rgba(0,0,0,0.12)
 }
-.sidebar-divider{height:1px;background:rgba(255,255,255,0.1);margin:8px 16px}
+.sb-label{font-size:10px;font-weight:800;letter-spacing:1.2px;text-transform:uppercase;color:rgba(255,255,255,0.3);padding:0 22px;margin:6px 0 10px}
+.sidebar-divider{height:1px;background:rgba(255,255,255,0.08);margin:14px 20px 16px}
 .sitem{
-  display:flex;align-items:center;gap:12px;
-  padding:11px 18px 11px 20px;cursor:pointer;
+  display:flex;align-items:center;gap:11px;
+  padding:9px 16px;cursor:pointer;
   color:var(--sb-text);font-size:13px;font-weight:500;
-  transition:var(--t);border-left:3px solid transparent;
-  margin:1px 8px 1px 0;border-radius:0 var(--r-sm) var(--r-sm) 0;
-  white-space:nowrap
+  transition:var(--t);
+  margin:3px 12px;border-radius:10px;
+  white-space:nowrap;position:relative
 }
 .sitem:hover{background:var(--sb-hover-bg);color:var(--sb-text-hover)}
-.sitem.active{background:var(--sb-active-bg);color:#fff;border-left-color:var(--accent)}
-.sitem.active i{color:var(--accent)}
-.sitem i{width:16px;text-align:center;flex-shrink:0;color:var(--sb-text)}
+.sitem.active{background:linear-gradient(135deg,rgba(1,200,76,0.9),rgba(1,200,76,0.65));color:#052b16;font-weight:700;box-shadow:0 4px 14px rgba(1,200,76,0.28)}
+.sitem.active i{color:#052b16}
+.sitem i{width:17px;text-align:center;flex-shrink:0;color:var(--sb-text);font-size:13px;transition:var(--t)}
 .role-hide{display:none !important}
 
-.main{flex:1;overflow-y:auto;padding:24px}
+.main{flex:1;overflow-y:auto;padding:28px 30px}
 .page{display:none}
 .page.active{display:block;animation:pageIn 0.22s ease}
 @keyframes pageIn{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:translateY(0)}}
 
 /* ─── KPI CARDS ─── */
-.kpi-row{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;margin-bottom:24px}
+.kpi-row{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;margin-bottom:26px}
 .kpi{
-  background:rgba(255,255,255,0.85);
+  background:rgba(255,255,255,0.92);
   backdrop-filter:var(--blur-sm);-webkit-backdrop-filter:var(--blur-sm);
   border:1px solid var(--border);
-  border-radius:var(--r);padding:18px 20px;
+  border-radius:16px;padding:20px 22px;
   position:relative;overflow:hidden;transition:var(--t-slow);
-  box-shadow:0 2px 10px rgba(40,83,78,0.08)
+  box-shadow:0 3px 14px rgba(40,83,78,0.07);
+  display:flex;align-items:flex-start;justify-content:space-between;gap:12px
 }
-.kpi::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;border-radius:var(--r) var(--r) 0 0}
+.kpi::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;border-radius:16px 16px 0 0}
 .kpi-total::before{background:linear-gradient(90deg,var(--primary),#3a7068)}
 .kpi-pend::before{background:linear-gradient(90deg,#c99b2b,#e8b73c)}
 .kpi-proc::before{background:linear-gradient(90deg,var(--accent-pale),#b8dcb4)}
 .kpi-venc::before{background:linear-gradient(90deg,#b91c1c,#e14b4b)}
 .kpi-res::before{background:linear-gradient(90deg,var(--accent),#05e55a)}
-.kpi:hover{transform:translateY(-3px);box-shadow:0 10px 30px rgba(40,83,78,0.14)}
-.kpi .klabel{font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:1px;margin-bottom:8px;font-weight:700}
-.kpi .kval{font-size:32px;font-weight:900;line-height:1;letter-spacing:-1px}
+.kpi:hover{transform:translateY(-4px);box-shadow:0 14px 34px rgba(40,83,78,0.16)}
+.kpi .kicon{width:38px;height:38px;border-radius:11px;display:flex;align-items:center;justify-content:center;font-size:15px;flex-shrink:0}
+.kpi-total .kicon{background:var(--primary-dim);color:var(--primary)}
+.kpi-pend .kicon{background:var(--warn-bg);color:#a97a1a}
+.kpi-proc .kicon{background:rgba(74,125,63,0.12);color:#4a7d3f}
+.kpi-venc .kicon{background:var(--err-bg);color:#b91c1c}
+.kpi-res .kicon{background:var(--ok-bg);color:var(--ok-tx)}
+.kpi .klabel{font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:1px;margin-bottom:9px;font-weight:800}
+.kpi .kval{font-size:32px;font-weight:900;line-height:1;letter-spacing:-1.2px;position:relative}
 .kpi-total .kval{color:var(--primary)}
 .kpi-pend .kval{color:#a97a1a}
 .kpi-proc .kval{color:#4a7d3f}
 .kpi-venc .kval{color:#b91c1c}
 .kpi-res .kval{color:var(--ok-tx)}
 
-.sec-hdr{display:flex;align-items:center;gap:12px;margin-bottom:16px;flex-wrap:wrap}
-.sec-title{font-size:18px;font-weight:700;color:var(--text);letter-spacing:-0.3px}
-.sec-title i{color:var(--primary);margin-right:8px}
+.sec-hdr{display:flex;align-items:center;gap:12px;margin-bottom:18px;flex-wrap:wrap}
+.sec-title{font-size:19px;font-weight:800;color:var(--text);letter-spacing:-0.3px}
+.sec-title i{color:#fff;background:linear-gradient(135deg,var(--primary),var(--primary-dark));margin-right:10px;width:32px;height:32px;display:inline-flex;align-items:center;justify-content:center;border-radius:9px;font-size:14px;box-shadow:0 3px 10px rgba(40,83,78,0.28);vertical-align:middle}
 
-.search-wrap{display:flex;align-items:center;gap:8px;background:rgba(255,255,255,0.8);border:1px solid var(--border2);border-radius:var(--r-sm);padding:8px 14px;flex:1;max-width:320px}
+.search-wrap{display:flex;align-items:center;gap:9px;background:#fff;border:1.5px solid var(--border2);border-radius:10px;padding:9px 15px;flex:1;max-width:320px;transition:var(--t)}
+.search-wrap:focus-within{border-color:var(--primary);box-shadow:0 0 0 4px var(--primary-dim)}
 .search-wrap input{background:none;border:none;outline:none;color:var(--text);font-size:13px;width:100%;font-family:inherit}
 .search-wrap i{color:var(--muted);font-size:13px}
 
-.filter-sel{background:#fff;border:1px solid var(--border2);border-radius:var(--r-sm);padding:8px 12px;font-size:12px;color:var(--text2);font-family:inherit;outline:none}
+.filter-sel{background:#fff;border:1.5px solid var(--border2);border-radius:10px;padding:9px 13px;font-size:12px;color:var(--text2);font-family:inherit;outline:none;font-weight:600;transition:var(--t)}
+.filter-sel:hover{border-color:var(--primary)}
 
 /* ─── TABLE ─── */
-.table-wrap{background:#fff;border:1px solid var(--border);border-radius:var(--r);overflow:hidden;box-shadow:0 2px 12px rgba(40,83,78,0.08)}
+.table-wrap{background:#fff;border:1px solid var(--border);border-radius:14px;overflow:hidden;box-shadow:0 2px 14px rgba(40,83,78,0.08)}
 .table-scroll{overflow:auto;max-height:calc(100vh - 300px)}
 table{border-collapse:collapse;width:max-content;min-width:100%}
-thead th{background:var(--thead-bg);color:rgba(255,255,255,0.92);padding:11px 14px;text-align:left;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.5px;white-space:nowrap;position:sticky;top:0;z-index:10}
-tbody td{padding:10px 14px;font-size:12px;border-bottom:1px solid rgba(40,83,78,0.06);white-space:nowrap;max-width:220px;overflow:hidden;text-overflow:ellipsis;color:var(--text)}
-tbody tr:hover td{background:rgba(40,83,78,0.04)}
-.empty-row td{text-align:center;color:var(--muted);padding:40px;font-style:italic}
+thead th{background:linear-gradient(135deg,var(--thead-bg),var(--primary-dark));color:rgba(255,255,255,0.92);padding:12px 16px;text-align:left;font-size:10.5px;font-weight:800;text-transform:uppercase;letter-spacing:0.6px;white-space:nowrap;position:sticky;top:0;z-index:10}
+tbody td{padding:11px 16px;font-size:12.5px;border-bottom:1px solid rgba(40,83,78,0.07);white-space:nowrap;max-width:220px;overflow:hidden;text-overflow:ellipsis;color:var(--text)}
+tbody tr:nth-child(even) td{background:rgba(40,83,78,0.02)}
+tbody tr:hover td{background:rgba(1,200,76,0.06)}
+.empty-row td{text-align:center;color:var(--muted);padding:44px;font-style:italic}
 
-.badge{font-size:10px;padding:3px 9px;border-radius:20px;font-weight:700;text-transform:uppercase;letter-spacing:0.3px;white-space:nowrap}
+.badge{font-size:10px;padding:4px 10px;border-radius:20px;font-weight:800;text-transform:uppercase;letter-spacing:0.3px;white-space:nowrap;box-shadow:0 1px 2px rgba(0,0,0,0.04)}
 .b-pendiente{background:var(--warn-bg);color:var(--warn-tx)}
 .b-proceso{background:rgba(40,83,78,0.12);color:var(--primary)}
 .b-resuelta{background:var(--ok-bg);color:var(--ok-tx)}
@@ -240,39 +319,48 @@ tbody tr:hover td{background:rgba(40,83,78,0.04)}
 .dl-soon{background:var(--warn-bg);color:var(--warn-tx)}
 .dl-over{background:var(--err-bg);color:var(--err-tx)}
 
-.actions-cell{display:flex;gap:6px}
 
 /* ─── FORM CARD ─── */
-.form-card{background:#fff;border:1px solid var(--border);border-radius:var(--r);padding:28px;max-width:820px;box-shadow:0 2px 12px rgba(40,83,78,0.08)}
-.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 20px}
+.form-card{background:#fff;border:1px solid var(--border);border-radius:16px;padding:0;max-width:860px;box-shadow:0 4px 20px rgba(40,83,78,0.09);overflow:hidden;position:relative}
+.form-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--primary),var(--accent),var(--primary))}
+.form-card>.form-grid{padding:30px 30px 6px}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 22px}
 .form-grid .full{grid-column:1/-1}
-.form-foot{display:flex;justify-content:flex-end;gap:10px;margin-top:8px;padding-top:20px;border-top:1px solid var(--border)}
-.tp-toggle{display:flex;gap:10px}
-.tp-opt{flex:1;border:1px solid var(--border2);border-radius:var(--r-sm);padding:11px;text-align:center;cursor:pointer;font-size:13px;font-weight:600;color:var(--text2);transition:var(--t)}
-.tp-opt.sel{background:var(--primary);color:#fff;border-color:var(--primary)}
 
-.deadline-box{display:flex;align-items:center;gap:10px;background:var(--primary-dim);border:1px solid var(--border2);border-radius:var(--r-sm);padding:12px 15px;margin-top:4px}
+.form-section{padding:24px 30px}
+.form-section+.form-section{border-top:1px solid var(--border)}
+.form-section .fs-title{display:flex;align-items:center;gap:9px;font-size:12.5px;font-weight:800;color:var(--primary);text-transform:uppercase;letter-spacing:0.7px;margin-bottom:18px}
+.form-section .fs-title i{width:24px;height:24px;border-radius:7px;background:var(--primary-dim);display:inline-flex;align-items:center;justify-content:center;font-size:11px;color:var(--primary)}
+.form-section .form-grid{gap:0 22px}
+
+.form-foot{display:flex;justify-content:flex-end;gap:10px;padding:20px 30px;background:var(--card-solid);border-top:1px solid var(--border)}
+.tp-toggle{display:flex;gap:0;background:rgba(40,83,78,0.06);border-radius:10px;padding:3px;border:1px solid var(--border)}
+.tp-opt{flex:1;border-radius:8px;padding:9px;text-align:center;cursor:pointer;font-size:13px;font-weight:700;color:var(--text2);transition:var(--t)}
+.tp-opt:hover{color:var(--primary)}
+.tp-opt.sel{background:var(--primary);color:#fff;box-shadow:0 2px 8px rgba(40,83,78,0.3)}
+
+.deadline-box{display:flex;align-items:center;gap:11px;background:linear-gradient(135deg,var(--primary-dim),rgba(1,200,76,0.08));border:1px solid var(--border2);border-radius:10px;padding:13px 16px;margin-top:6px}
 .deadline-box i{color:var(--primary);font-size:15px}
-.deadline-box .dtxt{font-size:12px;color:var(--text2)}
+.deadline-box .dtxt{font-size:12.5px;color:var(--text2)}
 .deadline-box .dtxt b{color:var(--primary)}
 
-.toast{position:fixed;bottom:24px;right:24px;background:var(--primary);color:#fff;padding:13px 20px;border-radius:var(--r-sm);font-size:13px;font-weight:600;box-shadow:0 8px 24px rgba(40,83,78,0.35);z-index:1000;display:flex;align-items:center;gap:10px;animation:toastIn 0.3s ease}
-.toast.er{background:#991b1b}
+.toast{position:fixed;bottom:24px;right:24px;background:linear-gradient(135deg,var(--primary),var(--primary-dark));color:#fff;padding:14px 22px;border-radius:12px;font-size:13px;font-weight:700;box-shadow:0 10px 30px rgba(40,83,78,0.4);z-index:1000;display:flex;align-items:center;gap:10px;animation:toastIn 0.3s ease}
+.toast.er{background:linear-gradient(135deg,#991b1b,#7a1515)}
 @keyframes toastIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
 
 /* ─── MODAL DETALLE ─── */
-.modal-overlay{display:none;position:fixed;inset:0;background:rgba(15,36,52,0.5);backdrop-filter:blur(3px);z-index:2000;align-items:center;justify-content:center;padding:20px}
+.modal-overlay{display:none;position:fixed;inset:0;background:rgba(8,20,29,0.58);backdrop-filter:blur(4px);z-index:2000;align-items:center;justify-content:center;padding:20px}
 .modal-overlay.open{display:flex}
-.modal-card{background:#fff;border-radius:var(--r);width:600px;max-width:100%;max-height:86vh;display:flex;flex-direction:column;box-shadow:0 24px 64px rgba(0,0,0,0.3);animation:loginIn 0.3s cubic-bezier(0.34,1.4,0.64,1) both}
-.modal-hdr{display:flex;align-items:center;justify-content:space-between;padding:18px 22px;border-bottom:1px solid var(--border);flex-shrink:0}
-.modal-title{font-size:16px;font-weight:800;color:var(--primary)}
-.modal-close{width:30px;height:30px;border-radius:7px;border:none;background:rgba(40,83,78,0.08);color:var(--text2);cursor:pointer;font-size:14px}
-.modal-close:hover{background:rgba(40,83,78,0.16)}
-.modal-body{padding:22px;overflow-y:auto}
-.det-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px 20px;margin-bottom:18px}
+.modal-card{background:#fff;border-radius:16px;width:600px;max-width:100%;max-height:86vh;display:flex;flex-direction:column;box-shadow:0 30px 70px rgba(0,0,0,0.35);animation:loginIn 0.3s cubic-bezier(0.34,1.4,0.64,1) both;overflow:hidden}
+.modal-hdr{display:flex;align-items:center;justify-content:space-between;padding:20px 24px;background:linear-gradient(135deg,var(--primary),var(--primary-dark));flex-shrink:0}
+.modal-title{font-size:16px;font-weight:800;color:#fff}
+.modal-close{width:30px;height:30px;border-radius:8px;border:none;background:rgba(255,255,255,0.14);color:#fff;cursor:pointer;font-size:14px}
+.modal-close:hover{background:rgba(255,255,255,0.26)}
+.modal-body{padding:24px;overflow-y:auto}
+.det-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px 20px;margin-bottom:18px}
 .det-item{}
 .det-item.full{grid-column:1/-1}
-.det-item .dlabel{font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:0.6px;font-weight:700;margin-bottom:4px}
+.det-item .dlabel{font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:0.6px;font-weight:800;margin-bottom:5px}
 .det-item .dval{font-size:13px;color:var(--text);line-height:1.5;white-space:pre-wrap;word-break:break-word}
 .det-item .dval.empty{color:var(--muted);font-style:italic}
 
@@ -283,9 +371,24 @@ tbody tr:hover td{background:rgba(40,83,78,0.04)}
 
 <!-- ═══════════ LOGIN ═══════════ -->
 <div id="login-page">
+  <svg class="topo-contours" viewBox="0 0 800 600" preserveAspectRatio="xMidYMid slice">
+    <path d="M-20,120 C150,60 300,180 480,110 C620,60 720,140 840,90"/>
+    <path d="M-20,190 C160,130 320,240 480,180 C630,120 730,200 840,160"/>
+    <path d="M-20,260 C170,210 330,300 480,250 C640,190 740,260 840,230"/>
+    <path d="M-20,330 C180,290 340,360 480,320 C650,270 750,330 840,300"/>
+    <path d="M-20,400 C190,370 350,420 480,390 C660,350 760,400 840,370"/>
+    <path d="M-20,470 C200,450 360,480 480,460 C670,430 770,470 840,440"/>
+    <path d="M-20,540 C210,530 370,545 480,530 C680,510 780,540 840,515"/>
+    <circle cx="360" cy="260" r="26" opacity="0.4"/>
+    <circle cx="360" cy="260" r="46" opacity="0.25"/>
+    <circle cx="360" cy="260" r="66" opacity="0.12"/>
+  </svg>
+  <div class="scan-line"></div>
+  <div class="geo-readout tl">LAT 21.1619° N<div class="l2">LON 101.6829° W</div></div>
+  <div class="geo-readout br">ELEV 1825.4 m<div class="l2">EST. TOPOGRÁFICA · VIDUSA</div></div>
   <div class="login-card">
     <div class="login-brand">
-      <div class="icon"><i class="fas fa-drafting-compass"></i></div>
+      <div class="icon"><i class="fas fa-satellite-dish"></i></div>
       <div class="name">TOPOGRAFÍA</div>
       <div class="sub">Control de incidencias — VIDUSA</div>
     </div>
@@ -345,7 +448,7 @@ tbody tr:hover td{background:rgba(40,83,78,0.04)}
     <div class="nb-title">TOPOGRAFÍA <span>Control de incidencias</span></div>
     <div class="nb-spacer"></div>
     <div class="ubadge">
-      <i class="fas fa-user"></i>
+      <span class="ub-avatar" id="nb-avatar"></span>
       <span class="uname" id="nb-uname"></span>
       <span class="rbadge" id="nb-role"></span>
     </div>
@@ -354,12 +457,14 @@ tbody tr:hover td{background:rgba(40,83,78,0.04)}
 
   <div class="app-body">
     <div class="sidebar">
+      <div class="sb-label">Incidencias</div>
       <div class="sitem active" data-page="dashboard" onclick="nav('dashboard')"><i class="fas fa-gauge-high"></i> Dashboard</div>
       <div class="sitem role-hide" data-page="nueva" data-roles="obra" onclick="cancelarEdicion();nav('nueva')"><i class="fas fa-plus-circle"></i> Nueva incidencia</div>
       <div class="sitem role-hide" data-page="mias" data-roles="obra" onclick="nav('mias')"><i class="fas fa-list-check"></i> Mis incidencias</div>
       <div class="sitem role-hide" data-page="cola" data-roles="topografo" onclick="nav('cola')"><i class="fas fa-inbox"></i> Incidencias asignadas</div>
       <div class="sitem role-hide" data-page="todas" data-roles="admin" onclick="nav('todas')"><i class="fas fa-table-list"></i> Todas las incidencias</div>
       <div class="sidebar-divider"></div>
+      <div class="sb-label role-hide" data-roles="admin">Administración</div>
       <div class="sitem role-hide" data-page="usuarios" data-roles="admin" onclick="nav('usuarios')"><i class="fas fa-users-cog"></i> Usuarios</div>
       <div class="sitem role-hide" data-page="movimientos" data-roles="admin" onclick="nav('movimientos')"><i class="fas fa-clock-rotate-left"></i> Movimientos</div>
     </div>
@@ -369,11 +474,11 @@ tbody tr:hover td{background:rgba(40,83,78,0.04)}
       <div class="page active" id="page-dashboard">
         <div class="sec-hdr"><div class="sec-title"><i class="fas fa-gauge-high"></i>Dashboard</div></div>
         <div class="kpi-row">
-          <div class="kpi kpi-total"><div class="klabel">Total</div><div class="kval" id="k-total">0</div></div>
-          <div class="kpi kpi-pend"><div class="klabel">Pendientes</div><div class="kval" id="k-pend">0</div></div>
-          <div class="kpi kpi-proc"><div class="klabel">En proceso</div><div class="kval" id="k-proc">0</div></div>
-          <div class="kpi kpi-venc"><div class="klabel">Vencidas</div><div class="kval" id="k-venc">0</div></div>
-          <div class="kpi kpi-res"><div class="klabel">Resueltas</div><div class="kval" id="k-res">0</div></div>
+          <div class="kpi kpi-total"><div><div class="klabel">Total</div><div class="kval" id="k-total">0</div></div><div class="kicon"><i class="fas fa-layer-group"></i></div></div>
+          <div class="kpi kpi-pend"><div><div class="klabel">Pendientes</div><div class="kval" id="k-pend">0</div></div><div class="kicon"><i class="fas fa-hourglass-half"></i></div></div>
+          <div class="kpi kpi-proc"><div><div class="klabel">En proceso</div><div class="kval" id="k-proc">0</div></div><div class="kicon"><i class="fas fa-person-digging"></i></div></div>
+          <div class="kpi kpi-venc"><div><div class="klabel">Vencidas</div><div class="kval" id="k-venc">0</div></div><div class="kicon"><i class="fas fa-triangle-exclamation"></i></div></div>
+          <div class="kpi kpi-res"><div><div class="klabel">Resueltas</div><div class="kval" id="k-res">0</div></div><div class="kicon"><i class="fas fa-circle-check"></i></div></div>
         </div>
         <div class="sec-hdr">
           <div class="search-wrap"><i class="fas fa-search"></i><input type="text" id="dash-search" placeholder="Buscar folio, proyecto, calle..." oninput="renderFromCache()"></div>
@@ -397,82 +502,97 @@ tbody tr:hover td{background:rgba(40,83,78,0.04)}
       <div class="page" id="page-nueva">
         <div class="sec-hdr"><div class="sec-title" id="nueva-titulo"><i class="fas fa-plus-circle"></i>Nueva incidencia</div></div>
         <div class="form-card">
-          <div class="form-grid">
-            <div class="fgroup">
-              <label>Nombre del Proyecto</label>
-              <select id="f-fraccionamiento">
-                <option value="">Selecciona...</option>
-              </select>
-            </div>
-            <div class="fgroup">
-              <label>Tipo de proyecto</label>
-              <div class="tp-toggle">
-                <div class="tp-opt sel" data-tp="Urbanización" onclick="pickTipo('Urbanización')">Urbanización</div>
-                <div class="tp-opt" data-tp="Vivienda" onclick="pickTipo('Vivienda')">Vivienda</div>
+          <div class="form-section">
+            <div class="fs-title"><i class="fas fa-diagram-project"></i>Datos del proyecto</div>
+            <div class="form-grid">
+              <div class="fgroup">
+                <label><i class="fas fa-city" style="color:var(--muted);font-size:11px"></i>Nombre del Proyecto</label>
+                <select id="f-fraccionamiento">
+                  <option value="">Selecciona...</option>
+                </select>
+              </div>
+              <div class="fgroup">
+                <label><i class="fas fa-layer-group" style="color:var(--muted);font-size:11px"></i>Tipo de proyecto</label>
+                <div class="tp-toggle">
+                  <div class="tp-opt sel" data-tp="Urbanización" onclick="pickTipo('Urbanización')">Urbanización</div>
+                  <div class="tp-opt" data-tp="Vivienda" onclick="pickTipo('Vivienda')">Vivienda</div>
+                </div>
+              </div>
+              <div class="fgroup">
+                <label>Manzana</label>
+                <input type="text" id="f-manzana" placeholder="Ej. 12">
+              </div>
+              <div class="fgroup">
+                <label>Cajón (metros lineales)</label>
+                <input type="number" id="f-cajon" placeholder="Ej. 45" min="0" step="0.1">
+              </div>
+              <div class="fgroup">
+                <label>Calle</label>
+                <input type="text" id="f-calle" placeholder="Ej. Av. Palmanova">
+              </div>
+              <div class="fgroup">
+                <label>Solicitante</label>
+                <input type="text" id="f-solicitante" readonly>
+              </div>
+              <div class="fgroup">
+                <label>Calificación</label>
+                <input type="number" id="f-calificacion" placeholder="Ej. 8" min="0" step="1">
+              </div>
+              <div class="fgroup">
+                <label>Vivienda trazada (lotes)</label>
+                <input type="number" id="f-vivienda-trazada" placeholder="Ej. 12" min="0" step="1">
               </div>
             </div>
-            <div class="fgroup">
-              <label>Manzana</label>
-              <input type="text" id="f-manzana" placeholder="Ej. 12">
+          </div>
+
+          <div class="form-section">
+            <div class="fs-title"><i class="fas fa-calendar-days"></i>Programación</div>
+            <div class="form-grid">
+              <div class="fgroup">
+                <label>Fecha de actividad</label>
+                <input type="date" id="f-fecha-actividad">
+              </div>
+              <div class="fgroup">
+                <label>Fecha requerida</label>
+                <input type="date" id="f-fecha-requerida">
+              </div>
+              <div class="fgroup">
+                <label>Programado</label>
+                <input type="text" id="f-programado" placeholder="Ej. Sí / No / Reprogramado">
+              </div>
+              <div class="fgroup">
+                <label>Semana</label>
+                <input type="text" id="f-semana" placeholder="Ej. Semana 30">
+              </div>
             </div>
-            <div class="fgroup">
-              <label>Cajón (metros lineales)</label>
-              <input type="number" id="f-cajon" placeholder="Ej. 45" min="0" step="0.1">
-            </div>
-            <div class="fgroup">
-              <label>Calle</label>
-              <input type="text" id="f-calle" placeholder="Ej. Av. Palmanova">
-            </div>
-            <div class="fgroup">
-              <label>Solicitante</label>
-              <input type="text" id="f-solicitante" readonly>
-            </div>
-            <div class="fgroup">
-              <label>Calificación</label>
-              <input type="number" id="f-calificacion" placeholder="Ej. 8" min="0" step="1">
-            </div>
-            <div class="fgroup">
-              <label>Fecha de actividad</label>
-              <input type="date" id="f-fecha-actividad">
-            </div>
-            <div class="fgroup">
-              <label>Fecha requerida</label>
-              <input type="date" id="f-fecha-requerida">
-            </div>
-            <div class="fgroup">
-              <label>Programado</label>
-              <input type="text" id="f-programado" placeholder="Ej. Sí / No / Reprogramado">
-            </div>
-            <div class="fgroup">
-              <label>Semana</label>
-              <input type="text" id="f-semana" placeholder="Ej. Semana 30">
-            </div>
-            <div class="fgroup">
-              <label>Vivienda trazada (lotes)</label>
-              <input type="number" id="f-vivienda-trazada" placeholder="Ej. 12" min="0" step="1">
-            </div>
-            <div class="fgroup full">
-              <label>Descripción de solicitud</label>
-              <textarea id="f-desc-solicitud" placeholder="¿Qué se necesita que topografía revise/trace?"></textarea>
-            </div>
-            <div class="fgroup full">
-              <label>Descripción de actividad</label>
-              <textarea id="f-desc-actividad" placeholder="Actividad específica a realizar en campo"></textarea>
-            </div>
-            <div class="fgroup full">
-              <label>Comentarios</label>
-              <textarea id="f-comentarios" placeholder="Comentarios adicionales (opcional)"></textarea>
-            </div>
-            <div class="fgroup full">
-              <label>Motivo de cancelación <span style="text-transform:none;font-weight:400">(solo si aplica)</span></label>
-              <input type="text" id="f-motivo-cancelacion" placeholder="Dejar en blanco al crear la solicitud">
-            </div>
-            <div class="fgroup full readonly">
-              <label>Fecha de creación</label>
-              <input type="text" id="f-fecha-creacion" readonly>
-              <div class="deadline-box">
-                <i class="fas fa-hourglass-half"></i>
-                <div class="dtxt">Fecha límite de atención (máx. 7 días): <b id="f-fecha-limite">—</b></div>
+          </div>
+
+          <div class="form-section">
+            <div class="fs-title"><i class="fas fa-align-left"></i>Descripción</div>
+            <div class="form-grid">
+              <div class="fgroup full">
+                <label>Descripción de solicitud</label>
+                <textarea id="f-desc-solicitud" placeholder="¿Qué se necesita que topografía revise/trace?"></textarea>
+              </div>
+              <div class="fgroup full">
+                <label>Descripción de actividad</label>
+                <textarea id="f-desc-actividad" placeholder="Actividad específica a realizar en campo"></textarea>
+              </div>
+              <div class="fgroup full">
+                <label>Comentarios</label>
+                <textarea id="f-comentarios" placeholder="Comentarios adicionales (opcional)"></textarea>
+              </div>
+              <div class="fgroup full">
+                <label>Motivo de cancelación <span style="text-transform:none;font-weight:400">(solo si aplica)</span></label>
+                <input type="text" id="f-motivo-cancelacion" placeholder="Dejar en blanco al crear la solicitud">
+              </div>
+              <div class="fgroup full readonly">
+                <label>Fecha de creación</label>
+                <input type="text" id="f-fecha-creacion" readonly>
+                <div class="deadline-box">
+                  <i class="fas fa-hourglass-half"></i>
+                  <div class="dtxt">Fecha límite de atención (máx. 7 días): <b id="f-fecha-limite">—</b></div>
+                </div>
               </div>
             </div>
           </div>
@@ -499,9 +619,9 @@ tbody tr:hover td{background:rgba(40,83,78,0.04)}
       <div class="page" id="page-cola">
         <div class="sec-hdr"><div class="sec-title"><i class="fas fa-inbox"></i>Incidencias asignadas</div></div>
         <div class="kpi-row" style="grid-template-columns:repeat(3,1fr)">
-          <div class="kpi kpi-pend"><div class="klabel">Pendientes</div><div class="kval" id="kc-pend">0</div></div>
-          <div class="kpi kpi-proc"><div class="klabel">En proceso</div><div class="kval" id="kc-proc">0</div></div>
-          <div class="kpi kpi-venc"><div class="klabel">Vencidas</div><div class="kval" id="kc-venc">0</div></div>
+          <div class="kpi kpi-pend"><div><div class="klabel">Pendientes</div><div class="kval" id="kc-pend">0</div></div><div class="kicon"><i class="fas fa-hourglass-half"></i></div></div>
+          <div class="kpi kpi-proc"><div><div class="klabel">En proceso</div><div class="kval" id="kc-proc">0</div></div><div class="kicon"><i class="fas fa-person-digging"></i></div></div>
+          <div class="kpi kpi-venc"><div><div class="klabel">Vencidas</div><div class="kval" id="kc-venc">0</div></div><div class="kicon"><i class="fas fa-triangle-exclamation"></i></div></div>
         </div>
         <div class="table-wrap"><div class="table-scroll">
           <table><thead><tr>
@@ -867,12 +987,13 @@ function enterApp(){
   document.getElementById('login-page').style.display='none';
   document.getElementById('app').style.display='flex';
   document.getElementById('nb-uname').textContent = CU.nombre;
+  document.getElementById('nb-avatar').textContent = (CU.nombre||'?').trim().charAt(0).toUpperCase();
   const rb = document.getElementById('nb-role');
   const roleLabel = {admin:'Admin', topografo:'Topógrafo', obra:'Obra'}[CU.role];
   rb.textContent = roleLabel;
   rb.className = 'rbadge r-' + CU.role;
 
-  document.querySelectorAll('.sitem[data-roles]').forEach(el=>{
+  document.querySelectorAll('[data-roles]').forEach(el=>{
     const roles = el.dataset.roles.split(',');
     el.classList.toggle('role-hide', !roles.includes(CU.role));
   });
