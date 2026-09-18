@@ -14,7 +14,7 @@ var HEADERS_INCIDENCIAS = [
   'DescSolicitud', 'DescActividad', 'Comentarios', 'MotivoCancelacion',
   'Solicitante', 'FechaCreacion', 'FechaLimite', 'Estatus', 'TopografoAsignado',
   'Solucion', 'Calificacion', 'FechaActividad', 'FechaRequerida', 'Programado',
-  'Semana', 'ViviendaTrazada'
+  'Semana', 'ViviendaTrazada', 'FechaContestado'
 ];
 
 // Texto visible en la fila de encabezado del Google Sheet — mismo orden y
@@ -25,7 +25,7 @@ var SHEET_HEADERS_INCIDENCIAS = [
   'DescSolicitud', 'DescActividad', 'Comentarios', 'MotivoCancelacion',
   'Solicitante', 'FechaCreacion', 'FechaLimite', 'Estatus', 'TopografoAsignado',
   'Solucion', 'Calificacion', 'FechaActividad', 'FechaRequerida', 'Programado',
-  'Semana', 'ViviendaTrazada'
+  'Semana', 'ViviendaTrazada', 'FechaContestado'
 ];
 
 var HEADERS_USUARIOS = ['Nombre', 'Correo', 'Password', 'Rol'];
@@ -237,12 +237,16 @@ function doPost(e) {
         var colEstatus = HEADERS_INCIDENCIAS.indexOf('Estatus') + 1;
         var colTopo = HEADERS_INCIDENCIAS.indexOf('TopografoAsignado') + 1;
         var colSolucion = HEADERS_INCIDENCIAS.indexOf('Solucion') + 1;
+        var colFechaContestado = HEADERS_INCIDENCIAS.indexOf('FechaContestado') + 1;
         sheet.getRange(rowNum, colEstatus).setValue(body.Estatus || '');
         if (body.TopografoAsignado !== undefined) {
           sheet.getRange(rowNum, colTopo).setValue(body.TopografoAsignado);
         }
         if (body.Solucion !== undefined) {
           sheet.getRange(rowNum, colSolucion).setValue(body.Solucion);
+        }
+        if (body.FechaContestado !== undefined) {
+          sheet.getRange(rowNum, colFechaContestado).setValue(body.FechaContestado);
         }
         return jsonOut({ status: 'ok', action: 'estatus_actualizado', id: body.ID });
       }
