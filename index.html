@@ -1018,8 +1018,49 @@ function eliminarUsuario(id){
   toast('Eliminar usuarios se hace por ahora desde Authentication en el dashboard de Supabase', 'er');
 }
 
+let PW_TARGET = null;
+
 function abrirCambiarPassword(id, nombre){
-  toast('Cambiar la contraseña de otro usuario requiere la Edge Function de administración (pendiente)', 'er');
+  PW_TARGET = id;
+  document.getElementById('pw-titulo').innerHTML = '<i class="fas fa-key"></i> Cambiar contraseña — ' + esc(nombre);
+  document.getElementById('pw-nueva').value = '';
+  document.getElementById('pw-err').style.display = 'none';
+  document.getElementById('password-overlay').classList.add('open');
+}
+
+function cerrarCambiarPassword(){
+  PW_TARGET = null;
+  document.getElementById('password-overlay').classList.remove('open');
+}
+
+async function confirmarCambiarPassword(){
+  const nueva = document.getElementById('pw-nueva').value;
+  const err = document.getElementById('pw-err');
+  if(!nueva || nueva.length < 6){
+    err.textContent = 'La contraseña debe tener al menos 6 caracteres.';
+    err.style.display = 'block';
+    return;
+  }
+  err.style.display = 'none';
+  try {
+    const { data: { session } } = await sb.auth.getSession();
+    const res = await fetch(SUPABASE_URL + '/functions/v1/admin-change-password', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'Authorization': 'Bearer ' + session.access_token,
+        'apikey': SUPABASE_ANON_KEY
+      },
+      body: JSON.stringify({ userId: PW_TARGET, newPassword: nueva })
+    });
+    const out = await res.json();
+    if(!res.ok) throw new Error(out.error || 'No se pudo cambiar la contraseña.');
+    toast('Contraseña actualizada.', 'ok');
+    cerrarCambiarPassword();
+  } catch(e){
+    err.textContent = e.message || 'No se pudo cambiar la contraseña.';
+    err.style.display = 'block';
+  }
 }
 
 function renderUsuarios(users){
