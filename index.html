@@ -861,6 +861,18 @@ tbody tr:hover td{background:rgba(232,100,27,0.06)}
   .dash-cols,.cal-wrap{grid-template-columns:1fr}.ticket{grid-template-columns:1fr}.tk-track,.tk-actions{border-left:none;border-top:1px solid var(--border)}.tk-actions{flex-direction:row}
   .bit-row,.bit-head{grid-template-columns:4px 96px minmax(0,1fr) 120px 100px 14px}.bit-row .c3,.bit-row .c4,.bit-head .c3,.bit-head .c4{display:none}}
 @media(max-width:900px){.board{grid-template-columns:1fr}.an-2{grid-template-columns:1fr}}
+/* ── León de Vidusa de fondo (red de puntos, js/fondo-leon.js) ── */
+.app-body{position:relative}
+.fondo-leon{position:absolute;top:0;bottom:0;left:var(--sidebar);right:0;z-index:0;pointer-events:none;overflow:hidden}
+.leon-canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.main{position:relative;z-index:1}
+/* paneles un poco translúcidos para que el león se alcance a ver detrás */
+.panel,.kband,.ticket,.inc-sec,.table-wrap,.cal-side,.wk-grid,.cal-grid,.bcol{background:rgba(30,26,23,0.86)}
+.bcol{background:rgba(15,13,11,0.78)}
+.cal-cell{background:rgba(30,26,23,0.72)}
+.cal-cell.wknd{background:rgba(26,23,20,0.82)}
+.wk-col.today{background:rgba(232,100,27,0.08)}
+@media(max-width:900px){.fondo-leon{left:0}}
 </style>
 </head>
 <body>
@@ -952,6 +964,7 @@ tbody tr:hover td{background:rgba(232,100,27,0.06)}
   </div>
 
   <div class="app-body">
+    <div class="fondo-leon" id="fondo-leon" aria-hidden="true"></div>
     <div class="sidebar">
       <div class="sb-label">Incidencias</div>
       <div class="sitem active" data-page="dashboard" onclick="nav('dashboard')"><i class="fas fa-gauge-high"></i> Dashboard</div>
@@ -1365,6 +1378,8 @@ tbody tr:hover td{background:rgba(232,100,27,0.06)}
   </div>
 </div>
 
+<script src="js/leon-puntos.js"></script>
+<script src="js/fondo-leon.js"></script>
 <script>
 // ── Supabase — reemplaza la Web App de Apps Script/Google Sheets ──
 const SUPABASE_URL = "https://ylwobpqwqqskrmijkzcv.supabase.co";
@@ -1640,6 +1655,7 @@ async function doLogout(){
 function enterApp(){
   document.getElementById('login-page').style.display='none';
   document.getElementById('app').style.display='flex';
+  if(window.LeonRed) LeonRed.montar(document.getElementById('fondo-leon'));
   document.getElementById('nb-uname').textContent = CU.nombre;
   document.getElementById('nb-avatar').textContent = (CU.nombre||'?').trim().charAt(0).toUpperCase();
   const rb = document.getElementById('nb-role');
