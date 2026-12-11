@@ -7,82 +7,89 @@
 <!-- redeploy trigger -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
 <style>
 /* ═══════════════════════════════════════════════
-   VIDUSA · TOPOGRAFÍA — "plancheta" design system.
-   Ledger/survey-plate aesthetic: warm vellum paper,
-   sharp corners, monospace data, ink-stamp accent.
+   VIDUSA · TOPOGRAFÍA — diseño v2 "campo".
+   Grafito cálido + naranja de estación total sobre
+   arena clara, curvas de nivel de fondo, datos en mono.
 ═══════════════════════════════════════════════ */
 :root {
-  --bg:           #F1EDE2;
-  --bg2:          #E8E2D2;
-  --card-solid:   #FBF9F3;
-  --card:         #FBF9F3;
+  --bg:           #F7F4EF;
+  --bg2:          #EFE9E0;
+  --card-solid:   #FFFFFF;
+  --card:         #FFFFFF;
 
-  --primary:      #12241D;
-  --primary-dark: #0A1712;
-  --accent:       #01C84C;
-  --accent-pale:  #7FB58A;
-  --accent-dim:   rgba(1,200,76,0.10);
-  --primary-dim:  rgba(18,36,29,0.055);
-  --primary-dim2: rgba(18,36,29,0.10);
+  --primary:      #1F1B18;
+  --primary-dark: #171412;
+  --accent:       #E8641B;
+  --accent-dark:  #C2410C;
+  --accent-pale:  #F4A26B;
+  --accent-dim:   rgba(232,100,27,0.10);
+  --primary-dim:  rgba(31,27,24,0.045);
+  --primary-dim2: rgba(31,27,24,0.09);
 
-  --text:   #17211B;
-  --text2:  #454E42;
-  --muted:  #8D876E;
+  --text:   #1C1917;
+  --text2:  #57534E;
+  --muted:  #A39A90;
 
-  --border:  #DBD4BF;
-  --border2: #C6BC9E;
+  --border:  #EAE4DA;
+  --border2: #D9D0C3;
 
-  --thead-bg:  #12241D;
+  --thead-bg:  #1F1B18;
 
-  --ok-bg:   rgba(1,200,76,0.10);
-  --ok-tx:   #0C6B33;
-  --warn-bg: rgba(194,65,12,0.10);
-  --warn-tx: #9A3412;
-  --err-bg:  rgba(154,43,43,0.09);
-  --err-tx:  #7C2323;
+  --ok-bg:   rgba(21,128,61,0.10);
+  --ok-tx:   #15803D;
+  --warn-bg: rgba(217,119,6,0.12);
+  --warn-tx: #B45309;
+  --info-bg: rgba(14,116,144,0.10);
+  --info-tx: #0E7490;
+  --err-bg:  rgba(185,28,28,0.09);
+  --err-tx:  #B91C1C;
 
-  --sidebar: 246px;
-  --nav-h:   58px;
+  --sidebar: 248px;
+  --nav-h:   62px;
   --blur:    blur(0px);
   --blur-sm: blur(0px);
-  --r:    2px;
-  --r-sm: 2px;
-  --t:      all 0.14s ease;
-  --t-slow: all 0.18s ease;
-  --shadow-sm: 0 1px 0 rgba(18,36,29,0.05);
-  --shadow-md: 0 10px 26px rgba(18,36,29,0.12);
+  --r:    14px;
+  --r-sm: 9px;
+  --t:      all 0.16s ease;
+  --t-slow: all 0.22s ease;
+  --shadow-sm: 0 1px 2px rgba(31,27,24,0.05), 0 1px 1px rgba(31,27,24,0.03);
+  --shadow-md: 0 12px 32px rgba(31,27,24,0.12);
 
+  --sans: 'Manrope',system-ui,-apple-system,sans-serif;
   --mono: 'JetBrains Mono','Courier New',monospace;
 
-  --sb-text:        rgba(255,255,255,0.62);
+  --sb-text:        rgba(255,255,255,0.60);
   --sb-text-hover:  rgba(255,255,255,0.94);
   --sb-hover-bg:    rgba(255,255,255,0.06);
-  --sb-active-bg:   rgba(1,200,76,0.14);
+  --sb-active-bg:   rgba(232,100,27,0.16);
 }
 
 *,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
-body{font-family:'Inter',system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--text);height:100vh;overflow:hidden;font-size:14px;-webkit-font-smoothing:antialiased}
+body{font-family:var(--sans);background:var(--bg);color:var(--text);height:100vh;overflow:hidden;font-size:14px;-webkit-font-smoothing:antialiased}
+/* curvas de nivel muy tenues como fondo */
 body::before{content:'';position:fixed;inset:0;pointer-events:none;z-index:0;
-  background-image:radial-gradient(var(--border2) 1px,transparent 1px);
-  background-size:24px 24px;background-position:-4px -4px;opacity:0.55}
+  background-image:
+    repeating-radial-gradient(ellipse 120% 90% at 88% 8%, transparent 0 46px, rgba(168,140,110,0.13) 46px 47px),
+    repeating-radial-gradient(ellipse 90% 120% at 6% 96%, transparent 0 58px, rgba(168,140,110,0.10) 58px 59px);
+  opacity:1}
 body::after{content:none}
 a{color:var(--primary);text-decoration:none}
 
 ::-webkit-scrollbar{width:5px;height:5px}
 ::-webkit-scrollbar-track{background:transparent}
-::-webkit-scrollbar-thumb{background:var(--border2);border-radius:0}
+::-webkit-scrollbar-thumb{background:var(--border2);border-radius:var(--r-sm)}
 ::-webkit-scrollbar-thumb:hover{background:var(--muted)}
 
 /* ─── LOGIN — cubierta de libreta de campo ─── */
 #login-page{
   display:flex;align-items:center;justify-content:center;height:100vh;
   position:relative;z-index:1;overflow:hidden;
-  background:#0A1712;
+  background:#171412;
 }
 #login-page::after{
   content:'';position:absolute;inset:-2px;pointer-events:none;
@@ -94,16 +101,16 @@ a{color:var(--primary);text-decoration:none}
   mask-image:radial-gradient(ellipse 85% 80% at 50% 45%,#000 35%,transparent 92%);
 }
 .topo-contours{position:absolute;inset:0;width:100%;height:100%;opacity:0.3;animation:contourDrift 52s ease-in-out infinite}
-.topo-contours path{fill:none;stroke:rgba(1,200,76,0.38);stroke-width:1}
+.topo-contours path{fill:none;stroke:rgba(232,100,27,0.38);stroke-width:1}
 .topo-contours path:nth-child(3n){stroke:rgba(255,255,255,0.1)}
-.topo-contours path:nth-child(5n){stroke:rgba(1,200,76,0.16)}
+.topo-contours path:nth-child(5n){stroke:rgba(232,100,27,0.16)}
 @keyframes contourDrift{0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(-2.5%,-2%) scale(1.04)}}
 .scan-line{position:absolute;top:0;bottom:0;width:1px;z-index:1;pointer-events:none;
-  background:linear-gradient(180deg,transparent 5%,rgba(1,200,76,0.5) 50%,transparent 95%);
-  box-shadow:0 0 14px 1px rgba(1,200,76,0.2);
+  background:linear-gradient(180deg,transparent 5%,rgba(232,100,27,0.5) 50%,transparent 95%);
+  box-shadow:0 0 14px 1px rgba(232,100,27,0.2);
   animation:scanMove 8s cubic-bezier(0.65,0,0.35,1) infinite}
 @keyframes scanMove{0%,100%{left:6%}50%{left:94%}}
-.geo-readout{position:absolute;z-index:1;font-family:var(--mono);font-size:11px;letter-spacing:1px;color:rgba(1,200,76,0.4);pointer-events:none;text-transform:uppercase}
+.geo-readout{position:absolute;z-index:1;font-family:var(--mono);font-size:11px;letter-spacing:1px;color:rgba(232,100,27,0.4);pointer-events:none;text-transform:uppercase}
 .geo-readout.tl{top:28px;left:32px}
 .geo-readout.br{bottom:28px;right:32px;text-align:right}
 .geo-readout .l2{color:rgba(255,255,255,0.24);margin-top:3px}
@@ -111,8 +118,8 @@ a{color:var(--primary);text-decoration:none}
 /* tarjeta = "hoja de libreta de campo": esquinas vivas, marcas de corte,
    ficha técnica arriba, formulario abajo con líneas tipo renglón */
 .login-card{
-  background:#0E211A;
-  border:1px solid rgba(1,200,76,0.22);border-radius:0;
+  background:#1F1B18;
+  border:1px solid rgba(232,100,27,0.22);border-radius:var(--r-sm);
   padding:0;width:448px;z-index:2;
   box-shadow:0 24px 60px rgba(0,0,0,0.45);
   animation:loginIn 0.5s cubic-bezier(0.22,1,0.36,1) both;
@@ -123,34 +130,34 @@ a{color:var(--primary);text-decoration:none}
 .login-card::after{bottom:-1px;right:-1px;border-bottom:2px solid var(--accent);border-right:2px solid var(--accent)}
 @keyframes loginIn{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
 
-.login-brand{text-align:left;padding:30px 36px 24px;border-bottom:1px solid rgba(1,200,76,0.16);display:flex;align-items:center;gap:16px}
+.login-brand{text-align:left;padding:30px 36px 24px;border-bottom:1px solid rgba(232,100,27,0.16);display:flex;align-items:center;gap:16px}
 .login-brand .icon{
-  width:44px;height:44px;border-radius:0;position:relative;flex-shrink:0;
-  background:rgba(1,200,76,0.07);
-  border:1px solid rgba(1,200,76,0.32);
+  width:44px;height:44px;border-radius:var(--r-sm);position:relative;flex-shrink:0;
+  background:rgba(232,100,27,0.07);
+  border:1px solid rgba(232,100,27,0.32);
   display:flex;align-items:center;justify-content:center;
 }
 .login-brand .icon::before,.login-brand .icon::after{content:none}
 .login-brand .icon i{font-size:18px;color:var(--accent)}
 .login-brand .name{font-family:var(--mono);font-size:18px;font-weight:600;color:#fff;letter-spacing:3px}
-.login-brand .sub{font-family:var(--mono);font-size:10.5px;color:rgba(1,200,76,0.6);margin-top:6px;letter-spacing:0.8px;text-transform:uppercase;font-weight:500}
+.login-brand .sub{font-family:var(--mono);font-size:10.5px;color:rgba(232,100,27,0.6);margin-top:6px;letter-spacing:0.8px;text-transform:uppercase;font-weight:500}
 
 #login-page .fgroup{padding:0 36px;margin-bottom:22px}
 #login-page .fgroup:first-of-type{margin-top:26px}
 #login-page .fgroup label{color:rgba(255,255,255,0.4);font-family:var(--mono);font-size:10px}
 #login-page .fgroup input,#login-page .fgroup select{
-  background:transparent;border:none;border-bottom:1px solid rgba(1,200,76,0.28);color:#eafff2;
-  border-radius:0;padding:9px 2px;font-size:15px
+  background:transparent;border:none;border-bottom:1px solid rgba(232,100,27,0.28);color:#FFF4EC;
+  border-radius:var(--r-sm);padding:9px 2px;font-size:15px
 }
 #login-page .fgroup input::placeholder{color:rgba(255,255,255,0.2)}
 #login-page .fgroup input:focus,#login-page .fgroup select:focus{border-color:var(--accent);box-shadow:none}
-#login-page .role-opt{background:transparent;border-color:rgba(1,200,76,0.22);border-radius:0}
+#login-page .role-opt{background:transparent;border-color:rgba(232,100,27,0.22);border-radius:var(--r-sm)}
 #login-page .role-opt i,#login-page .role-opt span{color:rgba(255,255,255,0.4)}
-#login-page .role-opt.sel{background:rgba(1,200,76,0.08);border-color:var(--accent)}
+#login-page .role-opt.sel{background:rgba(232,100,27,0.08);border-color:var(--accent)}
 #login-page .role-opt.sel i,#login-page .role-opt.sel span{color:var(--accent)}
-#login-page .btn-primary{background:var(--accent);color:#052b16;font-weight:700;box-shadow:none;border-radius:0;margin:2px 36px 30px;width:calc(100% - 72px)}
-#login-page .btn-primary:hover{background:#00e357;box-shadow:none;transform:none}
-#login-page .err-msg{background:rgba(154,43,43,0.16);color:#ff9a9a;border-color:rgba(255,90,90,0.24);margin:0 36px;border-radius:0}
+#login-page .btn-primary{background:var(--accent);color:#fff;font-weight:700;box-shadow:none;border-radius:var(--r-sm);margin:2px 36px 30px;width:calc(100% - 72px)}
+#login-page .btn-primary:hover{background:#F07A35;box-shadow:none;transform:none}
+#login-page .err-msg{background:rgba(154,43,43,0.16);color:#ff9a9a;border-color:rgba(255,90,90,0.24);margin:0 36px;border-radius:var(--r-sm)}
 #login-page a{color:var(--accent)}
 #login-page p{color:rgba(255,255,255,0.32) !important;padding:0 36px 30px;margin-top:-8px !important}
 
@@ -182,12 +189,12 @@ a{color:var(--primary);text-decoration:none}
 /* ─── BUTTONS ─── */
 .btn{display:inline-flex;align-items:center;gap:7px;padding:9px 18px;border-radius:var(--r-sm);border:none;cursor:pointer;font-size:13px;font-weight:600;font-family:inherit;transition:var(--t);white-space:nowrap;letter-spacing:0.1px}
 .btn-primary{background:var(--primary);color:#fff;box-shadow:none}
-.btn-primary:hover{background:var(--accent);color:#052b16;box-shadow:none;transform:none}
+.btn-primary:hover{background:var(--accent);color:#fff;box-shadow:none;transform:none}
 .btn-primary:active{transform:none}
 .btn-sec{background:#fff;color:var(--primary);border:1px solid var(--border2)}
 .btn-sec:hover{background:var(--primary-dim);border-color:var(--primary);transform:none}
-.btn-ok{background:var(--ok-bg);color:var(--ok-tx);border:1px solid rgba(1,200,76,0.22)}
-.btn-ok:hover{background:rgba(1,200,76,0.18);transform:none}
+.btn-ok{background:var(--ok-bg);color:var(--ok-tx);border:1px solid rgba(232,100,27,0.22)}
+.btn-ok:hover{background:rgba(232,100,27,0.18);transform:none}
 .btn-danger{background:var(--err-bg);color:var(--err-tx);border:1px solid rgba(154,43,43,0.2)}
 .btn-danger:hover{background:rgba(154,43,43,0.16);transform:none}
 .btn-warn{background:var(--warn-bg);color:var(--warn-tx);border:1px solid rgba(194,65,12,0.22)}
@@ -208,24 +215,24 @@ a{color:var(--primary);text-decoration:none}
   box-shadow:none
 }
 .navbar::after{content:none}
-.nb-logo-wrap{width:32px;height:32px;border-radius:0;background:rgba(1,200,76,0.12);border:1px solid rgba(1,200,76,0.35);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.nb-logo-wrap{width:32px;height:32px;border-radius:var(--r-sm);background:rgba(232,100,27,0.12);border:1px solid rgba(232,100,27,0.35);display:flex;align-items:center;justify-content:center;flex-shrink:0}
 .nb-logo-wrap i{color:var(--accent);font-size:14px}
 .nb-sep{width:1px;height:22px;background:rgba(255,255,255,0.14);flex-shrink:0}
 .nb-title{font-family:var(--mono);font-size:13px;font-weight:600;color:rgba(255,255,255,0.94);letter-spacing:2px}
-.nb-title span{font-family:'Inter',sans-serif;color:rgba(255,255,255,0.46);font-weight:400;font-size:12px;margin-left:8px;letter-spacing:0.2px}
+.nb-title span{font-family:var(--sans);color:rgba(255,255,255,0.46);font-weight:400;font-size:12px;margin-left:8px;letter-spacing:0.2px}
 .nb-spacer{flex:1}
 
-.ubadge{display:flex;align-items:center;gap:9px;background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.12);border-radius:0;padding:5px 15px 5px 6px}
-.ubadge .ub-avatar{width:22px;height:22px;border-radius:0;background:rgba(1,200,76,0.2);display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:600;color:#c9f2d6;flex-shrink:0}
+.ubadge{display:flex;align-items:center;gap:9px;background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.12);border-radius:var(--r-sm);padding:5px 15px 5px 6px}
+.ubadge .ub-avatar{width:22px;height:22px;border-radius:var(--r-sm);background:rgba(232,100,27,0.2);display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:600;color:#FFD9C2;flex-shrink:0}
 .ubadge .uname{font-family:var(--mono);font-size:12.5px;font-weight:500;color:rgba(255,255,255,0.9)}
 .ubadge i{color:rgba(255,255,255,0.5)}
 
-.rbadge{font-family:var(--mono);font-size:9.5px;padding:2px 8px;border-radius:0;font-weight:700;text-transform:uppercase;letter-spacing:0.4px}
-.r-admin{background:rgba(1,200,76,0.16);color:#01C84C;border:1px solid rgba(1,200,76,0.3)}
-.r-topografo{background:rgba(127,181,138,0.16);color:#9FCBA8;border:1px solid rgba(127,181,138,0.3)}
+.rbadge{font-family:var(--mono);font-size:9.5px;padding:2px 8px;border-radius:var(--r-sm);font-weight:700;text-transform:uppercase;letter-spacing:0.4px}
+.r-admin{background:rgba(232,100,27,0.16);color:#E8641B;border:1px solid rgba(232,100,27,0.3)}
+.r-topografo{background:rgba(214,190,160,0.16);color:#E7D3BE;border:1px solid rgba(214,190,160,0.3)}
 .r-obra{background:rgba(255,255,255,0.1);color:rgba(255,255,255,0.78);border:1px solid rgba(255,255,255,0.15)}
 
-.btn-logout{background:transparent;color:rgba(255,255,255,0.8);border:1px solid rgba(255,255,255,0.16);padding:7px 14px;font-size:12px;border-radius:0}
+.btn-logout{background:transparent;color:rgba(255,255,255,0.8);border:1px solid rgba(255,255,255,0.16);padding:7px 14px;font-size:12px;border-radius:var(--r-sm)}
 .btn-logout:hover{background:rgba(255,255,255,0.08);border-color:rgba(255,255,255,0.26)}
 
 .app-body{display:flex;flex:1;overflow:hidden}
@@ -264,11 +271,11 @@ a{color:var(--primary);text-decoration:none}
 @keyframes pageIn{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
 
 /* ─── KPI STRIP — "placa de indicadores" en una sola regla, columnas divididas ─── */
-.kpi-row{display:flex;border:1px solid var(--border2);border-radius:0;overflow:hidden;background:var(--card-solid);margin-bottom:28px;box-shadow:var(--shadow-sm)}
+.kpi-row{display:flex;border:1px solid var(--border2);border-radius:var(--r-sm);overflow:hidden;background:var(--card-solid);margin-bottom:28px;box-shadow:var(--shadow-sm)}
 .kpi{
   background:transparent;flex:1;min-width:0;
   border:none;border-right:1px solid var(--border);
-  border-radius:0;padding:18px 22px 20px;
+  border-radius:var(--r-sm);padding:18px 22px 20px;
   position:relative;overflow:hidden;transition:var(--t-slow);
   box-shadow:none;
   display:flex;flex-direction:column;gap:0
@@ -281,7 +288,7 @@ a{color:var(--primary);text-decoration:none}
 .kpi-venc::before{background:var(--err-tx)}
 .kpi-res::before{background:var(--accent)}
 .kpi:hover{background:var(--primary-dim)}
-.kpi .kicon{width:8px;height:8px;border-radius:0;flex-shrink:0;background:var(--text2);position:absolute;top:20px;right:22px;font-size:0}
+.kpi .kicon{width:8px;height:8px;border-radius:var(--r-sm);flex-shrink:0;background:var(--text2);position:absolute;top:20px;right:22px;font-size:0}
 .kpi .kicon i{display:none}
 .kpi-total .kicon{background:var(--primary)}
 .kpi-pend .kicon{background:var(--warn-tx)}
@@ -298,7 +305,7 @@ a{color:var(--primary);text-decoration:none}
 
 .sec-hdr{display:flex;align-items:center;gap:12px;margin-bottom:20px;flex-wrap:wrap;padding-bottom:14px;border-bottom:1px solid var(--border)}
 .sec-title{font-size:19px;font-weight:600;color:var(--text);letter-spacing:-0.2px}
-.sec-title i{color:var(--accent);background:none;margin-right:10px;width:auto;height:auto;display:inline-flex;align-items:center;justify-content:center;border-radius:0;font-size:15px;box-shadow:none;vertical-align:middle}
+.sec-title i{color:var(--accent);background:none;margin-right:10px;width:auto;height:auto;display:inline-flex;align-items:center;justify-content:center;border-radius:var(--r-sm);font-size:15px;box-shadow:none;vertical-align:middle}
 
 .search-wrap{display:flex;align-items:center;gap:9px;background:#fff;border:1px solid var(--border2);border-radius:var(--r-sm);padding:9px 15px;flex:1;max-width:320px;transition:var(--t)}
 .search-wrap:focus-within{border-color:var(--primary);box-shadow:0 0 0 3px var(--primary-dim)}
@@ -309,29 +316,29 @@ a{color:var(--primary);text-decoration:none}
 .filter-sel:hover{border-color:var(--primary)}
 
 /* ─── TABLE — "hoja de datos" tipo bitácora, cifras en monoespaciada ─── */
-.table-wrap{background:var(--card-solid);border-top:2px solid var(--text);border-bottom:2px solid var(--text);border-left:1px solid var(--border);border-right:1px solid var(--border);border-radius:0;overflow:hidden;box-shadow:none}
+.table-wrap{background:var(--card-solid);border-top:2px solid var(--text);border-bottom:2px solid var(--text);border-left:1px solid var(--border);border-right:1px solid var(--border);border-radius:var(--r-sm);overflow:hidden;box-shadow:none}
 .table-scroll{overflow:auto;max-height:calc(100vh - 320px)}
 table{border-collapse:collapse;width:max-content;min-width:100%;font-family:var(--mono)}
 thead th{background:var(--card-solid);color:var(--text);padding:11px 16px;text-align:left;font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:0.5px;white-space:nowrap;position:sticky;top:0;z-index:10;border-bottom:1px solid var(--border2)}
 tbody td{padding:11px 16px;font-size:12px;border-bottom:1px solid var(--border);white-space:nowrap;max-width:220px;overflow:hidden;text-overflow:ellipsis;color:var(--text)}
-tbody tr:nth-child(even) td{background:rgba(18,36,29,0.02)}
+tbody tr:nth-child(even) td{background:rgba(31,27,24,0.02)}
 tbody tr:hover td{background:var(--primary-dim)}
-.empty-row td{text-align:center;color:var(--muted);padding:44px;font-style:italic;font-family:'Inter',sans-serif}
+.empty-row td{text-align:center;color:var(--muted);padding:44px;font-style:italic;font-family:var(--sans)}
 
-.badge{font-family:var(--mono);font-size:10px;padding:3px 9px;border-radius:0;font-weight:700;text-transform:uppercase;letter-spacing:0.3px;white-space:nowrap;box-shadow:none;border:1px solid currentColor}
+.badge{font-family:var(--mono);font-size:10px;padding:3px 9px;border-radius:var(--r-sm);font-weight:700;text-transform:uppercase;letter-spacing:0.3px;white-space:nowrap;box-shadow:none;border:1px solid currentColor}
 .b-pendiente{background:var(--warn-bg);color:var(--warn-tx)}
 .b-proceso{background:var(--primary-dim2);color:var(--primary)}
 .b-resuelta{background:var(--ok-bg);color:var(--ok-tx)}
 .b-cancelada{background:rgba(100,100,100,0.1);color:#555}
 
-.dl-badge{font-family:var(--mono);font-size:11px;font-weight:600;padding:3px 8px;border-radius:0}
+.dl-badge{font-family:var(--mono);font-size:11px;font-weight:600;padding:3px 8px;border-radius:var(--r-sm)}
 .dl-ok{background:var(--ok-bg);color:var(--ok-tx)}
 .dl-soon{background:var(--warn-bg);color:var(--warn-tx)}
 .dl-over{background:var(--err-bg);color:var(--err-tx)}
 
 
 /* ─── FORM CARD ─── */
-.form-card{background:var(--card-solid);border:1px solid var(--border2);border-radius:0;padding:0;max-width:860px;box-shadow:var(--shadow-sm);overflow:hidden;position:relative}
+.form-card{background:var(--card-solid);border:1px solid var(--border2);border-radius:var(--r-sm);padding:0;max-width:860px;box-shadow:var(--shadow-sm);overflow:hidden;position:relative}
 .form-card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:var(--accent)}
 .form-card>.form-grid{padding:30px 30px 6px}
 .form-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 22px}
@@ -340,32 +347,32 @@ tbody tr:hover td{background:var(--primary-dim)}
 .form-section{padding:24px 30px}
 .form-section+.form-section{border-top:1px solid var(--border)}
 .form-section .fs-title{display:flex;align-items:center;gap:9px;font-family:var(--mono);font-size:11.5px;font-weight:700;color:var(--primary);text-transform:uppercase;letter-spacing:0.6px;margin-bottom:18px}
-.form-section .fs-title i{width:auto;height:auto;border-radius:0;background:none;display:inline-flex;align-items:center;justify-content:center;font-size:12px;color:var(--accent)}
+.form-section .fs-title i{width:auto;height:auto;border-radius:var(--r-sm);background:none;display:inline-flex;align-items:center;justify-content:center;font-size:12px;color:var(--accent)}
 .form-section .form-grid{gap:0 22px}
 
 .form-foot{display:flex;justify-content:flex-end;gap:10px;padding:20px 30px;background:var(--bg2);border-top:1px solid var(--border)}
-.tp-toggle{display:flex;gap:0;background:transparent;border-radius:0;padding:0;border:1px solid var(--border2)}
-.tp-opt{flex:1;border-radius:0;padding:9px;text-align:center;cursor:pointer;font-size:13px;font-weight:600;color:var(--text2);transition:var(--t)}
+.tp-toggle{display:flex;gap:0;background:transparent;border-radius:var(--r-sm);padding:0;border:1px solid var(--border2)}
+.tp-opt{flex:1;border-radius:var(--r-sm);padding:9px;text-align:center;cursor:pointer;font-size:13px;font-weight:600;color:var(--text2);transition:var(--t)}
 .tp-opt+.tp-opt{border-left:1px solid var(--border2)}
 .tp-opt:hover{color:var(--primary)}
 .tp-opt.sel{background:var(--primary);color:#fff;box-shadow:none}
 
-.deadline-box{display:flex;align-items:center;gap:11px;background:var(--primary-dim);border:1px solid var(--border);border-left:2px solid var(--accent);border-radius:0;padding:13px 16px;margin-top:6px}
+.deadline-box{display:flex;align-items:center;gap:11px;background:var(--primary-dim);border:1px solid var(--border);border-left:2px solid var(--accent);border-radius:var(--r-sm);padding:13px 16px;margin-top:6px}
 .deadline-box i{color:var(--primary);font-size:14px}
 .deadline-box .dtxt{font-size:12.5px;color:var(--text2)}
 .deadline-box .dtxt b{font-family:var(--mono);color:var(--primary)}
 
-.toast{position:fixed;bottom:24px;right:24px;background:var(--primary-dark);color:#fff;padding:13px 20px;border-radius:0;border-left:3px solid var(--accent);font-size:13px;font-weight:600;box-shadow:var(--shadow-md);z-index:1000;display:flex;align-items:center;gap:10px;animation:toastIn 0.25s ease}
+.toast{position:fixed;bottom:24px;right:24px;background:var(--primary-dark);color:#fff;padding:13px 20px;border-radius:var(--r-sm);border-left:3px solid var(--accent);font-size:13px;font-weight:600;box-shadow:var(--shadow-md);z-index:1000;display:flex;align-items:center;gap:10px;animation:toastIn 0.25s ease}
 .toast.er{background:#3A1414;border-left-color:#C24545}
 @keyframes toastIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
 
 /* ─── MODAL DETALLE ─── */
-.modal-overlay{display:none;position:fixed;inset:0;background:rgba(10,23,18,0.55);backdrop-filter:blur(2px);z-index:2000;align-items:center;justify-content:center;padding:20px}
+.modal-overlay{display:none;position:fixed;inset:0;background:rgba(23,20,18,0.55);backdrop-filter:blur(2px);z-index:2000;align-items:center;justify-content:center;padding:20px}
 .modal-overlay.open{display:flex}
-.modal-card{background:var(--card-solid);border:1px solid var(--border2);border-radius:0;width:600px;max-width:100%;max-height:86vh;display:flex;flex-direction:column;box-shadow:0 24px 60px rgba(10,23,18,0.3);animation:loginIn 0.2s ease both;overflow:hidden}
+.modal-card{background:var(--card-solid);border:1px solid var(--border2);border-radius:var(--r-sm);width:600px;max-width:100%;max-height:86vh;display:flex;flex-direction:column;box-shadow:0 24px 60px rgba(23,20,18,0.3);animation:loginIn 0.2s ease both;overflow:hidden}
 .modal-hdr{display:flex;align-items:center;justify-content:space-between;padding:16px 22px;background:var(--primary-dark);border-bottom:2px solid var(--accent);flex-shrink:0}
 .modal-title{font-family:var(--mono);font-size:14px;font-weight:600;color:#fff;letter-spacing:0.4px}
-.modal-close{width:26px;height:26px;border-radius:0;border:1px solid rgba(255,255,255,0.18);background:transparent;color:#fff;cursor:pointer;font-size:12px}
+.modal-close{width:26px;height:26px;border-radius:var(--r-sm);border:1px solid rgba(255,255,255,0.18);background:transparent;color:#fff;cursor:pointer;font-size:12px}
 .modal-close:hover{background:rgba(255,255,255,0.12)}
 .modal-body{padding:22px 24px}
 .modal-body{overflow-y:auto}
@@ -378,7 +385,7 @@ tbody tr:hover td{background:var(--primary-dim)}
 
 /* ─── SEGMENTADOR (slicer) ─── */
 .segmentador{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
-.seg-pill{background:#fff;border:1px solid var(--border2);border-radius:0;padding:7px 15px;font-family:var(--mono);font-size:11.5px;font-weight:600;color:var(--text2);cursor:pointer;transition:var(--t);white-space:nowrap;text-transform:uppercase;letter-spacing:0.3px}
+.seg-pill{background:#fff;border:1px solid var(--border2);border-radius:var(--r-sm);padding:7px 15px;font-family:var(--mono);font-size:11.5px;font-weight:600;color:var(--text2);cursor:pointer;transition:var(--t);white-space:nowrap;text-transform:uppercase;letter-spacing:0.3px}
 .seg-pill:hover{border-color:var(--primary);color:var(--primary)}
 .seg-pill.sel{background:var(--primary);border-color:var(--primary);color:#fff;box-shadow:none}
 
@@ -388,13 +395,13 @@ tbody tr:hover td{background:var(--primary-dim)}
 .cal-dow{display:grid;grid-template-columns:repeat(7,1fr);gap:1px;margin-bottom:1px;background:var(--border)}
 .cal-dow div{text-align:center;font-family:var(--mono);font-size:10px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:0.4px;background:var(--bg);padding:6px 0}
 .cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:1px;background:var(--border);border:1px solid var(--border)}
-.cal-cell{background:#fff;border:none;border-radius:0;min-height:104px;padding:8px;display:flex;flex-direction:column;gap:5px;transition:var(--t)}
+.cal-cell{background:#fff;border:none;border-radius:var(--r-sm);min-height:104px;padding:8px;display:flex;flex-direction:column;gap:5px;transition:var(--t)}
 .cal-cell.out{background:var(--bg2);opacity:0.5}
 .cal-cell.today{box-shadow:inset 0 0 0 2px var(--accent)}
 .cal-daynum{font-family:var(--mono);font-size:11.5px;font-weight:700;color:var(--text2)}
 .cal-cell.today .cal-daynum{color:var(--accent)}
 .cal-events{display:flex;flex-direction:column;gap:3px;overflow:hidden}
-.cal-ev{font-family:var(--mono);font-size:9.5px;font-weight:600;padding:3px 6px;border-radius:0;cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;transition:var(--t);border-left:2px solid currentColor}
+.cal-ev{font-family:var(--mono);font-size:9.5px;font-weight:600;padding:3px 6px;border-radius:var(--r-sm);cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;transition:var(--t);border-left:2px solid currentColor}
 .cal-ev:hover{transform:none;filter:brightness(0.97)}
 .cal-ev.b-pendiente{background:var(--warn-bg);color:var(--warn-tx)}
 .cal-ev.b-proceso{background:var(--primary-dim2);color:var(--primary)}
@@ -402,6 +409,170 @@ tbody tr:hover td{background:var(--primary-dim)}
 .cal-ev.b-cancelada{background:rgba(100,100,100,0.1);color:#555}
 
 @media(max-width:900px){.form-grid{grid-template-columns:1fr}.kpi-row{flex-wrap:wrap}.kpi{flex:1 1 50%;border-bottom:1px solid var(--border)}}
+
+/* ═══════════════════════════════════════════════
+   DISEÑO v2 — capa general (sobrescribe lo anterior)
+═══════════════════════════════════════════════ */
+.navbar{background:var(--primary-dark);border-bottom:none;box-shadow:inset 0 -3px 0 var(--accent)}
+.nb-logo-wrap{width:36px;height:36px;border-radius:10px;background:var(--accent);border:none;box-shadow:0 4px 12px rgba(232,100,27,0.35)}
+.nb-logo-wrap i{color:#fff;font-size:16px}
+.nb-title{font-family:var(--sans);font-weight:800;letter-spacing:2.5px;font-size:13.5px}
+.ubadge{border-radius:999px;padding:5px 14px 5px 5px}
+.ubadge .ub-avatar{width:26px;height:26px;border-radius:50%;background:var(--accent);color:#fff;font-weight:700}
+.ubadge .uname{font-family:var(--sans);font-weight:600}
+.rbadge{border-radius:999px;padding:2px 9px}
+.r-admin{background:rgba(232,100,27,0.18);color:#FFB27F;border:1px solid rgba(232,100,27,0.35)}
+.r-topografo{background:rgba(14,116,144,0.22);color:#8FD3E3;border:1px solid rgba(14,116,144,0.4)}
+
+.sidebar{background:var(--primary-dark);padding:22px 12px}
+.sb-label{padding:0 12px}
+.sidebar-divider{margin:16px 12px 18px}
+.sitem{border-left:none;border-radius:10px;padding:10px 12px;margin-bottom:2px}
+.sitem.active{background:var(--sb-active-bg);color:#fff}
+.sitem.active::after{content:'';position:absolute;left:-12px;top:8px;bottom:8px;width:3px;border-radius:0 3px 3px 0;background:var(--accent)}
+
+.main{padding:30px 34px 40px}
+.sec-hdr{border-bottom:none;padding-bottom:0}
+.sec-title{font-size:22px;font-weight:800;letter-spacing:-0.4px}
+.sec-title i{width:34px;height:34px;border-radius:10px;background:var(--accent-dim);color:var(--accent);font-size:15px;margin-right:12px}
+
+/* KPIs como tarjetas */
+.kpi-row{gap:14px;border:none;background:transparent;box-shadow:none;overflow:visible}
+.kpi{background:var(--card);border:1px solid var(--border);border-radius:var(--r);box-shadow:var(--shadow-sm);padding:18px 20px;flex-direction:row;justify-content:space-between;align-items:flex-start}
+.kpi-row .kpi:last-child{border-right:1px solid var(--border)}
+.kpi::before{display:none}
+.kpi:hover{background:var(--card);transform:translateY(-2px);box-shadow:var(--shadow-md)}
+.kpi .kicon{position:static;width:40px;height:40px;border-radius:12px;font-size:16px;display:flex;align-items:center;justify-content:center}
+.kpi .kicon i{display:block}
+.kpi-total .kicon{background:var(--primary-dim2);color:var(--primary)}
+.kpi-pend .kicon{background:var(--warn-bg);color:var(--warn-tx)}
+.kpi-proc .kicon{background:var(--info-bg);color:var(--info-tx)}
+.kpi-venc .kicon{background:var(--err-bg);color:var(--err-tx)}
+.kpi-res .kicon{background:var(--ok-bg);color:var(--ok-tx)}
+.kpi .klabel{font-family:var(--sans);font-size:12px;letter-spacing:0.2px;text-transform:none;color:var(--text2);font-weight:600;margin-bottom:8px}
+.kpi .kval{font-family:var(--sans);font-weight:800;font-size:34px}
+
+/* Tabla */
+.table-wrap{border:1px solid var(--border);border-radius:var(--r);background:var(--card);box-shadow:var(--shadow-sm)}
+thead th{background:var(--bg2);color:var(--text2);font-family:var(--sans);font-size:11px;letter-spacing:0.4px;border-bottom:1px solid var(--border2)}
+tbody td{font-size:12.5px}
+tbody tr:nth-child(even) td{background:transparent}
+tbody tr:hover td{background:rgba(232,100,27,0.045)}
+.badge{border:none;border-radius:999px;padding:4px 10px;font-family:var(--sans);font-weight:700;font-size:10.5px;letter-spacing:0.2px;text-transform:none;display:inline-flex;align-items:center;gap:6px}
+.badge::before{content:'';width:6px;height:6px;border-radius:50%;background:currentColor}
+.b-proceso,.cal-ev.b-proceso{background:var(--info-bg);color:var(--info-tx)}
+.b-cancelada,.cal-ev.b-cancelada{background:rgba(87,83,78,0.10);color:#78716C}
+.dl-badge{border-radius:999px;padding:3px 10px}
+
+.search-wrap,.filter-sel{border-color:var(--border2);background:var(--card)}
+.search-wrap:focus-within{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-dim)}
+.btn-primary{background:var(--accent);color:#fff;box-shadow:0 4px 14px rgba(232,100,27,0.28)}
+.btn-primary:hover{background:var(--accent-dark);color:#fff}
+.btn-sec{color:var(--text)}
+.btn-sec:hover{border-color:var(--accent);color:var(--accent-dark);background:var(--accent-dim)}
+.fgroup input:focus,.fgroup select:focus,.fgroup textarea:focus{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-dim)}
+.seg-pill{border-radius:999px;font-family:var(--sans);text-transform:none}
+.seg-pill.sel{background:var(--accent);border-color:var(--accent)}
+.cal-grid{border-radius:var(--r);overflow:hidden}
+.modal-card{border-radius:16px}
+.modal-hdr{border-bottom:3px solid var(--accent)}
+.modal-title{font-family:var(--sans);font-weight:700}
+.toast{border-radius:12px}
+
+/* ═══════════════════════════════════════════════
+   FORMULARIO DE INCIDENCIA v2
+═══════════════════════════════════════════════ */
+.inc-layout{display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:22px;align-items:start;max-width:1180px}
+.inc-sec{background:var(--card);border:1px solid var(--border);border-radius:var(--r);box-shadow:var(--shadow-sm);margin-bottom:16px;overflow:hidden;transition:var(--t-slow)}
+.inc-sec:focus-within{border-color:var(--border2);box-shadow:var(--shadow-md)}
+.inc-sec-hdr{display:flex;align-items:center;gap:14px;padding:18px 22px;cursor:pointer;user-select:none}
+.inc-num{width:32px;height:32px;border-radius:50%;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:13px;background:var(--bg2);color:var(--text2);transition:var(--t)}
+.inc-sec.done .inc-num{background:var(--ok-tx);color:#fff}
+.inc-sec.done .inc-num span{display:none}
+.inc-sec.done .inc-num::before{content:'\f00c';font-family:'Font Awesome 6 Free';font-weight:900;font-size:12px}
+.inc-sec-tt{flex:1;min-width:0}
+.inc-sec-tt b{display:block;font-size:15px;font-weight:700;color:var(--text)}
+.inc-sec-tt small{display:block;font-size:12px;color:var(--muted);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.inc-chev{color:var(--muted);transition:var(--t)}
+.inc-sec.closed .inc-chev{transform:rotate(-90deg)}
+.inc-sec-body{padding:2px 22px 22px 68px}
+.inc-sec.closed .inc-sec-body{display:none}
+.inc-tag{font-size:10.5px;font-weight:700;padding:3px 9px;border-radius:999px;background:var(--bg2);color:var(--text2);white-space:nowrap}
+.inc-tag.req{background:var(--accent-dim);color:var(--accent-dark)}
+
+.req-star{color:var(--accent);font-weight:800}
+.fgroup.invalid input,.fgroup.invalid textarea,.fgroup.invalid .frac-search{border-color:var(--err-tx)!important;box-shadow:0 0 0 3px var(--err-bg)!important}
+.fgroup.invalid label{color:var(--err-tx)}
+
+/* buscador + tarjetas de fraccionamiento */
+.frac-search{display:flex;align-items:center;gap:9px;border:1px solid var(--border2);border-radius:var(--r-sm);padding:0 13px;background:#fff;transition:var(--t)}
+.frac-search:focus-within{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-dim)}
+.frac-search i{color:var(--muted)}
+.fgroup .frac-search input{border:none;box-shadow:none!important;padding:10px 0;background:transparent}
+.frac-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin-top:10px;max-height:212px;overflow-y:auto;padding:2px}
+.frac-card{border:1px solid var(--border);border-radius:10px;padding:10px 12px;cursor:pointer;font-size:12px;font-weight:700;color:var(--text2);background:var(--bg);display:flex;align-items:center;gap:8px;transition:var(--t);line-height:1.25}
+.frac-card i{color:var(--muted);font-size:11px}
+.frac-card:hover{border-color:var(--accent);color:var(--text)}
+.frac-card.sel{background:var(--accent);border-color:var(--accent);color:#fff;box-shadow:0 4px 12px rgba(232,100,27,0.3)}
+.frac-card.sel i{color:#fff}
+.frac-empty{grid-column:1/-1;color:var(--muted);font-size:12px;padding:10px 2px}
+
+/* tipo de proyecto en tarjetas grandes */
+.tipo-cards{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tipo-cards .tp-opt{border:1.5px solid var(--border);border-radius:12px;padding:14px;text-align:left;display:flex;align-items:center;gap:12px;background:#fff}
+.tipo-cards .tp-opt+.tp-opt{border-left:1.5px solid var(--border)}
+.tipo-cards .tp-opt i{width:38px;height:38px;border-radius:10px;background:var(--bg2);display:flex;align-items:center;justify-content:center;font-size:16px;color:var(--text2);flex-shrink:0}
+.tipo-cards .tp-opt b{display:block;font-size:13.5px;color:var(--text)}
+.tipo-cards .tp-opt small{display:block;font-size:11px;color:var(--muted);font-weight:500;margin-top:2px}
+.tipo-cards .tp-opt.sel{background:var(--accent-dim);border-color:var(--accent);color:var(--text)}
+.tipo-cards .tp-opt.sel i{background:var(--accent);color:#fff}
+
+/* campo con unidad */
+.with-unit{position:relative}
+.with-unit input{padding-right:44px}
+.with-unit em{position:absolute;right:12px;top:50%;transform:translateY(-50%);font-style:normal;font-size:12px;font-weight:700;color:var(--muted);pointer-events:none}
+
+/* chips de trabajo y fechas rápidas */
+.chips{display:flex;flex-wrap:wrap;gap:7px}
+.chip{border:1px solid var(--border2);border-radius:999px;padding:6px 13px;font-size:12px;font-weight:600;color:var(--text2);background:#fff;cursor:pointer;transition:var(--t);display:inline-flex;align-items:center;gap:6px;font-family:inherit}
+.chip:hover{border-color:var(--accent);color:var(--accent-dark)}
+.chip.sel{background:var(--primary);border-color:var(--primary);color:#fff}
+.chip.sel i{color:var(--accent-pale)}
+.chips.sm .chip{padding:4px 10px;font-size:11px}
+.fgroup .chips{margin-top:8px}
+.counter{font-size:11px;color:var(--muted);text-align:right;margin-top:5px}
+
+/* panel resumen */
+.inc-summary{position:sticky;top:0;background:var(--primary);color:#fff;border-radius:16px;overflow:hidden;box-shadow:0 18px 40px rgba(31,27,24,0.22)}
+.sum-head{padding:20px 22px 16px;position:relative;overflow:hidden;
+  background:
+    repeating-radial-gradient(ellipse at 110% -10%, transparent 0 22px, rgba(255,255,255,0.06) 22px 23px),
+    linear-gradient(135deg,#2A2420,#1F1B18)}
+.sum-kicker{font-size:10.5px;font-weight:700;letter-spacing:1.4px;text-transform:uppercase;color:var(--accent-pale)}
+.sum-title{font-size:19px;font-weight:800;margin-top:6px;letter-spacing:-0.3px;line-height:1.2}
+.sum-title.empty{color:rgba(255,255,255,0.35)}
+.sum-sub{font-size:12px;color:rgba(255,255,255,0.6);margin-top:4px}
+.sum-progress{margin-top:16px;height:6px;border-radius:999px;background:rgba(255,255,255,0.12);overflow:hidden}
+.sum-progress div{height:100%;width:0;background:var(--accent);border-radius:999px;transition:width .3s ease}
+.sum-ptxt{font-size:11px;color:rgba(255,255,255,0.55);margin-top:7px}
+.sum-body{padding:6px 22px 4px}
+.sum-row{display:flex;gap:12px;padding:11px 0;border-bottom:1px solid rgba(255,255,255,0.08);font-size:12.5px}
+.sum-row:last-child{border-bottom:none}
+.sum-row i{width:16px;color:var(--accent-pale);margin-top:2px;text-align:center}
+.sum-row .k{color:rgba(255,255,255,0.5);font-size:11px;display:block}
+.sum-row .v{color:#fff;font-weight:600;word-break:break-word}
+.sum-row .v.empty{color:rgba(255,255,255,0.3);font-weight:500}
+.sum-deadline{margin:6px 22px 0;padding:12px 14px;border-radius:12px;background:rgba(232,100,27,0.14);border:1px solid rgba(232,100,27,0.3);display:flex;align-items:center;gap:12px}
+.sum-deadline i{color:var(--accent);font-size:18px}
+.sum-deadline .k{font-size:11px;color:rgba(255,255,255,0.6)}
+.sum-deadline b{font-family:var(--mono);font-size:14px;color:#fff}
+.sum-actions{padding:18px 22px 22px;display:flex;flex-direction:column;gap:9px}
+.sum-actions .btn{justify-content:center;width:100%;padding:12px}
+.sum-actions .btn-sec{background:transparent;color:rgba(255,255,255,0.8);border:1px solid rgba(255,255,255,0.18)}
+.sum-actions .btn-sec:hover{background:rgba(255,255,255,0.08);color:#fff;border-color:rgba(255,255,255,0.3)}
+.sum-hidden{display:none}
+
+@media(max-width:1100px){.inc-layout{grid-template-columns:1fr}.inc-summary{position:static}.inc-sec-body{padding-left:22px}}
 </style>
 </head>
 <body>
@@ -556,111 +727,178 @@ tbody tr:hover td{background:var(--primary-dim)}
       <!-- NUEVA INCIDENCIA (Obra) -->
       <div class="page" id="page-nueva">
         <div class="sec-hdr"><div class="sec-title" id="nueva-titulo"><i class="fas fa-plus-circle"></i>Nueva incidencia</div></div>
-        <div class="form-card">
-          <div class="form-section">
-            <div class="fs-title"><i class="fas fa-diagram-project"></i>Datos del proyecto</div>
-            <div class="form-grid">
-              <div class="fgroup">
-                <label><i class="fas fa-city" style="color:var(--muted);font-size:11px"></i>Nombre del Proyecto</label>
-                <select id="f-fraccionamiento">
-                  <option value="">Selecciona...</option>
-                </select>
+        <p style="font-size:13px;color:var(--text2);margin:-8px 0 20px 46px">Solicita trabajo de campo a Topografía. Los campos con <span class="req-star">*</span> son obligatorios.</p>
+
+        <div class="inc-layout">
+          <div class="inc-form">
+
+            <!-- 1. PROYECTO -->
+            <div class="inc-sec" id="sec-proyecto">
+              <div class="inc-sec-hdr" onclick="toggleSec(this)">
+                <div class="inc-num"><span>1</span></div>
+                <div class="inc-sec-tt"><b>Proyecto</b><small>Fraccionamiento y tipo de obra</small></div>
+                <span class="inc-tag req">Obligatorio</span>
+                <i class="fas fa-chevron-down inc-chev"></i>
               </div>
-              <div class="fgroup">
-                <label><i class="fas fa-layer-group" style="color:var(--muted);font-size:11px"></i>Tipo de proyecto</label>
-                <div class="tp-toggle">
-                  <div class="tp-opt sel" data-tp="Urbanización" onclick="pickTipo('Urbanización')">Urbanización</div>
-                  <div class="tp-opt" data-tp="Vivienda" onclick="pickTipo('Vivienda')">Vivienda</div>
+              <div class="inc-sec-body">
+                <div class="fgroup" id="fg-frac">
+                  <label>Nombre del proyecto <span class="req-star">*</span></label>
+                  <div class="frac-search"><i class="fas fa-magnifying-glass"></i><input type="text" id="frac-buscar" placeholder="Busca el fraccionamiento… (ej. Magnolias)" autocomplete="off" oninput="renderFracCards()"></div>
+                  <div class="frac-grid" id="frac-grid"></div>
+                  <select id="f-fraccionamiento" style="display:none"><option value="">Selecciona...</option></select>
                 </div>
-              </div>
-              <div class="fgroup">
-                <label>Manzana</label>
-                <input type="text" id="f-manzana" placeholder="Ej. 12">
-              </div>
-              <div class="fgroup">
-                <label>Cajón (metros lineales)</label>
-                <input type="number" id="f-cajon" placeholder="Ej. 45" min="0" step="0.1">
-              </div>
-              <div class="fgroup">
-                <label>Calle</label>
-                <input type="text" id="f-calle" placeholder="Ej. Av. Palmanova">
-              </div>
-              <div class="fgroup">
-                <label>Solicitante</label>
-                <input type="text" id="f-solicitante" readonly>
-              </div>
-              <div class="fgroup">
-                <label>Calificación</label>
-                <input type="number" id="f-calificacion" placeholder="Ej. 8" min="0" step="1">
-              </div>
-              <div class="fgroup">
-                <label>Vivienda trazada (lotes)</label>
-                <input type="number" id="f-vivienda-trazada" placeholder="Ej. 12" min="0" step="1">
-              </div>
-              <div class="fgroup">
-                <label><i class="fas fa-user-helmet-safety" style="color:var(--muted);font-size:11px"></i>Topógrafo asignado</label>
-                <input type="text" id="f-topografo" readonly placeholder="Se asignará automáticamente al guardar">
-                <div class="hint">Se asigna al azar entre el equipo de topografía. Solo Admin puede reasignarlo, desde "Todas las incidencias".</div>
-              </div>
-            </div>
-          </div>
-
-          <div class="form-section">
-            <div class="fs-title"><i class="fas fa-calendar-days"></i>Programación</div>
-            <div class="form-grid">
-              <div class="fgroup">
-                <label>Fecha de actividad</label>
-                <input type="date" id="f-fecha-actividad">
-              </div>
-              <div class="fgroup">
-                <label>Fecha requerida</label>
-                <input type="date" id="f-fecha-requerida">
-              </div>
-              <div class="fgroup">
-                <label>Programado</label>
-                <input type="text" id="f-programado" placeholder="Ej. Sí / No / Reprogramado">
-              </div>
-              <div class="fgroup">
-                <label>Semana</label>
-                <input type="text" id="f-semana" placeholder="Ej. Semana 30">
-              </div>
-            </div>
-          </div>
-
-          <div class="form-section">
-            <div class="fs-title"><i class="fas fa-align-left"></i>Descripción</div>
-            <div class="form-grid">
-              <div class="fgroup full">
-                <label>Descripción de solicitud</label>
-                <textarea id="f-desc-solicitud" placeholder="¿Qué se necesita que topografía revise/trace?"></textarea>
-              </div>
-              <div class="fgroup full">
-                <label>Descripción de actividad</label>
-                <textarea id="f-desc-actividad" placeholder="Actividad específica a realizar en campo"></textarea>
-              </div>
-              <div class="fgroup full">
-                <label>Comentarios</label>
-                <textarea id="f-comentarios" placeholder="Comentarios adicionales (opcional)"></textarea>
-              </div>
-              <div class="fgroup full">
-                <label>Motivo de cancelación <span style="text-transform:none;font-weight:400">(solo si aplica)</span></label>
-                <input type="text" id="f-motivo-cancelacion" placeholder="Dejar en blanco al crear la solicitud">
-              </div>
-              <div class="fgroup full readonly">
-                <label>Fecha de creación</label>
-                <input type="text" id="f-fecha-creacion" readonly>
-                <div class="deadline-box">
-                  <i class="fas fa-hourglass-half"></i>
-                  <div class="dtxt">Fecha límite de atención (máx. 7 días): <b id="f-fecha-limite">—</b></div>
+                <div class="fgroup" style="margin-bottom:0">
+                  <label>Tipo de proyecto</label>
+                  <div class="tipo-cards">
+                    <div class="tp-opt sel" data-tp="Urbanización" onclick="pickTipo('Urbanización');syncFormUI()"><i class="fas fa-road"></i><div><b>Urbanización</b><small>Calles, guarniciones, redes</small></div></div>
+                    <div class="tp-opt" data-tp="Vivienda" onclick="pickTipo('Vivienda');syncFormUI()"><i class="fas fa-house-chimney"></i><div><b>Vivienda</b><small>Lotes, ejes, cimentación</small></div></div>
+                  </div>
                 </div>
               </div>
             </div>
+
+            <!-- 2. UBICACIÓN -->
+            <div class="inc-sec" id="sec-ubicacion">
+              <div class="inc-sec-hdr" onclick="toggleSec(this)">
+                <div class="inc-num"><span>2</span></div>
+                <div class="inc-sec-tt"><b>Ubicación en obra</b><small>Dónde se hará el trabajo</small></div>
+                <span class="inc-tag req">Obligatorio</span>
+                <i class="fas fa-chevron-down inc-chev"></i>
+              </div>
+              <div class="inc-sec-body">
+                <div class="form-grid" style="grid-template-columns:1fr 2fr 1fr">
+                  <div class="fgroup" id="fg-manzana">
+                    <label>Manzana <span class="req-star">*</span></label>
+                    <input type="text" id="f-manzana" placeholder="Ej. 12">
+                  </div>
+                  <div class="fgroup" id="fg-calle">
+                    <label>Calle <span class="req-star">*</span></label>
+                    <input type="text" id="f-calle" placeholder="Ej. Av. Palmanova">
+                  </div>
+                  <div class="fgroup">
+                    <label>Cajón</label>
+                    <div class="with-unit"><input type="number" id="f-cajon" placeholder="45" min="0" step="0.1"><em>ml</em></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- 3. SOLICITUD -->
+            <div class="inc-sec" id="sec-solicitud">
+              <div class="inc-sec-hdr" onclick="toggleSec(this)">
+                <div class="inc-num"><span>3</span></div>
+                <div class="inc-sec-tt"><b>¿Qué se necesita?</b><small>Tipo de trabajo, descripción y fecha</small></div>
+                <span class="inc-tag req">Obligatorio</span>
+                <i class="fas fa-chevron-down inc-chev"></i>
+              </div>
+              <div class="inc-sec-body">
+                <div class="fgroup">
+                  <label>Tipo de trabajo <span style="text-transform:none;font-weight:500;color:var(--muted)">(elige uno o varios)</span></label>
+                  <div class="chips" id="chips-trabajo"></div>
+                </div>
+                <div class="fgroup" id="fg-desc">
+                  <label>Descripción de la solicitud <span class="req-star">*</span></label>
+                  <textarea id="f-desc-solicitud" maxlength="500" placeholder="Ej. Se requiere trazo de guarniciones en ambos lados de la calle, del lote 1 al 14."></textarea>
+                  <div class="counter"><span id="desc-count">0</span>/500</div>
+                </div>
+                <div class="fgroup">
+                  <label>Actividad a realizar en campo</label>
+                  <textarea id="f-desc-actividad" placeholder="Se llena con los tipos de trabajo elegidos; puedes detallarla."></textarea>
+                </div>
+                <div class="form-grid">
+                  <div class="fgroup">
+                    <label>¿Para cuándo se necesita?</label>
+                    <input type="date" id="f-fecha-requerida">
+                    <div class="chips sm">
+                      <button type="button" class="chip" onclick="setFechaRapida(0)">Hoy</button>
+                      <button type="button" class="chip" onclick="setFechaRapida(1)">Mañana</button>
+                      <button type="button" class="chip" onclick="setFechaRapida(3)">En 3 días</button>
+                      <button type="button" class="chip" onclick="setFechaRapida(7)">En 1 semana</button>
+                    </div>
+                  </div>
+                  <div class="fgroup">
+                    <label>Comentarios</label>
+                    <textarea id="f-comentarios" style="min-height:44px" placeholder="Opcional: accesos, contacto en sitio, etc."></textarea>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- 4. SEGUIMIENTO (opcional, plegado) -->
+            <div class="inc-sec closed" id="sec-seguimiento">
+              <div class="inc-sec-hdr" onclick="toggleSec(this)">
+                <div class="inc-num"><span>4</span></div>
+                <div class="inc-sec-tt"><b>Programación y seguimiento</b><small>Normalmente lo completa Topografía después</small></div>
+                <span class="inc-tag">Opcional</span>
+                <i class="fas fa-chevron-down inc-chev"></i>
+              </div>
+              <div class="inc-sec-body">
+                <div class="form-grid">
+                  <div class="fgroup">
+                    <label>Fecha de actividad</label>
+                    <input type="date" id="f-fecha-actividad">
+                  </div>
+                  <div class="fgroup">
+                    <label>Semana</label>
+                    <input type="text" id="f-semana" placeholder="Se calcula con la fecha requerida">
+                  </div>
+                  <div class="fgroup">
+                    <label>Programado</label>
+                    <input type="text" id="f-programado" placeholder="Sí / No / Reprogramado">
+                    <div class="chips sm" id="chips-programado">
+                      <button type="button" class="chip" data-v="Sí" onclick="setProgramado('Sí')">Sí</button>
+                      <button type="button" class="chip" data-v="No" onclick="setProgramado('No')">No</button>
+                      <button type="button" class="chip" data-v="Reprogramado" onclick="setProgramado('Reprogramado')">Reprogramado</button>
+                    </div>
+                  </div>
+                  <div class="fgroup">
+                    <label>Calificación</label>
+                    <input type="number" id="f-calificacion" placeholder="0 – 10" min="0" max="10" step="1">
+                  </div>
+                  <div class="fgroup">
+                    <label>Vivienda trazada</label>
+                    <div class="with-unit"><input type="number" id="f-vivienda-trazada" placeholder="12" min="0" step="1"><em>lotes</em></div>
+                  </div>
+                  <div class="fgroup">
+                    <label>Motivo de cancelación</label>
+                    <input type="text" id="f-motivo-cancelacion" placeholder="Solo si aplica">
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- campos que llena el sistema -->
+            <input type="hidden" id="f-solicitante">
+            <input type="hidden" id="f-topografo">
+            <input type="hidden" id="f-fecha-creacion">
           </div>
-          <div class="form-foot">
-            <button class="btn btn-sec" id="btn-cancelar-edicion" style="display:none" onclick="cancelarEdicion()">Cancelar edición</button>
-            <button class="btn btn-sec" onclick="limpiarForm()">Limpiar</button>
-            <button class="btn btn-primary" id="btn-guardar-incidencia" onclick="guardarIncidencia()"><i class="fas fa-paper-plane"></i> Enviar incidencia</button>
-          </div>
+
+          <!-- RESUMEN -->
+          <aside class="inc-summary">
+            <div class="sum-head">
+              <div class="sum-kicker" id="sum-kicker">Nueva solicitud</div>
+              <div class="sum-title empty" id="sum-proyecto">Sin proyecto</div>
+              <div class="sum-sub" id="sum-tipo">Urbanización</div>
+              <div class="sum-progress"><div id="sum-bar"></div></div>
+              <div class="sum-ptxt" id="sum-ptxt">0 de 4 datos obligatorios</div>
+            </div>
+            <div class="sum-body">
+              <div class="sum-row"><i class="fas fa-location-dot"></i><div><span class="k">Ubicación</span><span class="v empty" id="sum-ubic">—</span></div></div>
+              <div class="sum-row"><i class="fas fa-ruler-combined"></i><div><span class="k">Trabajo</span><span class="v empty" id="sum-trabajo">—</span></div></div>
+              <div class="sum-row"><i class="fas fa-calendar-check"></i><div><span class="k">Se necesita para</span><span class="v empty" id="sum-requerida">—</span></div></div>
+              <div class="sum-row"><i class="fas fa-user"></i><div><span class="k">Solicitante</span><span class="v" id="sum-solicitante">—</span></div></div>
+              <div class="sum-row"><i class="fas fa-helmet-safety"></i><div><span class="k">Topógrafo</span><span class="v" id="sum-topografo">Se asigna al enviar</span></div></div>
+            </div>
+            <div class="sum-deadline">
+              <i class="fas fa-hourglass-half"></i>
+              <div><div class="k">Creada <span id="sum-creada">—</span> · límite de atención (7 días)</div><b id="f-fecha-limite">—</b></div>
+            </div>
+            <div class="sum-actions">
+              <button class="btn btn-primary" id="btn-guardar-incidencia" onclick="guardarIncidencia()"><i class="fas fa-paper-plane"></i> Enviar incidencia</button>
+              <button class="btn btn-sec" id="btn-cancelar-edicion" style="display:none" onclick="cancelarEdicion()">Cancelar edición</button>
+              <button class="btn btn-sec" onclick="limpiarForm();syncFormUI()">Limpiar formulario</button>
+            </div>
+          </aside>
         </div>
       </div>
 
@@ -1129,6 +1367,7 @@ function setFechaCreacion(){
   const limite = new Date(now.getTime());
   limite.setDate(limite.getDate() + DEADLINE_DIAS);
   document.getElementById('f-fecha-limite').textContent = fmtFecha(limite);
+  syncFormUI();
 }
 
 function fmtFecha(d){
@@ -1141,7 +1380,10 @@ function limpiarForm(){
     document.getElementById(id).value = '';
   });
   document.getElementById('f-fraccionamiento').value = '';
+  document.getElementById('frac-buscar').value = '';
+  document.querySelectorAll('#page-nueva .fgroup.invalid').forEach(el=>el.classList.remove('invalid'));
   pickTipo('Urbanización');
+  syncFormUI();
 }
 
 function leerFormValues(){
@@ -1164,10 +1406,144 @@ function leerFormValues(){
   };
 }
 
+// ── Formulario v2: secciones, tarjetas de proyecto, chips y resumen en vivo ──
+const TRABAJOS = [
+  { t:'Trazo de guarniciones',  i:'fa-road' },
+  { t:'Niveles de banqueta',    i:'fa-ruler-horizontal' },
+  { t:'Niveles de terracería',  i:'fa-mountain' },
+  { t:'Trazo de redes',         i:'fa-faucet-drip' },
+  { t:'Trazo de lotes',         i:'fa-border-all' },
+  { t:'Ejes de vivienda',       i:'fa-house-chimney' },
+  { t:'Replanteo de mojoneras', i:'fa-location-dot' },
+  { t:'Levantamiento',          i:'fa-map' },
+  { t:'Deslinde',               i:'fa-draw-polygon' }
+];
+const CAMPOS_REQ = [
+  { id:'f-fraccionamiento', fg:'fg-frac',    label:'Nombre del proyecto' },
+  { id:'f-manzana',         fg:'fg-manzana', label:'Manzana' },
+  { id:'f-calle',           fg:'fg-calle',   label:'Calle' },
+  { id:'f-desc-solicitud',  fg:'fg-desc',    label:'Descripción de la solicitud' }
+];
+const $v = id => (document.getElementById(id).value || '').trim();
+
+function toggleSec(hdr){ hdr.parentElement.classList.toggle('closed'); }
+
+function renderFracCards(){
+  const grid = document.getElementById('frac-grid');
+  if(!grid) return;
+  const q = $v('frac-buscar').toLowerCase();
+  const actual = $v('f-fraccionamiento');
+  const lista = FRACCIONAMIENTOS.filter(f=>!q || f.toLowerCase().includes(q));
+  grid.innerHTML = lista.length
+    ? lista.map(f=>'<div class="frac-card'+(f===actual?' sel':'')+'" data-f="'+esc(f)+'"><i class="fas fa-'+(f===actual?'circle-check':'city')+'"></i>'+esc(f)+'</div>').join('')
+    : '<div class="frac-empty">No hay proyectos con "'+esc(q)+'".</div>';
+}
+document.getElementById('frac-grid').addEventListener('click', e=>{
+  const c = e.target.closest('.frac-card'); if(!c) return;
+  const sel = document.getElementById('f-fraccionamiento');
+  if(![...sel.options].some(o=>o.value===c.dataset.f)) populateFraccSelects();
+  sel.value = c.dataset.f;
+  syncFormUI();
+});
+
+function trabajosActuales(){
+  return $v('f-desc-actividad').split(/\s*,\s*/).filter(Boolean);
+}
+function renderChipsTrabajo(){
+  const box = document.getElementById('chips-trabajo');
+  if(!box) return;
+  const act = trabajosActuales();
+  box.innerHTML = TRABAJOS.map(x=>'<button type="button" class="chip'+(act.includes(x.t)?' sel':'')+'" data-t="'+esc(x.t)+'"><i class="fas '+x.i+'"></i>'+esc(x.t)+'</button>').join('');
+}
+document.getElementById('chips-trabajo').addEventListener('click', e=>{
+  const c = e.target.closest('.chip'); if(!c) return;
+  const partes = trabajosActuales();
+  const i = partes.indexOf(c.dataset.t);
+  if(i>=0) partes.splice(i,1); else partes.push(c.dataset.t);
+  document.getElementById('f-desc-actividad').value = partes.join(', ');
+  syncFormUI();
+});
+
+function isoLocal(d){ return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'); }
+function fechaDeISO(s){ const p = s.split('-').map(Number); return new Date(p[0], p[1]-1, p[2]); }
+function semanaISO(s){
+  const d = fechaDeISO(s); d.setDate(d.getDate() + 3 - ((d.getDay()+6)%7));
+  const s1 = new Date(d.getFullYear(),0,4);
+  return 1 + Math.round(((d - s1)/86400000 - 3 + ((s1.getDay()+6)%7))/7);
+}
+function setFechaRapida(dias){
+  const d = new Date(); d.setDate(d.getDate()+dias);
+  document.getElementById('f-fecha-requerida').value = isoLocal(d);
+  syncFormUI();
+}
+function setProgramado(v){
+  const inp = document.getElementById('f-programado');
+  inp.value = inp.value === v ? '' : v;
+  syncFormUI();
+}
+
+function syncFormUI(){
+  if(!document.getElementById('frac-grid')) return;
+  const frac = $v('f-fraccionamiento');
+  const manz = $v('f-manzana'), calle = $v('f-calle'), cajon = $v('f-cajon');
+  const desc = $v('f-desc-solicitud'), req = $v('f-fecha-requerida');
+
+  // semana automática a partir de la fecha requerida (si no la escribieron a mano)
+  const sem = document.getElementById('f-semana');
+  if(req && (!sem.value || sem.dataset.auto === sem.value)){
+    sem.value = 'Semana ' + semanaISO(req); sem.dataset.auto = sem.value;
+  }
+
+  renderFracCards();
+  renderChipsTrabajo();
+  document.querySelectorAll('#chips-programado .chip').forEach(c=>c.classList.toggle('sel', c.dataset.v === $v('f-programado')));
+  document.getElementById('desc-count').textContent = document.getElementById('f-desc-solicitud').value.length;
+
+  // secciones completas
+  document.getElementById('sec-proyecto').classList.toggle('done', !!frac);
+  document.getElementById('sec-ubicacion').classList.toggle('done', !!(manz && calle));
+  document.getElementById('sec-solicitud').classList.toggle('done', !!desc);
+  CAMPOS_REQ.forEach(c=>{ if($v(c.id)) document.getElementById(c.fg).classList.remove('invalid'); });
+
+  // resumen
+  const set = (id, txt, vacio) => { const el = document.getElementById(id); el.textContent = txt || vacio || '—'; el.classList.toggle('empty', !txt); };
+  const rec = editingId ? DATA_CACHE.incidencias.find(r=>r.id===editingId) : null;
+  document.getElementById('sum-kicker').textContent = rec ? 'Editando ' + rec.folio : 'Nueva solicitud';
+  set('sum-proyecto', frac, 'Sin proyecto');
+  document.getElementById('sum-tipo').textContent = selTipo;
+  set('sum-ubic', [manz && 'Mz '+manz, calle, cajon && cajon+' ml'].filter(Boolean).join(' · '));
+  set('sum-trabajo', $v('f-desc-actividad') || (desc.length > 70 ? desc.slice(0,70)+'…' : desc));
+  set('sum-requerida', req ? fechaDeISO(req).toLocaleDateString('es-MX',{weekday:'long', day:'numeric', month:'long'}) : '');
+  document.getElementById('sum-solicitante').textContent = $v('f-solicitante') || (CU && CU.nombre) || '—';
+  document.getElementById('sum-topografo').textContent = $v('f-topografo') || 'Se asigna al enviar';
+  document.getElementById('sum-creada').textContent = $v('f-fecha-creacion') || '—';
+
+  const listos = CAMPOS_REQ.filter(c=>$v(c.id)).length;
+  document.getElementById('sum-bar').style.width = (listos/CAMPOS_REQ.length*100)+'%';
+  document.getElementById('sum-ptxt').textContent = listos === CAMPOS_REQ.length
+    ? 'Listo para enviar' : listos + ' de ' + CAMPOS_REQ.length + ' datos obligatorios';
+}
+['input','change'].forEach(ev=>document.getElementById('page-nueva').addEventListener(ev, e=>{
+  if(e.target.id === 'frac-buscar') return;
+  syncFormUI();
+}));
+
+function marcarFaltantes(){
+  const faltan = CAMPOS_REQ.filter(c=>!$v(c.id));
+  CAMPOS_REQ.forEach(c=>document.getElementById(c.fg).classList.toggle('invalid', faltan.includes(c)));
+  if(faltan.length){
+    const fg = document.getElementById(faltan[0].fg);
+    fg.closest('.inc-sec').classList.remove('closed');
+    fg.scrollIntoView({ behavior:'smooth', block:'center' });
+  }
+  return faltan;
+}
+
 async function guardarIncidencia(){
   const vals = leerFormValues();
-  if(!vals.fraccionamiento || !vals.manzana || !vals.calle || !vals.descSolicitud){
-    toast('Completa al menos: Nombre del Proyecto, Manzana, Calle y Descripción de solicitud', 'er');
+  const faltan = marcarFaltantes();
+  if(faltan.length){
+    toast('Falta: ' + faltan.map(c=>c.label).join(', '), 'er');
     return;
   }
 
@@ -1240,6 +1616,8 @@ async function iniciarEdicion(id){
   document.getElementById('nueva-titulo').innerHTML = '<i class="fas fa-pen"></i>Editar incidencia ' + esc(rec.folio);
   document.getElementById('btn-guardar-incidencia').innerHTML = '<i class="fas fa-save"></i> Guardar cambios';
   document.getElementById('btn-cancelar-edicion').style.display = 'inline-flex';
+  document.getElementById('sec-seguimiento').classList.remove('closed');
+  syncFormUI();
 
   nav('nueva');
 }
@@ -1741,6 +2119,7 @@ if(SIN_LOGIN){
     const u = DEMO_USERS.find(x=>x.rol===rol) || DEMO_USERS[0];
     CU = { id:u.id, username:u.correo, nombre:u.nombre, role:u.rol };
     editingId = null;
+    const s = document.getElementById('demo-rol'); if(s) s.value = u.rol;
     enterApp();
   }
 
