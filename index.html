@@ -7,7 +7,7 @@
 <!-- redeploy trigger -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700;800&family=Barlow+Condensed:wght@500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
 <style>
@@ -573,6 +573,294 @@ tbody tr:hover td{background:rgba(232,100,27,0.045)}
 .sum-hidden{display:none}
 
 @media(max-width:1100px){.inc-layout{grid-template-columns:1fr}.inc-summary{position:static}.inc-sec-body{padding-left:22px}}
+
+/* ═══════════════════════════════════════════════
+   DISEÑO v3 — OSCURO GRAFITO "sistema de campo"
+   (sobrescribe v2: tokens, superficies y radios)
+═══════════════════════════════════════════════ */
+:root{
+  --bg:#14110F; --bg2:#1B1714; --card:#1E1A17; --card-solid:#1E1A17; --raise:#28221E;
+  --primary:#2A241F; --primary-dark:#0F0D0B;
+  --text:#F1EBE4; --text2:#BDB2A6; --muted:#857A70;
+  --border:rgba(255,235,215,0.08); --border2:rgba(255,235,215,0.15);
+  --primary-dim:rgba(255,235,215,0.04); --primary-dim2:rgba(255,235,215,0.08);
+  --st-pend:#F2B544; --st-proc:#6AA6FF; --st-res:#3ECF6E; --st-canc:#8A8077; --st-venc:#F2777B;
+  --ok-bg:rgba(62,207,110,0.13);  --ok-tx:#3ECF6E;
+  --warn-bg:rgba(242,181,68,0.13); --warn-tx:#F2B544;
+  --info-bg:rgba(106,166,255,0.13); --info-tx:#6AA6FF;
+  --err-bg:rgba(242,119,123,0.13); --err-tx:#F2777B;
+  --r:6px; --r-sm:4px;
+  --sans:'Barlow',system-ui,sans-serif; --cond:'Barlow Condensed','Barlow',sans-serif;
+  --shadow-sm:none; --shadow-md:0 14px 34px rgba(0,0,0,0.45);
+}
+body{font-size:14.5px}
+body::before{background-image:
+  repeating-radial-gradient(ellipse 120% 90% at 88% 8%, transparent 0 46px, rgba(255,235,215,0.028) 46px 47px),
+  repeating-radial-gradient(ellipse 90% 120% at 6% 96%, transparent 0 58px, rgba(255,235,215,0.022) 58px 59px)}
+::-webkit-scrollbar-thumb{background:#3A332D}
+.navbar,.sidebar{background:var(--primary-dark)}
+.sidebar{border-right:1px solid var(--border)}
+.nb-logo-wrap{border-radius:6px}
+.ubadge{border-radius:6px}
+.ubadge .ub-avatar{border-radius:4px}
+.sitem{border-radius:4px}
+a{color:var(--accent)}
+
+/* superficies que en v2 eran blancas */
+.fgroup input,.fgroup select,.fgroup textarea,.frac-search,.search-wrap,.filter-sel,.chip,.frac-card,
+.tipo-cards .tp-opt,.cal-cell,.role-opt,.btn-sec,.seg-pill{background:var(--bg2);color:var(--text);border-color:var(--border2)}
+.fgroup input:hover,.fgroup select:hover,.fgroup textarea:hover{border-color:rgba(255,235,215,0.28)}
+.fgroup label{color:var(--text2)}
+.fgroup.readonly input{background:var(--bg)}
+input[type=date]{color-scheme:dark}
+.btn-sec:hover{background:var(--raise);color:var(--text);border-color:var(--accent)}
+.btn-ok{border-color:rgba(62,207,110,0.3)} .btn-danger{border-color:rgba(242,119,123,0.3)}
+.btn-primary{box-shadow:none}
+.btn,.btn-sm{border-radius:4px}
+.inc-sec,.kpi,.table-wrap,.modal-card,.inc-summary{border-radius:var(--r)}
+.inc-sec{background:var(--card)}
+.inc-num,.inc-tag,.tipo-cards .tp-opt i{background:var(--raise)}
+.inc-num{border-radius:4px}
+.inc-tag,.chip,.badge,.dl-badge,.rbadge,.seg-pill{border-radius:3px}
+.frac-card{border-radius:4px}
+.frac-card.sel{box-shadow:none}
+.tipo-cards .tp-opt{border-radius:6px}
+.tipo-cards .tp-opt.sel{background:rgba(232,100,27,0.12)}
+.chip.sel{background:var(--accent);border-color:var(--accent);color:#fff}
+.chip.sel i{color:#fff}
+.inc-summary{background:#0F0D0B;border:1px solid var(--border2);box-shadow:none}
+.sum-head{background:repeating-radial-gradient(ellipse at 110% -10%, transparent 0 22px, rgba(255,255,255,0.05) 22px 23px),#191512}
+.sum-deadline{border-radius:4px}
+thead th{background:var(--bg2);color:var(--text2)}
+tbody td{color:var(--text)}
+tbody tr:hover td{background:rgba(232,100,27,0.06)}
+.b-pendiente,.cal-ev.b-pendiente{background:var(--warn-bg);color:var(--warn-tx)}
+.b-proceso,.cal-ev.b-proceso{background:var(--info-bg);color:var(--info-tx)}
+.b-resuelta,.cal-ev.b-resuelta{background:var(--ok-bg);color:var(--ok-tx)}
+.b-cancelada,.cal-ev.b-cancelada{background:rgba(138,128,119,0.16);color:#B3A89D}
+.modal-hdr{background:#0F0D0B}
+.modal-card{background:var(--card)}
+.modal-overlay{background:rgba(0,0,0,0.6)}
+.toast{border-radius:4px;background:#0F0D0B;border:1px solid var(--border2);border-left:3px solid var(--accent)}
+.err-msg{border-radius:4px}
+
+/* ── encabezado de página v3 ── */
+.v3-head{display:flex;align-items:flex-end;justify-content:space-between;gap:18px;flex-wrap:wrap;margin-bottom:22px;padding-bottom:16px;border-bottom:1px solid var(--border)}
+.v3-kicker{font-family:var(--mono);font-size:11px;letter-spacing:1.6px;text-transform:uppercase;color:var(--accent);display:flex;align-items:center;gap:8px}
+.v3-kicker::before{content:'';width:18px;height:2px;background:var(--accent)}
+.v3-title{font-family:var(--cond);font-size:34px;font-weight:700;letter-spacing:0.3px;text-transform:uppercase;line-height:1;margin-top:8px;color:var(--text)}
+.v3-sub{font-size:13px;color:var(--text2);margin-top:6px}
+.week-nav{display:flex;align-items:center;gap:6px}
+.wk-btn{height:34px;min-width:34px;padding:0 10px;border:1px solid var(--border2);background:var(--bg2);color:var(--text);border-radius:4px;cursor:pointer;font-family:var(--sans);font-weight:600;font-size:12.5px;transition:var(--t)}
+.wk-btn:hover{border-color:var(--accent)}
+.wk-btn.on{background:var(--accent);border-color:var(--accent);color:#fff}
+.wk-label{min-width:210px;text-align:center;font-family:var(--mono);font-size:12.5px;font-weight:600;padding:0 6px;color:var(--text)}
+.wk-label small{display:block;font-size:10.5px;color:var(--muted);font-weight:500;margin-top:2px}
+
+/* ── banda de indicadores ── */
+.kband{display:grid;grid-template-columns:repeat(6,1fr);border:1px solid var(--border2);border-radius:var(--r);background:var(--card);margin-bottom:18px;overflow:hidden}
+.kcell{padding:16px 18px 15px;border-right:1px solid var(--border);position:relative}
+.kcell:last-child{border-right:none}
+.kcell::before{content:'';position:absolute;left:0;top:0;right:0;height:3px;background:var(--kc,var(--text2))}
+.kcell .kl{font-family:var(--mono);font-size:10.5px;letter-spacing:1px;text-transform:uppercase;color:var(--muted);display:flex;align-items:center;gap:7px}
+.kcell .kl i{color:var(--kc,var(--text2));font-size:11px}
+.kcell .kn{font-family:var(--cond);font-size:42px;font-weight:700;line-height:1;margin-top:10px;color:var(--text)}
+.kcell .kn small{font-size:20px;color:var(--muted);margin-left:2px}
+.kcell .kd{font-size:11.5px;color:var(--muted);margin-top:7px}
+.kd.bien{color:var(--ok-tx)} .kd.mal{color:var(--err-tx)}
+
+/* ── paneles ── */
+.dash-cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:18px;margin-bottom:18px}
+.panel{background:var(--card);border:1px solid var(--border2);border-radius:var(--r);overflow:hidden}
+.panel-h{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:13px 18px;border-bottom:1px solid var(--border);flex-wrap:wrap}
+.panel-h b{font-family:var(--cond);font-size:17px;font-weight:700;letter-spacing:0.6px;text-transform:uppercase;display:flex;align-items:center;gap:9px}
+.panel-h b i{color:var(--accent);font-size:14px}
+.panel-tools{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.panel-tools .search-wrap{max-width:240px;padding:7px 12px}
+.pill-n{font-family:var(--mono);font-size:11px;font-weight:700;padding:3px 9px;border-radius:3px;background:var(--err-bg);color:var(--err-tx)}
+.pill-n.cero{background:var(--ok-bg);color:var(--ok-tx)}
+.vacio{padding:30px 18px;text-align:center;color:var(--muted);font-size:13px}
+.vacio i{display:block;font-size:22px;margin-bottom:10px;color:var(--ok-tx)}
+
+/* requiere atención */
+.att-row{display:grid;grid-template-columns:4px 92px minmax(0,1fr) auto;gap:14px;align-items:center;padding:12px 18px 12px 0;border-bottom:1px solid var(--border);cursor:pointer;transition:var(--t)}
+.att-row:last-child{border-bottom:none}
+.att-row:hover{background:rgba(255,235,215,0.03)}
+.att-row .rule{align-self:stretch;background:var(--rc)}
+.att-row .fo{font-family:var(--mono);font-size:12px;font-weight:600}
+.att-row .pr{font-weight:700;font-size:13.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.att-row .pr small{display:block;font-weight:500;color:var(--muted);font-size:12px;margin-top:2px}
+.att-why{font-family:var(--mono);font-size:11px;font-weight:600;padding:4px 9px;border-radius:3px;white-space:nowrap;background:color-mix(in srgb,var(--rc) 16%,transparent);color:var(--rc)}
+
+/* análisis */
+.an-wrap{padding:16px 18px 18px;display:flex;flex-direction:column;gap:18px}
+.an-text{font-size:13.5px;color:var(--text2);line-height:1.55}
+.an-text b{color:var(--text)}
+.an-h{font-family:var(--mono);font-size:10.5px;letter-spacing:1px;text-transform:uppercase;color:var(--muted);margin-bottom:9px}
+.stack{display:flex;height:12px;border-radius:2px;overflow:hidden;background:var(--bg2)}
+.stack span{height:100%}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:9px;font-size:12px;color:var(--text2)}
+.legend i{display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:6px;vertical-align:-1px}
+.legend b{font-family:var(--mono);color:var(--text);margin-left:4px}
+.hb{display:grid;grid-template-columns:110px minmax(0,1fr) 118px;gap:10px;align-items:center;font-size:12.5px;margin-bottom:7px}
+.hb .n{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--text2)}
+.hb .t{height:8px;background:var(--bg2);border-radius:2px;overflow:hidden;display:flex}
+.hb .t span{height:100%}
+.hb .v{font-family:var(--mono);font-size:11px;color:var(--text);text-align:right;white-space:nowrap}
+.an-2{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+
+/* bitácora */
+.bit-row{display:grid;grid-template-columns:4px 108px minmax(0,1.4fr) minmax(0,1fr) minmax(0,1.1fr) 132px 112px 18px;gap:14px;align-items:center;padding:12px 18px 12px 0;border-bottom:1px solid var(--border);cursor:pointer;transition:var(--t)}
+.bit-row:hover{background:rgba(232,100,27,0.05)}
+.bit-row:last-child{border-bottom:none}
+.bit-row .rule{align-self:stretch;background:var(--rc)}
+.bit-row .c1{font-family:var(--mono);font-size:12.5px;font-weight:600}
+.bit-row .c1 small{display:block;font-size:10.5px;color:var(--muted);font-weight:500;margin-top:3px}
+.bit-row .c2 b{display:block;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bit-row .c2 small,.bit-row .c3 small,.bit-row .c4 small{display:block;font-size:12px;color:var(--muted);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bit-row .c3,.bit-row .c4{font-size:12.5px;color:var(--text2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bit-row .c3 i,.bit-row .c4 i{color:var(--muted);width:14px;margin-right:6px}
+.bit-row .chev{color:var(--muted);font-size:11px}
+.bit-head{display:grid;grid-template-columns:4px 108px minmax(0,1.4fr) minmax(0,1fr) minmax(0,1.1fr) 132px 112px 18px;gap:14px;padding:9px 18px 9px 0;border-bottom:1px solid var(--border2);font-family:var(--mono);font-size:10px;letter-spacing:1px;text-transform:uppercase;color:var(--muted);background:var(--bg2)}
+.plazo{font-family:var(--mono);font-size:11.5px;font-weight:600}
+.plazo small{display:block;font-size:10.5px;color:var(--muted);font-weight:500;margin-top:2px}
+.plazo.over{color:var(--err-tx)} .plazo.soon{color:var(--warn-tx)} .plazo.ok{color:var(--text2)}
+.est{display:inline-flex;align-items:center;gap:7px;font-size:12px;font-weight:700;color:var(--rc)}
+.est::before{content:'';width:8px;height:8px;border-radius:2px;background:var(--rc)}
+
+/* segmentado */
+.seg{display:inline-flex;border:1px solid var(--border2);border-radius:4px;overflow:hidden}
+.seg button{background:var(--bg2);border:none;border-right:1px solid var(--border);color:var(--text2);padding:7px 12px;font-family:var(--sans);font-size:12px;font-weight:600;cursor:pointer;display:flex;align-items:center;gap:6px}
+.seg button:last-child{border-right:none}
+.seg button.on{background:var(--accent);color:#fff}
+.seg button em{font-style:normal;font-family:var(--mono);font-size:10.5px;opacity:0.75}
+
+/* ── Mis incidencias: fichas de seguimiento ── */
+.mias-resumen{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:16px}
+.mr{display:flex;align-items:center;gap:10px;padding:10px 16px;border:1px solid var(--border2);border-radius:4px;background:var(--card);font-size:13px;color:var(--text2)}
+.mr b{font-family:var(--cond);font-size:24px;color:var(--text);line-height:1}
+.mr i{color:var(--rc,var(--accent))}
+.ticket{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr) 150px;background:var(--card);border:1px solid var(--border2);border-left:4px solid var(--rc);border-radius:var(--r);margin-bottom:12px;overflow:hidden}
+.tk-main{padding:16px 20px}
+.tk-top{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.tk-folio{font-family:var(--mono);font-weight:700;font-size:13px}
+.tk-fecha{font-size:12px;color:var(--muted)}
+.tk-proj{font-family:var(--cond);font-size:24px;font-weight:700;text-transform:uppercase;letter-spacing:0.3px;margin-top:8px;line-height:1.05}
+.tk-proj small{font-family:var(--sans);font-size:12px;font-weight:600;text-transform:none;letter-spacing:0;color:var(--muted);margin-left:8px}
+.tk-ubic{font-size:13px;color:var(--text2);margin-top:6px}
+.tk-ubic i{color:var(--accent);margin-right:6px}
+.tk-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.tchip{font-size:11.5px;font-weight:600;padding:3px 9px;border-radius:3px;background:var(--raise);color:var(--text2);border:1px solid var(--border)}
+.tchip i{color:var(--accent-pale);margin-right:5px;font-size:10px}
+.tk-desc{font-size:12.5px;color:var(--muted);margin-top:10px;line-height:1.5;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.tk-sol{margin-top:10px;font-size:12.5px;color:var(--text2);background:var(--ok-bg);border-left:2px solid var(--ok-tx);padding:8px 11px;border-radius:2px}
+.tk-sol.canc{background:rgba(138,128,119,0.13);border-left-color:var(--st-canc)}
+.tk-track{padding:16px 20px;border-left:1px solid var(--border);display:flex;flex-direction:column;justify-content:space-between;gap:14px;background:rgba(0,0,0,0.12)}
+.stepper{display:grid;grid-template-columns:repeat(4,1fr);position:relative}
+.step{display:flex;flex-direction:column;align-items:center;text-align:center;position:relative;z-index:1}
+.step::before{content:'';position:absolute;top:11px;left:-50%;right:50%;height:2px;background:var(--border2);z-index:-1}
+.step:first-child::before{display:none}
+.step .dot{width:24px;height:24px;border-radius:4px;border:2px solid var(--border2);background:var(--card);display:flex;align-items:center;justify-content:center;font-size:10px;color:var(--muted)}
+.step b{font-size:11px;font-weight:700;margin-top:7px;color:var(--muted)}
+.step small{font-size:10.5px;color:var(--muted);margin-top:2px;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:0 2px}
+.step.done .dot{background:var(--ok-tx);border-color:var(--ok-tx);color:#0F0D0B}
+.step.done::before,.step.cur::before{background:var(--ok-tx)}
+.step.done b{color:var(--text)}
+.step.cur .dot{border-color:var(--accent);color:var(--accent);box-shadow:0 0 0 4px rgba(232,100,27,0.15)}
+.step.cur b{color:var(--accent)}
+.step.x .dot{background:var(--st-canc);border-color:var(--st-canc);color:#0F0D0B}
+.tbar .tl{display:flex;justify-content:space-between;font-size:11.5px;color:var(--text2);margin-bottom:6px}
+.tbar .tl b{font-family:var(--mono)}
+.tbar .tt{height:6px;background:var(--bg2);border-radius:2px;overflow:hidden}
+.tbar .tt span{display:block;height:100%;background:var(--tc,var(--accent))}
+.tk-actions{padding:16px;border-left:1px solid var(--border);display:flex;flex-direction:column;gap:8px;justify-content:center}
+.tk-actions .btn{justify-content:center}
+
+/* ── Asignadas: hoja de ruta ── */
+.today-strip{border:1px solid rgba(232,100,27,0.4);background:linear-gradient(90deg,rgba(232,100,27,0.12),rgba(232,100,27,0.02));border-radius:var(--r);padding:14px 16px;margin-bottom:18px}
+.ts-h{display:flex;align-items:center;gap:10px;font-family:var(--cond);font-size:17px;font-weight:700;letter-spacing:0.6px;text-transform:uppercase;margin-bottom:12px}
+.ts-h i{color:var(--accent)}
+.ts-h small{font-family:var(--sans);font-size:12px;letter-spacing:0;text-transform:none;font-weight:500;color:var(--text2)}
+.ts-list{display:flex;gap:10px;overflow-x:auto;padding-bottom:2px}
+.ts-item{min-width:230px;background:var(--card);border:1px solid var(--border2);border-top:3px solid var(--rc);border-radius:4px;padding:10px 12px;cursor:pointer}
+.ts-item:hover{border-color:var(--accent)}
+.ts-item .a{display:flex;justify-content:space-between;font-family:var(--mono);font-size:11.5px;font-weight:600}
+.ts-item .b{font-weight:700;margin-top:5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ts-item .c{font-size:12px;color:var(--muted);margin-top:2px}
+.board{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;align-items:start}
+.bcol{background:rgba(0,0,0,0.16);border:1px solid var(--border);border-radius:var(--r);min-height:200px}
+.bcol-h{display:flex;align-items:center;justify-content:space-between;padding:12px 14px;border-bottom:2px solid var(--rc)}
+.bcol-h b{font-family:var(--cond);font-size:16px;font-weight:700;letter-spacing:0.6px;text-transform:uppercase;display:flex;align-items:center;gap:8px}
+.bcol-h b i{color:var(--rc)}
+.bcol-h span{font-family:var(--mono);font-size:12px;font-weight:700;color:var(--rc);background:color-mix(in srgb,var(--rc) 15%,transparent);padding:2px 9px;border-radius:3px}
+.bcol-b{padding:10px;display:flex;flex-direction:column;gap:10px}
+.bcard{background:var(--card);border:1px solid var(--border2);border-radius:4px;overflow:hidden;transition:var(--t)}
+.bcard:hover{border-color:rgba(255,235,215,0.3)}
+.bcard.urg{border-color:rgba(242,119,123,0.55)}
+.bc-top{display:flex;justify-content:space-between;align-items:center;padding:10px 12px 0}
+.bc-top .fo{font-family:var(--mono);font-size:12px;font-weight:700}
+.bc-body{padding:6px 12px 10px;cursor:pointer}
+.bc-proj{font-family:var(--cond);font-size:20px;font-weight:700;text-transform:uppercase;line-height:1.1}
+.bc-ubic{font-size:12.5px;color:var(--text2);margin-top:4px}
+.bc-meta{display:flex;justify-content:space-between;font-size:11.5px;color:var(--muted);margin-top:8px}
+.bc-meta i{margin-right:5px}
+.bc-act{display:flex;gap:6px;padding:9px 12px;border-top:1px solid var(--border);background:rgba(0,0,0,0.15)}
+.bc-act .btn{flex:1;justify-content:center;padding:7px 8px}
+.tag-sin{font-family:var(--mono);font-size:10.5px;font-weight:700;color:var(--accent);border:1px dashed var(--accent);padding:2px 7px;border-radius:3px}
+
+/* ── Calendario v3 ── */
+.cal-wrap{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:18px;align-items:start}
+.cal-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+.cal-legend{display:flex;gap:14px;font-size:12px;color:var(--text2);flex-wrap:wrap}
+.cal-legend i{display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:6px}
+.cal-dow{background:transparent;gap:0;margin-bottom:0;border:1px solid var(--border2);border-bottom:none;border-radius:var(--r) var(--r) 0 0;overflow:hidden}
+.cal-dow div{background:var(--bg2);color:var(--muted);padding:8px 0;border-right:1px solid var(--border)}
+.cal-dow div:last-child{border-right:none}
+.cal-grid{gap:0;background:var(--card);border:1px solid var(--border2);border-radius:0 0 var(--r) var(--r)}
+.cal-cell{background:var(--card);border-right:1px solid var(--border);border-bottom:1px solid var(--border);min-height:112px;padding:7px 8px;cursor:pointer;border-radius:0}
+.cal-cell:nth-child(7n){border-right:none}
+.cal-cell:hover{background:var(--raise)}
+.cal-cell.out{background:rgba(0,0,0,0.2);opacity:1;cursor:default}
+.cal-cell.wknd{background:#1A1714}
+.cal-cell.today{box-shadow:inset 0 0 0 1px var(--accent)}
+.cal-cell.sel{box-shadow:inset 0 0 0 2px var(--accent);background:rgba(232,100,27,0.07)}
+.cal-dh{display:flex;justify-content:space-between;align-items:center;margin-bottom:5px}
+.cal-daynum{font-family:var(--mono);font-size:12px;color:var(--text2)}
+.cal-cell.today .cal-daynum{background:var(--accent);color:#fff;padding:1px 6px;border-radius:3px}
+.cal-cnt{font-family:var(--mono);font-size:10px;font-weight:700;color:var(--muted)}
+.cal-cnt.hot{color:var(--err-tx)}
+.cal-ev{font-family:var(--sans);font-size:11px;font-weight:600;padding:3px 6px 3px 7px;border-radius:2px;border-left:3px solid currentColor}
+.cal-more{font-size:10.5px;color:var(--muted);font-weight:600;padding-left:4px}
+.cal-side{background:var(--card);border:1px solid var(--border2);border-radius:var(--r);position:sticky;top:0;overflow:hidden}
+.cs-h{padding:16px 16px 12px;border-bottom:1px solid var(--border);background:#191512}
+.cs-h .k{font-family:var(--mono);font-size:10.5px;letter-spacing:1px;text-transform:uppercase;color:var(--accent)}
+.cs-h .d{font-family:var(--cond);font-size:24px;font-weight:700;text-transform:uppercase;margin-top:4px;line-height:1.05}
+.cs-h .s{font-size:12px;color:var(--muted);margin-top:4px}
+.cs-list{padding:8px;max-height:calc(100vh - 300px);overflow-y:auto}
+.cs-item{border:1px solid var(--border);border-left:3px solid var(--rc);border-radius:3px;padding:10px 11px;margin-bottom:8px;cursor:pointer;background:var(--bg2)}
+.cs-item:hover{border-color:var(--border2)}
+.cs-item .a{display:flex;justify-content:space-between;align-items:center;font-family:var(--mono);font-size:11.5px;font-weight:700}
+.cs-item .b{font-weight:700;margin-top:5px}
+.cs-item .c{font-size:12px;color:var(--muted);margin-top:3px}
+.wk-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));border:1px solid var(--border2);border-radius:var(--r);overflow:hidden;background:var(--card)}
+.wk-col{border-right:1px solid var(--border);min-height:420px;display:flex;flex-direction:column}
+.wk-col:last-child{border-right:none}
+.wk-col.today{background:rgba(232,100,27,0.05)}
+.wk-ch{padding:10px;border-bottom:1px solid var(--border);background:var(--bg2);text-align:center}
+.wk-ch .dn{font-family:var(--mono);font-size:10.5px;letter-spacing:1px;text-transform:uppercase;color:var(--muted)}
+.wk-ch .dd{font-family:var(--cond);font-size:26px;font-weight:700;line-height:1;margin-top:3px}
+.wk-col.today .wk-ch{background:var(--accent)} .wk-col.today .wk-ch .dn{color:rgba(255,255,255,0.8)} .wk-col.today .wk-ch .dd{color:#fff}
+.wk-cb{padding:8px;display:flex;flex-direction:column;gap:7px}
+.wk-card{border:1px solid var(--border);border-top:3px solid var(--rc);border-radius:3px;padding:8px 9px;background:var(--bg2);cursor:pointer;font-size:12px}
+.wk-card:hover{border-color:var(--border2)}
+.wk-card .a{font-family:var(--mono);font-size:11px;font-weight:700;color:var(--rc)}
+.wk-card .b{font-weight:700;margin-top:3px;line-height:1.2}
+.wk-card .c{color:var(--muted);margin-top:3px;font-size:11.5px}
+
+@media(max-width:1200px){.kband{grid-template-columns:repeat(3,1fr)}.kcell:nth-child(3){border-right:none}.kcell:nth-child(-n+3){border-bottom:1px solid var(--border)}
+  .dash-cols,.cal-wrap{grid-template-columns:1fr}.ticket{grid-template-columns:1fr}.tk-track,.tk-actions{border-left:none;border-top:1px solid var(--border)}.tk-actions{flex-direction:row}
+  .bit-row,.bit-head{grid-template-columns:4px 96px minmax(0,1fr) 120px 100px 14px}.bit-row .c3,.bit-row .c4,.bit-head .c3,.bit-head .c4{display:none}}
+@media(max-width:900px){.board{grid-template-columns:1fr}.an-2{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -681,47 +969,73 @@ tbody tr:hover td{background:rgba(232,100,27,0.045)}
     <div class="main">
       <!-- DASHBOARD -->
       <div class="page active" id="page-dashboard">
-        <div class="sec-hdr"><div class="sec-title"><i class="fas fa-gauge-high"></i>Dashboard</div></div>
-        <div class="kpi-row">
-          <div class="kpi kpi-total"><div><div class="klabel">Total</div><div class="kval" id="k-total">0</div></div><div class="kicon"><i class="fas fa-layer-group"></i></div></div>
-          <div class="kpi kpi-pend"><div><div class="klabel">Pendientes</div><div class="kval" id="k-pend">0</div></div><div class="kicon"><i class="fas fa-hourglass-half"></i></div></div>
-          <div class="kpi kpi-proc"><div><div class="klabel">En proceso</div><div class="kval" id="k-proc">0</div></div><div class="kicon"><i class="fas fa-person-digging"></i></div></div>
-          <div class="kpi kpi-venc"><div><div class="klabel">Vencidas</div><div class="kval" id="k-venc">0</div></div><div class="kicon"><i class="fas fa-triangle-exclamation"></i></div></div>
-          <div class="kpi kpi-res"><div><div class="klabel">Resueltas</div><div class="kval" id="k-res">0</div></div><div class="kicon"><i class="fas fa-circle-check"></i></div></div>
+        <div class="v3-head">
+          <div>
+            <div class="v3-kicker">Tablero de topografía</div>
+            <div class="v3-title">Dashboard</div>
+            <div class="v3-sub" id="dash-sub">—</div>
+          </div>
+          <div class="week-nav">
+            <button class="wk-btn" onclick="dashSemanaShift(-1)" title="Semana anterior"><i class="fas fa-chevron-left"></i></button>
+            <div class="wk-label" id="dash-semana-label">—</div>
+            <button class="wk-btn" onclick="dashSemanaShift(1)" title="Semana siguiente"><i class="fas fa-chevron-right"></i></button>
+            <button class="wk-btn" id="dash-btn-actual" onclick="dashSemanaActual()">Actual</button>
+            <button class="wk-btn" id="dash-btn-todas" onclick="dashSemanaTodas()">Todas</button>
+          </div>
         </div>
-        <div class="sec-hdr">
-          <div class="search-wrap"><i class="fas fa-search"></i><input type="text" id="dash-search" placeholder="Buscar folio, proyecto, calle..." oninput="renderFromCache()"></div>
-          <select class="filter-sel" id="dash-filter-status" onchange="renderFromCache()">
-            <option value="">Todos los estatus</option>
-            <option value="Pendiente">Pendiente</option>
-            <option value="En proceso">En proceso</option>
-            <option value="Resuelta">Resuelta</option>
-            <option value="Cancelada">Cancelada</option>
-          </select>
+        <div class="kband" id="dash-kpis"></div>
+        <div class="dash-cols">
+          <section class="panel">
+            <div class="panel-h"><b><i class="fas fa-triangle-exclamation"></i>Requiere atención</b><span class="pill-n" id="dash-att-n">0</span></div>
+            <div id="dash-atencion"></div>
+          </section>
+          <section class="panel">
+            <div class="panel-h"><b><i class="fas fa-chart-simple"></i>Análisis de la semana</b></div>
+            <div id="dash-analisis"></div>
+          </section>
         </div>
-        <div class="table-wrap"><div class="table-scroll">
-          <table><thead><tr>
-            <th>Folio</th><th>Nombre del Proyecto</th><th>Tipo</th><th>Manzana</th><th>Calle</th>
-            <th>Solicitante</th><th>Creación</th><th>Fecha límite</th><th>Estatus</th><th>Acciones</th>
-          </tr></thead><tbody id="dash-tbody"></tbody></table>
-        </div></div>
+        <section class="panel">
+          <div class="panel-h">
+            <b><i class="fas fa-book-open"></i>Bitácora de incidencias</b>
+            <div class="panel-tools">
+              <div class="search-wrap"><i class="fas fa-search"></i><input type="text" id="dash-search" placeholder="Folio, proyecto, calle…" oninput="renderFromCache()"></div>
+              <div class="seg" id="dash-seg"></div>
+            </div>
+          </div>
+          <div id="dash-bitacora"></div>
+        </section>
       </div>
 
       <!-- CALENDARIO (Admin/Topógrafo) -->
       <div class="page" id="page-calendario">
-        <div class="sec-hdr"><div class="sec-title"><i class="fas fa-calendar-days"></i>Calendario de incidencias</div></div>
-        <p style="font-size:12px;color:var(--muted);margin-bottom:14px">Cada incidencia aparece el día de su <b>Fecha requerida</b>. Usa el segmentador para filtrar por proyecto.</p>
-        <div class="segmentador" id="cal-segmentador"></div>
-        <div class="cal-toolbar">
-          <button class="btn btn-sm btn-sec" onclick="calMonthShift(-1)"><i class="fas fa-chevron-left"></i></button>
-          <div class="cal-title" id="cal-title">—</div>
-          <button class="btn btn-sm btn-sec" onclick="calMonthShift(1)"><i class="fas fa-chevron-right"></i></button>
-          <button class="btn btn-sm btn-sec" onclick="calIrHoy()" style="margin-left:8px">Hoy</button>
+        <div class="v3-head">
+          <div>
+            <div class="v3-kicker">Programa de campo</div>
+            <div class="v3-title">Calendario</div>
+            <div class="v3-sub">Cada incidencia aparece el día de su <b>fecha requerida</b>.</div>
+          </div>
+          <div class="week-nav">
+            <div class="seg" style="margin-right:8px"><button id="cal-v-mes" onclick="calSetVista('mes')"><i class="fas fa-calendar"></i>Mes</button><button id="cal-v-sem" onclick="calSetVista('semana')"><i class="fas fa-calendar-week"></i>Semana Vidusa</button></div>
+            <button class="wk-btn" onclick="calMonthShift(-1)"><i class="fas fa-chevron-left"></i></button>
+            <div class="wk-label" id="cal-title">—</div>
+            <button class="wk-btn" onclick="calMonthShift(1)"><i class="fas fa-chevron-right"></i></button>
+            <button class="wk-btn" onclick="calIrHoy()">Hoy</button>
+          </div>
         </div>
-        <div class="cal-dow">
-          <div>Dom</div><div>Lun</div><div>Mar</div><div>Mié</div><div>Jue</div><div>Vie</div><div>Sáb</div>
+        <div class="cal-bar">
+          <div class="segmentador" id="cal-segmentador" style="margin-bottom:0"></div>
+          <div class="cal-legend"><span><i style="background:var(--st-pend)"></i>Pendiente</span><span><i style="background:var(--st-proc)"></i>En proceso</span><span><i style="background:var(--st-res)"></i>Resuelta</span><span><i style="background:var(--st-canc)"></i>Cancelada</span></div>
         </div>
-        <div class="cal-grid" id="cal-grid"></div>
+        <div class="cal-wrap">
+          <div id="cal-main">
+            <div id="cal-mes">
+              <div class="cal-dow"><div>Dom</div><div>Lun</div><div>Mar</div><div>Mié</div><div>Jue</div><div>Vie</div><div>Sáb</div></div>
+              <div class="cal-grid" id="cal-grid"></div>
+            </div>
+            <div id="cal-semana" style="display:none"><div class="wk-grid" id="cal-wk-grid"></div></div>
+          </div>
+          <aside class="cal-side" id="cal-side"></aside>
+        </div>
       </div>
 
       <!-- NUEVA INCIDENCIA (Obra) -->
@@ -904,29 +1218,31 @@ tbody tr:hover td{background:rgba(232,100,27,0.045)}
 
       <!-- MIS INCIDENCIAS (Obra) -->
       <div class="page" id="page-mias">
-        <div class="sec-hdr"><div class="sec-title"><i class="fas fa-list-check"></i>Mis incidencias</div></div>
-        <div class="table-wrap"><div class="table-scroll">
-          <table><thead><tr>
-            <th>Folio</th><th>Nombre del Proyecto</th><th>Tipo</th><th>Manzana</th><th>Calle</th>
-            <th>Creación</th><th>Fecha límite</th><th>Estatus</th><th>Acciones</th>
-          </tr></thead><tbody id="mias-tbody"></tbody></table>
-        </div></div>
+        <div class="v3-head">
+          <div>
+            <div class="v3-kicker">Obra · seguimiento</div>
+            <div class="v3-title">Mis incidencias</div>
+            <div class="v3-sub">El recorrido de cada solicitud, desde que la envías hasta que Topografía la resuelve.</div>
+          </div>
+          <button class="btn btn-primary" onclick="cancelarEdicion();nav('nueva')"><i class="fas fa-plus"></i> Nueva incidencia</button>
+        </div>
+        <div class="mias-resumen" id="mias-resumen"></div>
+        <div style="margin-bottom:14px"><div class="seg" id="mias-tabs"></div></div>
+        <div id="mias-lista"></div>
       </div>
 
       <!-- COLA TOPOGRAFO -->
       <div class="page" id="page-cola">
-        <div class="sec-hdr"><div class="sec-title"><i class="fas fa-inbox"></i>Incidencias asignadas</div></div>
-        <div class="kpi-row" style="grid-template-columns:repeat(3,1fr)">
-          <div class="kpi kpi-pend"><div><div class="klabel">Pendientes</div><div class="kval" id="kc-pend">0</div></div><div class="kicon"><i class="fas fa-hourglass-half"></i></div></div>
-          <div class="kpi kpi-proc"><div><div class="klabel">En proceso</div><div class="kval" id="kc-proc">0</div></div><div class="kicon"><i class="fas fa-person-digging"></i></div></div>
-          <div class="kpi kpi-venc"><div><div class="klabel">Vencidas</div><div class="kval" id="kc-venc">0</div></div><div class="kicon"><i class="fas fa-triangle-exclamation"></i></div></div>
+        <div class="v3-head">
+          <div>
+            <div class="v3-kicker">Topografía · hoja de ruta</div>
+            <div class="v3-title">Incidencias asignadas</div>
+            <div class="v3-sub" id="cola-sub">—</div>
+          </div>
+          <div class="seg" id="cola-scope"></div>
         </div>
-        <div class="table-wrap"><div class="table-scroll">
-          <table><thead><tr>
-            <th>Folio</th><th>Nombre del Proyecto</th><th>Tipo</th><th>Manzana</th><th>Calle</th><th>Cajón (ml)</th>
-            <th>Solicitante</th><th>Fecha límite</th><th>Estatus</th><th>Acciones</th>
-          </tr></thead><tbody id="cola-tbody"></tbody></table>
-        </div></div>
+        <div id="cola-hoy"></div>
+        <div class="board" id="cola-board"></div>
       </div>
 
       <!-- TODAS (Admin) -->
@@ -1491,7 +1807,7 @@ function syncFormUI(){
   // semana automática a partir de la fecha requerida (si no la escribieron a mano)
   const sem = document.getElementById('f-semana');
   if(req && (!sem.value || sem.dataset.auto === sem.value)){
-    sem.value = 'Semana ' + semanaISO(req); sem.dataset.auto = sem.value;
+    sem.value = 'Semana ' + semanaVidusaDe(fechaDeISO(req)).num; sem.dataset.auto = sem.value;
   }
 
   renderFracCards();
@@ -1825,64 +2141,429 @@ function populateFraccSelects(){
   }
 }
 
+// ════════════════════════════════════════════════════════════════════
+// VISTAS v3 — Dashboard por Semana Vidusa, Mis incidencias (seguimiento),
+// Asignadas (hoja de ruta) y Calendario (mes / Semana Vidusa).
+// ════════════════════════════════════════════════════════════════════
+
+// ── Semana Vidusa: la semana 1 empieza el 1 de enero y cada semana dura 7
+//    días (en 2026 corren de jueves a miércoles, igual que en App DTUs).
+//    La semana 52 se estira hasta el 31 de diciembre.
+const MESES_C = ['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'];
+function soloDia(d){ return new Date(d.getFullYear(), d.getMonth(), d.getDate()); }
+function fechaCorta(d){ return String(d.getDate()).padStart(2,'0') + ' ' + MESES_C[d.getMonth()]; }
+function semanaVidusaDe(fecha){
+  const d = soloDia(fecha), y = d.getFullYear(), ene1 = new Date(y,0,1);
+  const num = Math.min(Math.floor(Math.round((d - ene1)/86400000)/7) + 1, 52);
+  const inicio = new Date(y,0,1 + (num-1)*7);
+  const fin = num === 52 ? new Date(y,11,31) : new Date(y,0,1 + (num-1)*7 + 6);
+  return { anio:y, num, inicio, fin, codigo: y + '-' + String(num).padStart(2,'0') };
+}
+function semanaVidusaVecina(sv, delta){
+  let cur = sv;
+  for(let i=0; i<Math.abs(delta); i++){
+    const d = new Date(delta > 0 ? cur.fin : cur.inicio);
+    d.setDate(d.getDate() + (delta > 0 ? 1 : -1));
+    cur = semanaVidusaDe(d);
+  }
+  return cur;
+}
+function etiquetaSemana(sv){ return 'Semana ' + sv.num + ' · ' + fechaCorta(sv.inicio) + ' – ' + fechaCorta(sv.fin); }
+
+// ── utilidades de incidencias ──
+const ST = {
+  'Pendiente':  { c:'var(--st-pend)', i:'fa-hourglass-half', t:'Pendiente' },
+  'En proceso': { c:'var(--st-proc)', i:'fa-person-digging', t:'En proceso' },
+  'Resuelta':   { c:'var(--st-res)',  i:'fa-circle-check',   t:'Resuelta' },
+  'Cancelada':  { c:'var(--st-canc)', i:'fa-ban',            t:'Cancelada' }
+};
+const stc = r => (ST[r.estatus] || ST.Pendiente).c;
+const abierta = r => r.estatus === 'Pendiente' || r.estatus === 'En proceso';
+const vencida = r => abierta(r) && deadlineInfo(r).diffDias < 0;
+function fechaReqDe(r){
+  if(!r.fechaRequerida) return null;
+  const s = String(r.fechaRequerida).slice(0,10);
+  return /^\d{4}-\d{2}-\d{2}$/.test(s) ? fechaDeISO(s) : parseFechaFlexible(r.fechaRequerida);
+}
+function fechaRef(r){ return fechaReqDe(r) || soloDia(new Date(r.fechaCreacionISO)); }
+function enSemana(r, sv){ if(!sv) return true; const d = fechaRef(r); return d >= sv.inicio && d <= sv.fin; }
+function aTiempo(r){ return r.estatus === 'Resuelta' && r.fechaContestadoISO && new Date(r.fechaContestadoISO) <= new Date(r.fechaLimiteISO); }
+function plazoInfo(r){
+  const lim = new Date(r.fechaLimiteISO);
+  if(r.estatus === 'Resuelta') return { cls:'ok', txt: aTiempo(r) ? 'A tiempo' : 'Fuera de plazo', sub:'Límite ' + fechaCorta(lim), c: aTiempo(r) ? 'var(--ok-tx)' : 'var(--err-tx)' };
+  if(r.estatus === 'Cancelada') return { cls:'ok', txt:'—', sub:'Límite ' + fechaCorta(lim), c:'var(--muted)' };
+  const n = deadlineInfo(r).diffDias;
+  if(n < 0)   return { cls:'over', txt:'Vencida hace ' + (-n) + ' d', sub:'Límite ' + fechaCorta(lim), c:'var(--err-tx)' };
+  if(n === 0) return { cls:'soon', txt:'Vence hoy', sub:'Límite ' + fechaCorta(lim), c:'var(--warn-tx)' };
+  if(n === 1) return { cls:'soon', txt:'Vence mañana', sub:'Límite ' + fechaCorta(lim), c:'var(--warn-tx)' };
+  return { cls: n <= 2 ? 'soon' : 'ok', txt:'Faltan ' + n + ' días', sub:'Límite ' + fechaCorta(lim), c: n <= 2 ? 'var(--warn-tx)' : 'var(--text2)' };
+}
+function ubicTxt(r){ return [r.manzana && 'Mz ' + r.manzana, r.calle, r.cajon && r.cajon + ' ml'].filter(Boolean).join(' · '); }
+function trabajosDe(r){
+  const partes = String(r.descActividad || '').split(/\s*,\s*/).filter(Boolean);
+  return partes.filter(p=>TRABAJOS.some(t=>t.t===p));
+}
+function chipsTrabajo(r){
+  const ts = trabajosDe(r);
+  if(!ts.length) return '';
+  return '<div class="tk-chips">' + ts.map(t=>{
+    const m = TRABAJOS.find(x=>x.t===t);
+    return '<span class="tchip"><i class="fas '+m.i+'"></i>'+esc(t)+'</span>';
+  }).join('') + '</div>';
+}
+function quePide(r){ const ts = trabajosDe(r); return ts.length ? ts.join(', ') : (r.descSolicitud || '—'); }
+function porcentaje(a,b){ return b ? Math.round(a/b*100) : null; }
+function idq(id){ return '\'' + String(id).replace(/'/g,"\\'") + '\''; }
+
+// ════════════ DASHBOARD ════════════
+let dashSemana = semanaVidusaDe(new Date());   // null = Todas
+let dashEstatus = '';
+function dashSemanaShift(d){ dashSemana = semanaVidusaVecina(dashSemana || semanaVidusaDe(new Date()), d); renderFromCache(); }
+function dashSemanaActual(){ dashSemana = semanaVidusaDe(new Date()); renderFromCache(); }
+function dashSemanaTodas(){ dashSemana = null; renderFromCache(); }
+function dashSetEstatus(e){ dashEstatus = e; renderFromCache(); }
+
+function conteos(lista){
+  return {
+    total: lista.length,
+    pend: lista.filter(r=>r.estatus==='Pendiente').length,
+    proc: lista.filter(r=>r.estatus==='En proceso').length,
+    res:  lista.filter(r=>r.estatus==='Resuelta').length,
+    canc: lista.filter(r=>r.estatus==='Cancelada').length,
+    venc: lista.filter(vencida).length,
+    aTiempo: lista.filter(aTiempo).length
+  };
+}
+function deltaTxt(act, ant, bueno){
+  if(ant == null) return '<div class="kd">acumulado</div>';
+  const dif = act - ant;
+  if(dif === 0) return '<div class="kd">= que la semana anterior</div>';
+  const mejora = (dif > 0 && bueno === 'sube') || (dif < 0 && bueno === 'baja');
+  const cls = bueno === 'neutro' ? '' : (mejora ? 'bien' : 'mal');
+  return '<div class="kd '+cls+'">'+(dif>0?'▲':'▼')+' '+Math.abs(dif)+' vs semana anterior</div>';
+}
+
 function renderDash(recs){
-  document.getElementById('k-total').textContent = recs.length;
-  document.getElementById('k-pend').textContent = recs.filter(r=>r.estatus==='Pendiente').length;
-  document.getElementById('k-proc').textContent = recs.filter(r=>r.estatus==='En proceso').length;
-  document.getElementById('k-res').textContent = recs.filter(r=>r.estatus==='Resuelta').length;
-  document.getElementById('k-venc').textContent = recs.filter(r=>{
-    if(r.estatus==='Resuelta'||r.estatus==='Cancelada') return false;
-    return deadlineInfo(r).diffDias < 0;
-  }).length;
+  const hoy = new Date();
+  const sv = dashSemana;
+  const semAct = sv && sv.codigo === semanaVidusaDe(hoy).codigo;
+  document.getElementById('dash-semana-label').innerHTML = sv
+    ? 'Semana ' + sv.num + ' · ' + sv.anio + '<small>' + fechaCorta(sv.inicio) + ' – ' + fechaCorta(sv.fin) + (semAct ? ' · actual' : '') + '</small>'
+    : 'Todas las semanas<small>acumulado histórico</small>';
+  document.getElementById('dash-btn-actual').classList.toggle('on', !!semAct);
+  document.getElementById('dash-btn-todas').classList.toggle('on', !sv);
+  document.getElementById('dash-sub').textContent = 'Hola, ' + (CU ? CU.nombre : '') + ' · ' +
+    hoy.toLocaleDateString('es-MX', { weekday:'long', day:'numeric', month:'long' }) + ' · Semana Vidusa ' + semanaVidusaDe(hoy).num;
 
+  const sem = recs.filter(r=>enSemana(r, sv));
+  const prev = sv ? recs.filter(r=>enSemana(r, semanaVidusaVecina(sv,-1))) : null;
+  const c = conteos(sem), p = prev ? conteos(prev) : {};
+  const pct = porcentaje(c.aTiempo, c.res), pctAnt = prev ? porcentaje(p.aTiempo, p.res) : null;
+
+  const cell = (kc, ic, label, n, delta, suf) =>
+    '<div class="kcell" style="--kc:'+kc+'"><div class="kl"><i class="fas '+ic+'"></i>'+label+'</div><div class="kn">'+n+(suf?'<small>'+suf+'</small>':'')+'</div>'+delta+'</div>';
+  document.getElementById('dash-kpis').innerHTML =
+    cell('var(--accent)', 'fa-layer-group', 'Solicitudes', c.total, deltaTxt(c.total, p.total, 'neutro')) +
+    cell('var(--st-pend)', 'fa-hourglass-half', 'Pendientes', c.pend, deltaTxt(c.pend, p.pend, 'baja')) +
+    cell('var(--st-proc)', 'fa-person-digging', 'En campo', c.proc, deltaTxt(c.proc, p.proc, 'neutro')) +
+    cell('var(--st-res)', 'fa-circle-check', 'Resueltas', c.res, deltaTxt(c.res, p.res, 'sube')) +
+    cell('var(--st-venc)', 'fa-triangle-exclamation', 'Vencidas', c.venc, deltaTxt(c.venc, p.venc, 'baja')) +
+    cell('var(--ok-tx)', 'fa-stopwatch', 'A tiempo', pct == null ? '—' : pct, pct == null ? '<div class="kd">sin resueltas</div>' : deltaTxt(pct, pctAnt, 'sube'), pct == null ? '' : '%');
+
+  // ── Requiere atención: abiertas de la semana con problema + vencidas que
+  //    vienen arrastrando de semanas anteriores.
+  const att = [];
+  recs.filter(abierta).forEach(r=>{
+    const n = deadlineInfo(r).diffDias;
+    const deEsta = enSemana(r, sv);
+    let why = null, col = null, peso = 0;
+    if(n < 0){ why = 'Vencida hace ' + (-n) + ' d'; col = 'var(--err-tx)'; peso = 100 - n; }
+    else if(n <= 2 && deEsta){ why = n === 0 ? 'Vence hoy' : n === 1 ? 'Vence mañana' : 'Vence en 2 días'; col = 'var(--warn-tx)'; peso = 50 - n; }
+    else if(!r.topografoId && deEsta){ why = 'Sin topógrafo'; col = 'var(--accent)'; peso = 20; }
+    if(!why || (!deEsta && n >= 0)) return;
+    const arrastre = sv && !deEsta ? ' · de Sem ' + semanaVidusaDe(fechaRef(r)).num : '';
+    att.push({ r, why, col, peso, arrastre });
+  });
+  att.sort((a,b)=>b.peso - a.peso);
+  const attN = document.getElementById('dash-att-n');
+  attN.textContent = att.length; attN.classList.toggle('cero', !att.length);
+  document.getElementById('dash-atencion').innerHTML = att.length
+    ? att.map(a=>'<div class="att-row" style="--rc:'+a.col+'" onclick="abrirDetalle('+idq(a.r.id)+')"><span class="rule"></span><span class="fo">'+esc(a.r.folio)+'</span><div class="pr">'+esc(a.r.fraccionamiento)+'<small>'+esc(ubicTxt(a.r))+' · '+esc(a.r.topografoAsignado || 'sin topógrafo')+esc(a.arrastre)+'</small></div><span class="att-why">'+a.why+'</span></div>').join('')
+    : '<div class="vacio"><i class="fas fa-circle-check"></i>Nada pendiente de atender en esta semana.</div>';
+
+  // ── Análisis
+  const an = document.getElementById('dash-analisis');
+  if(!sem.length){
+    an.innerHTML = '<div class="vacio" style="color:var(--muted)"><i class="fas fa-calendar-xmark" style="color:var(--muted)"></i>No hay incidencias con fecha requerida en esta semana.</div>';
+  } else {
+    const segs = [['Pendiente',c.pend],['En proceso',c.proc],['Resuelta',c.res],['Cancelada',c.canc]];
+    const stack = '<div class="stack">' + segs.filter(s=>s[1]).map(s=>'<span style="width:'+(s[1]/c.total*100)+'%;background:'+ST[s[0]].c+'"></span>').join('') + '</div>' +
+      '<div class="legend">' + segs.map(s=>'<span><i style="background:'+ST[s[0]].c+'"></i>'+s[0]+'<b>'+s[1]+'</b></span>').join('') + '</div>';
+
+    const porTopo = {};
+    sem.forEach(r=>{ const k = r.topografoAsignado || 'Sin asignar'; (porTopo[k] = porTopo[k] || { ab:0, res:0, t:0 }); porTopo[k].t++; if(abierta(r)) porTopo[k].ab++; if(r.estatus==='Resuelta') porTopo[k].res++; });
+    const maxT = Math.max(...Object.values(porTopo).map(x=>x.t));
+    const barsTopo = Object.entries(porTopo).sort((a,b)=>b[1].t-a[1].t).map(([n,x])=>
+      '<div class="hb"><span class="n">'+esc(n)+'</span><span class="t"><span style="width:'+(x.res/maxT*100)+'%;background:var(--st-res)"></span><span style="width:'+(x.ab/maxT*100)+'%;background:var(--st-proc)"></span></span><span class="v">'+x.ab+' abiertas · '+x.res+' res.</span></div>').join('');
+
+    const porFrac = {};
+    sem.forEach(r=>{ porFrac[r.fraccionamiento] = (porFrac[r.fraccionamiento]||0) + 1; });
+    const fr = Object.entries(porFrac).sort((a,b)=>b[1]-a[1]).slice(0,6);
+    const maxF = fr.length ? fr[0][1] : 1;
+    const barsFrac = fr.map(([n,v])=>'<div class="hb"><span class="n">'+esc(n)+'</span><span class="t"><span style="width:'+(v/maxF*100)+'%;background:var(--accent)"></span></span><span class="v">'+v+'</span></div>').join('');
+
+    const urb = sem.filter(r=>r.tipoProyecto==='Urbanización').length;
+    const lotes = sem.reduce((s,r)=>s + (Number(r.viviendaTrazada)||0), 0);
+    const texto = (sv ? 'En la <b>semana ' + sv.num + '</b>' : 'En total') + ' hay <b>' + c.total + '</b> solicitudes (' + urb + ' de urbanización y ' + (c.total-urb) + ' de vivienda). ' +
+      'Se resolvieron <b>' + c.res + '</b>' + (pct != null ? ', <b>' + pct + '%</b> dentro del plazo de ' + DEADLINE_DIAS + ' días' : '') + '. ' +
+      (c.venc ? '<b style="color:var(--err-tx)">' + c.venc + ' vencidas</b> siguen abiertas. ' : 'Ninguna vencida' + (sv ? ' de esta semana' : '') + '. ') +
+      (lotes ? 'Se trazaron <b>' + lotes + ' lotes</b> de vivienda.' : '');
+
+    an.innerHTML = '<div class="an-wrap"><div class="an-text">'+texto+'</div><div><div class="an-h">Estatus</div>'+stack+'</div>' +
+      '<div class="an-2"><div><div class="an-h">Carga por topógrafo</div>'+barsTopo+'</div><div><div class="an-h">Por fraccionamiento</div>'+barsFrac+'</div></div></div>';
+  }
+
+  // ── Bitácora
+  const cuenta = e => sem.filter(r=>!e || r.estatus===e).length;
+  document.getElementById('dash-seg').innerHTML = [['','Todas'],['Pendiente','Pendientes'],['En proceso','En campo'],['Resuelta','Resueltas'],['Cancelada','Canceladas']]
+    .map(([v,t])=>'<button class="'+(dashEstatus===v?'on':'')+'" onclick="dashSetEstatus(\''+v+'\')">'+t+' <em>'+cuenta(v)+'</em></button>').join('');
   const q = (document.getElementById('dash-search').value||'').toLowerCase();
-  const st = document.getElementById('dash-filter-status').value;
-  let rows = recs.filter(r=>{
-    if(st && r.estatus!==st) return false;
-    if(q && !(r.folio+r.fraccionamiento+r.calle+r.manzana).toLowerCase().includes(q)) return false;
+  const rows = sem.filter(r=>{
+    if(dashEstatus && r.estatus!==dashEstatus) return false;
+    if(q && !(r.folio+r.fraccionamiento+r.calle+r.manzana+r.solicitante+(r.topografoAsignado||'')).toLowerCase().includes(q)) return false;
     return true;
-  }).sort((a,b)=> new Date(b.fechaCreacionISO)-new Date(a.fechaCreacionISO));
+  }).sort((a,b)=> fechaRef(a) - fechaRef(b) || a.folio.localeCompare(b.folio));
+  const bit = document.getElementById('dash-bitacora');
+  if(!rows.length){ bit.innerHTML = '<div class="vacio" style="color:var(--muted)"><i class="fas fa-book" style="color:var(--muted)"></i>Sin incidencias con estos filtros.</div>'; return; }
+  bit.innerHTML = '<div class="bit-head"><span></span><span>Folio</span><span>Proyecto · ubicación</span><span class="c3">Trabajo</span><span class="c4">Solicita → atiende</span><span>Plazo</span><span>Estatus</span><span></span></div>' +
+    rows.map(r=>{
+      const pl = plazoInfo(r), fr = fechaReqDe(r);
+      return '<div class="bit-row" style="--rc:'+stc(r)+'" onclick="abrirDetalle('+idq(r.id)+')">' +
+        '<span class="rule"></span>' +
+        '<div class="c1">'+esc(r.folio)+'<small>'+(fr ? 'Req. ' + fechaCorta(fr) : 'Creada ' + fechaCorta(new Date(r.fechaCreacionISO)))+'</small></div>' +
+        '<div class="c2"><b>'+esc(r.fraccionamiento)+'</b><small>'+esc(ubicTxt(r) || '—')+'</small></div>' +
+        '<div class="c3"><i class="fas '+(r.tipoProyecto==='Vivienda'?'fa-house-chimney':'fa-road')+'"></i>'+esc(quePide(r))+'<small>'+esc(r.tipoProyecto)+'</small></div>' +
+        '<div class="c4"><i class="fas fa-user"></i>'+esc(r.solicitante)+'<small><i class="fas fa-helmet-safety"></i>'+esc(r.topografoAsignado || 'Sin asignar')+'</small></div>' +
+        '<div class="plazo '+pl.cls+'">'+pl.txt+'<small>'+pl.sub+'</small></div>' +
+        '<span class="est" style="--rc:'+stc(r)+'">'+r.estatus+'</span>' +
+        '<i class="fas fa-chevron-right chev"></i></div>';
+    }).join('');
+}
 
-  const tb = document.getElementById('dash-tbody');
-  if(!rows.length){ tb.innerHTML = '<tr class="empty-row"><td colspan="10">Sin incidencias registradas</td></tr>'; return; }
-  tb.innerHTML = rows.map(r=>{
-    const dl = deadlineInfo(r);
-    const acts = '<button class="btn btn-sm btn-sec" onclick="abrirDetalle(\''+r.id+'\')"><i class="fas fa-eye"></i> Ver</button>';
-    return '<tr><td>'+esc(r.folio)+'</td><td>'+esc(r.fraccionamiento)+'</td><td>'+esc(r.tipoProyecto)+'</td><td>'+esc(r.manzana)+'</td><td>'+esc(r.calle)+'</td><td>'+esc(r.solicitante)+'</td><td>'+fmtFecha(new Date(r.fechaCreacionISO))+'</td><td><span class="dl-badge '+dl.cls+'">'+dl.label+'</span></td><td>'+estadoBadge(r.estatus)+'</td><td><div class="actions-cell">'+acts+'</div></td></tr>';
-  }).join('');
+// ════════════ MIS INCIDENCIAS (Obra) ════════════
+let miasTab = 'activas';
+function miasSetTab(t){ miasTab = t; renderFromCache(); }
+
+function stepperHTML(r){
+  const fc = new Date(r.fechaCreacionISO);
+  if(r.estatus === 'Cancelada'){
+    return '<div class="stepper"><div class="step done"><span class="dot"><i class="fas fa-check"></i></span><b>Enviada</b><small>'+fechaCorta(fc)+'</small></div>' +
+      '<div class="step '+(r.topografoAsignado?'done':'')+'"><span class="dot"><i class="fas fa-'+(r.topografoAsignado?'check':'user')+'"></i></span><b>Asignada</b><small>'+esc(r.topografoAsignado||'—')+'</small></div>' +
+      '<div class="step x"><span class="dot"><i class="fas fa-xmark"></i></span><b>Cancelada</b><small>&nbsp;</small></div><div class="step"><span class="dot"></span><b>&nbsp;</b><small>&nbsp;</small></div></div>';
+  }
+  const nivel = r.estatus === 'Resuelta' ? 4 : r.estatus === 'En proceso' ? 3 : (r.topografoAsignado ? 2 : 1);
+  const pasos = [
+    ['Enviada', fechaCorta(fc), 'fa-paper-plane'],
+    ['Asignada', r.topografoAsignado || 'Por asignar', 'fa-user'],
+    ['En campo', r.estatus === 'En proceso' || r.estatus === 'Resuelta' ? 'Trabajando' : 'Por iniciar', 'fa-person-digging'],
+    ['Resuelta', r.fechaContestadoISO ? fechaCorta(new Date(r.fechaContestadoISO)) : '—', 'fa-flag-checkered']
+  ];
+  return '<div class="stepper">' + pasos.map((p,i)=>{
+    const n = i + 1;
+    const cls = n <= nivel ? 'done' : (n === nivel + 1 ? 'cur' : '');
+    return '<div class="step '+cls+'"><span class="dot"><i class="fas '+(n<=nivel?'fa-check':p[2])+'"></i></span><b>'+p[0]+'</b><small>'+esc(p[1])+'</small></div>';
+  }).join('') + '</div>';
+}
+function tiempoBar(r){
+  const ini = new Date(r.fechaCreacionISO), lim = new Date(r.fechaLimiteISO);
+  const fin = r.fechaContestadoISO ? new Date(r.fechaContestadoISO) : new Date();
+  const frac = Math.max(0, Math.min(1, (fin - ini) / (lim - ini || 1)));
+  const pl = plazoInfo(r);
+  return '<div class="tbar"><div class="tl"><span>Plazo de atención · '+DEADLINE_DIAS+' días</span><b style="color:'+pl.c+'">'+pl.txt+'</b></div><div class="tt"><span style="width:'+(frac*100)+'%;--tc:'+pl.c+'"></span></div></div>';
 }
 
 function renderMias(recs){
-  recs = recs.filter(r=>r.solicitante===CU.nombre).sort((a,b)=> new Date(b.fechaCreacionISO)-new Date(a.fechaCreacionISO));
-  const tb = document.getElementById('mias-tbody');
-  if(!recs.length){ tb.innerHTML = '<tr class="empty-row"><td colspan="9">Aún no has creado incidencias</td></tr>'; return; }
-  tb.innerHTML = recs.map(r=>{
-    const dl = deadlineInfo(r);
-    const editable = (r.estatus==='Pendiente' || r.estatus==='En proceso');
-    let acts = '<button class="btn btn-sm btn-sec" onclick="abrirDetalle(\''+r.id+'\')"><i class="fas fa-eye"></i> Ver</button>';
-    acts += editable
-      ? '<button class="btn btn-sm btn-sec" onclick="iniciarEdicion(\''+r.id+'\')"><i class="fas fa-pen"></i> Editar</button>'
-      : '<span style="color:var(--muted);font-size:11px">No editable</span>';
-    return '<tr><td>'+esc(r.folio)+'</td><td>'+esc(r.fraccionamiento)+'</td><td>'+esc(r.tipoProyecto)+'</td><td>'+esc(r.manzana)+'</td><td>'+esc(r.calle)+'</td><td>'+fmtFecha(new Date(r.fechaCreacionISO))+'</td><td><span class="dl-badge '+dl.cls+'">'+dl.label+'</span></td><td>'+estadoBadge(r.estatus)+'</td><td><div class="actions-cell">'+acts+'</div></td></tr>';
+  const mias = recs.filter(r=>r.solicitante===CU.nombre).sort((a,b)=> new Date(b.fechaCreacionISO)-new Date(a.fechaCreacionISO));
+  const act = mias.filter(abierta), res = mias.filter(r=>r.estatus==='Resuelta'), can = mias.filter(r=>r.estatus==='Cancelada');
+  const pv = act.filter(r=>deadlineInfo(r).diffDias <= 2).length;
+  document.getElementById('mias-resumen').innerHTML =
+    '<div class="mr" style="--rc:var(--st-proc)"><i class="fas fa-person-digging"></i><b>'+act.length+'</b>activas</div>' +
+    '<div class="mr" style="--rc:var(--st-venc)"><i class="fas fa-triangle-exclamation"></i><b>'+pv+'</b>vencidas o por vencer</div>' +
+    '<div class="mr" style="--rc:var(--st-res)"><i class="fas fa-circle-check"></i><b>'+res.length+'</b>resueltas</div>' +
+    '<div class="mr" style="--rc:var(--accent)"><i class="fas fa-stopwatch"></i><b>'+(porcentaje(res.filter(aTiempo).length, res.length) ?? '—')+(res.length?'%':'')+'</b>atendidas a tiempo</div>';
+  const tabs = [['activas','Activas',act],['resueltas','Resueltas',res],['canceladas','Canceladas',can],['todas','Todas',mias]];
+  document.getElementById('mias-tabs').innerHTML = tabs.map(t=>'<button class="'+(miasTab===t[0]?'on':'')+'" onclick="miasSetTab(\''+t[0]+'\')">'+t[1]+' <em>'+t[2].length+'</em></button>').join('');
+  const lista = (tabs.find(t=>t[0]===miasTab) || tabs[3])[2];
+  const box = document.getElementById('mias-lista');
+  if(!lista.length){ box.innerHTML = '<div class="panel"><div class="vacio" style="color:var(--muted)"><i class="fas fa-inbox" style="color:var(--muted)"></i>'+(mias.length ? 'No hay incidencias en esta pestaña.' : 'Aún no has creado incidencias.')+'</div></div>'; return; }
+  box.innerHTML = lista.map(r=>{
+    const editable = abierta(r);
+    const extra = r.estatus === 'Resuelta' && r.solucion ? '<div class="tk-sol"><b>Cómo se resolvió:</b> '+esc(r.solucion)+'</div>'
+      : r.estatus === 'Cancelada' ? '<div class="tk-sol canc"><b>Cancelada:</b> '+esc(r.motivoCancelacion || 'sin motivo registrado')+'</div>'
+      : (r.descSolicitud ? '<p class="tk-desc">'+esc(r.descSolicitud)+'</p>' : '');
+    const fr = fechaReqDe(r);
+    return '<article class="ticket" style="--rc:'+stc(r)+'">' +
+      '<div class="tk-main"><div class="tk-top"><span class="tk-folio">'+esc(r.folio)+'</span><span class="est" style="--rc:'+stc(r)+'">'+r.estatus+'</span><span class="tk-fecha">'+(fr ? '· para el '+fechaCorta(fr)+' (Sem '+semanaVidusaDe(fr).num+')' : '')+'</span></div>' +
+        '<div class="tk-proj">'+esc(r.fraccionamiento)+'<small>'+esc(r.tipoProyecto)+'</small></div>' +
+        '<div class="tk-ubic"><i class="fas fa-location-dot"></i>'+esc(ubicTxt(r) || 'Sin ubicación')+'</div>' + chipsTrabajo(r) + extra + '</div>' +
+      '<div class="tk-track">'+stepperHTML(r)+tiempoBar(r)+'</div>' +
+      '<div class="tk-actions"><button class="btn btn-sm btn-sec" onclick="abrirDetalle('+idq(r.id)+')"><i class="fas fa-eye"></i> Ver detalle</button>' +
+        (editable ? '<button class="btn btn-sm btn-sec" onclick="iniciarEdicion('+idq(r.id)+')"><i class="fas fa-pen"></i> Editar</button>' : '') + '</div>' +
+    '</article>';
   }).join('');
 }
 
-function renderCola(recs){
-  recs = recs.filter(r=>r.estatus!=='Resuelta' && r.estatus!=='Cancelada').sort((a,b)=> new Date(a.fechaLimiteISO)-new Date(b.fechaLimiteISO));
-  document.getElementById('kc-pend').textContent = recs.filter(r=>r.estatus==='Pendiente').length;
-  document.getElementById('kc-proc').textContent = recs.filter(r=>r.estatus==='En proceso').length;
-  document.getElementById('kc-venc').textContent = recs.filter(r=>deadlineInfo(r).diffDias<0).length;
+// ════════════ ASIGNADAS (Topógrafo) ════════════
+let colaScope = 'mias';
+function colaSetScope(s){ colaScope = s; renderFromCache(); }
 
-  const tb = document.getElementById('cola-tbody');
-  if(!recs.length){ tb.innerHTML = '<tr class="empty-row"><td colspan="10">No hay incidencias pendientes</td></tr>'; return; }
-  tb.innerHTML = recs.map(r=>{
-    const dl = deadlineInfo(r);
-    let acts = '<button class="btn btn-sm btn-sec" onclick="abrirDetalle(\''+r.id+'\')"><i class="fas fa-eye"></i> Ver</button>';
-    if(r.estatus==='Pendiente') acts += '<button class="btn btn-sm btn-ok" onclick="cambiarEstatus(\''+r.id+'\',\'En proceso\')"><i class="fas fa-play"></i> Iniciar</button>';
-    if(r.estatus==='En proceso') acts += '<button class="btn btn-sm btn-ok" onclick="abrirResolver(\''+r.id+'\')"><i class="fas fa-check"></i> Resolver</button>';
-    acts += '<button class="btn btn-sm btn-danger" onclick="cambiarEstatus(\''+r.id+'\',\'Cancelada\')"><i class="fas fa-ban"></i> Cancelar</button>';
-    return '<tr><td>'+esc(r.folio)+'</td><td>'+esc(r.fraccionamiento)+'</td><td>'+esc(r.tipoProyecto)+'</td><td>'+esc(r.manzana)+'</td><td>'+esc(r.calle)+'</td><td>'+esc(r.cajon)+'</td><td>'+esc(r.solicitante)+'</td><td><span class="dl-badge '+dl.cls+'">'+dl.label+'</span></td><td>'+estadoBadge(r.estatus)+'</td><td><div class="actions-cell">'+acts+'</div></td></tr>';
-  }).join('');
+function bcardHTML(r, conAcciones){
+  const pl = plazoInfo(r);
+  const urg = abierta(r) && deadlineInfo(r).diffDias <= 1;
+  let acts = '';
+  if(conAcciones){
+    if(r.estatus==='Pendiente') acts += '<button class="btn btn-sm btn-ok" onclick="cambiarEstatus('+idq(r.id)+',\'En proceso\')"><i class="fas fa-play"></i> '+(r.topografoId ? 'Iniciar' : 'Tomar')+'</button>';
+    if(r.estatus==='En proceso') acts += '<button class="btn btn-sm btn-ok" onclick="abrirResolver('+idq(r.id)+')"><i class="fas fa-flag-checkered"></i> Resolver</button>';
+    acts += '<button class="btn btn-sm btn-danger" style="flex:0 0 auto" title="Cancelar" onclick="cambiarEstatus('+idq(r.id)+',\'Cancelada\')"><i class="fas fa-ban"></i></button>';
+  }
+  return '<div class="bcard'+(urg?' urg':'')+'">' +
+    '<div class="bc-top"><span class="fo">'+esc(r.folio)+'</span>'+(r.topografoId ? '<span class="plazo '+pl.cls+'" style="font-size:11px">'+pl.txt+'</span>' : '<span class="tag-sin">SIN ASIGNAR</span>')+'</div>' +
+    '<div class="bc-body" onclick="abrirDetalle('+idq(r.id)+')"><div class="bc-proj">'+esc(r.fraccionamiento)+'</div><div class="bc-ubic">'+esc(ubicTxt(r) || '—')+'</div>' + chipsTrabajo(r) +
+      '<div class="bc-meta"><span><i class="fas fa-user"></i>'+esc(r.solicitante)+'</span><span><i class="fas fa-'+(r.tipoProyecto==='Vivienda'?'house-chimney':'road')+'"></i>'+esc(r.tipoProyecto)+'</span></div>' +
+      (r.estatus==='Resuelta' && r.solucion ? '<div class="tk-sol" style="margin-top:8px">'+esc(r.solucion)+'</div>' : '') +
+    '</div>' + (acts ? '<div class="bc-act">'+acts+'</div>' : '') + '</div>';
+}
+
+function renderCola(recs){
+  const mine = r => r.topografoId === CU.id || (!r.topografoId && abierta(r));
+  const base = colaScope === 'mias' ? recs.filter(mine) : recs;
+  const nMias = recs.filter(r=>mine(r) && abierta(r)).length, nEq = recs.filter(abierta).length;
+  document.getElementById('cola-scope').innerHTML =
+    '<button class="'+(colaScope==='mias'?'on':'')+'" onclick="colaSetScope(\'mias\')"><i class="fas fa-user"></i>Mis asignadas <em>'+nMias+'</em></button>' +
+    '<button class="'+(colaScope==='equipo'?'on':'')+'" onclick="colaSetScope(\'equipo\')"><i class="fas fa-users"></i>Todo el equipo <em>'+nEq+'</em></button>';
+  const svHoy = semanaVidusaDe(new Date());
+  const porDeadline = (a,b)=> new Date(a.fechaLimiteISO) - new Date(b.fechaLimiteISO);
+  const pend = base.filter(r=>r.estatus==='Pendiente').sort(porDeadline);
+  const proc = base.filter(r=>r.estatus==='En proceso').sort(porDeadline);
+  const res  = base.filter(r=>r.estatus==='Resuelta' && r.fechaContestadoISO && enSemanaFecha(new Date(r.fechaContestadoISO), svHoy))
+                   .sort((a,b)=> new Date(b.fechaContestadoISO) - new Date(a.fechaContestadoISO));
+  const venc = base.filter(vencida).length;
+  document.getElementById('cola-sub').textContent = (pend.length + proc.length) + ' trabajos abiertos · ' + venc + ' vencidos · ' + etiquetaSemana(svHoy);
+
+  // Para hoy: abiertas cuya fecha requerida es hoy o ya pasó, o vencidas
+  const hoy = soloDia(new Date());
+  const paraHoy = base.filter(r=>abierta(r) && ((fechaReqDe(r) && fechaReqDe(r) <= hoy) || vencida(r))).sort(porDeadline);
+  document.getElementById('cola-hoy').innerHTML = '<div class="today-strip"><div class="ts-h"><i class="fas fa-location-crosshairs"></i>Para hoy <small>'+
+    hoy.toLocaleDateString('es-MX',{weekday:'long', day:'numeric', month:'long'})+' · '+paraHoy.length+' en ruta</small></div>' +
+    (paraHoy.length ? '<div class="ts-list">' + paraHoy.map(r=>'<div class="ts-item" style="--rc:'+(vencida(r)?'var(--err-tx)':stc(r))+'" onclick="abrirDetalle('+idq(r.id)+')"><div class="a"><span>'+esc(r.folio)+'</span><span style="color:'+plazoInfo(r).c+'">'+plazoInfo(r).txt+'</span></div><div class="b">'+esc(r.fraccionamiento)+'</div><div class="c">'+esc(ubicTxt(r) || '—')+'</div></div>').join('') + '</div>'
+      : '<div style="font-size:13px;color:var(--text2)">No hay trabajos programados para hoy. Revisa la columna <b>Por iniciar</b>.</div>') + '</div>';
+
+  const col = (titulo, icon, color, lista, acciones, vacio) =>
+    '<div class="bcol" style="--rc:'+color+'"><div class="bcol-h"><b><i class="fas '+icon+'"></i>'+titulo+'</b><span>'+lista.length+'</span></div><div class="bcol-b">' +
+    (lista.length ? lista.map(r=>bcardHTML(r, acciones)).join('') : '<div class="vacio" style="color:var(--muted);padding:24px 8px">'+vacio+'</div>') + '</div></div>';
+  document.getElementById('cola-board').innerHTML =
+    col('Por iniciar', 'fa-hourglass-half', 'var(--st-pend)', pend, true, 'Nada por iniciar.') +
+    col('En campo', 'fa-person-digging', 'var(--st-proc)', proc, true, 'Nada en campo ahora.') +
+    col('Resueltas · Sem ' + svHoy.num, 'fa-flag-checkered', 'var(--st-res)', res, false, 'Aún sin resueltas esta semana.');
+}
+function enSemanaFecha(d, sv){ d = soloDia(d); return d >= sv.inicio && d <= sv.fin; }
+
+// ════════════ CALENDARIO ════════════
+let calVista = 'mes';
+let calSemana = semanaVidusaDe(new Date());
+let calSel = soloDia(new Date());
+function calSetVista(v){
+  calVista = v;
+  if(v === 'semana') calSemana = semanaVidusaDe(calSel);
+  renderFromCache();
+}
+function calMonthShift(delta){
+  if(calVista === 'semana'){ calSemana = semanaVidusaVecina(calSemana, delta); calSel = new Date(calSemana.inicio); }
+  else { calDate.setMonth(calDate.getMonth() + delta); }
+  renderFromCache();
+}
+function calIrHoy(){
+  const n = new Date();
+  calDate = new Date(n.getFullYear(), n.getMonth(), 1);
+  calSemana = semanaVidusaDe(n);
+  calSel = soloDia(n);
+  renderFromCache();
+}
+function calSetProyecto(p){ calProyecto = p; renderFromCache(); }
+function calSelDia(y,m,d){ calSel = new Date(y,m,d); renderFromCache(); }
+
+function renderCalendario(recs){
+  const grid = document.getElementById('cal-grid');
+  const titleEl = document.getElementById('cal-title');
+  const segEl = document.getElementById('cal-segmentador');
+  if(!grid || !titleEl || !segEl) return;
+
+  const proyectos = Array.from(new Set(recs.map(r=>r.fraccionamiento).filter(Boolean))).sort();
+  segEl.innerHTML = '<div class="seg-pill'+(calProyecto===''?' sel':'')+'" onclick="calSetProyecto(\'\')">Todos</div>' +
+    proyectos.map(p=>'<div class="seg-pill'+(calProyecto===p?' sel':'')+'" onclick="calSetProyecto('+idq(p)+')">'+esc(p)+'</div>').join('');
+  const lista = calProyecto ? recs.filter(r=>r.fraccionamiento===calProyecto) : recs;
+
+  const porDia = {};
+  lista.forEach(r=>{ const f = fechaReqDe(r); if(!f) return; const k = f.getFullYear()+'-'+f.getMonth()+'-'+f.getDate(); (porDia[k] = porDia[k] || []).push(r); });
+  Object.values(porDia).forEach(a=>a.sort((x,y)=>Object.keys(ST).indexOf(x.estatus)-Object.keys(ST).indexOf(y.estatus)));
+  const key = d => d.getFullYear()+'-'+d.getMonth()+'-'+d.getDate();
+  const hoy = soloDia(new Date());
+
+  document.getElementById('cal-v-mes').classList.toggle('on', calVista==='mes');
+  document.getElementById('cal-v-sem').classList.toggle('on', calVista==='semana');
+  document.getElementById('cal-mes').style.display = calVista==='mes' ? '' : 'none';
+  document.getElementById('cal-semana').style.display = calVista==='semana' ? '' : 'none';
+
+  if(calVista === 'mes'){
+    const year = calDate.getFullYear(), month = calDate.getMonth();
+    titleEl.innerHTML = calDate.toLocaleDateString('es-MX', { month:'long', year:'numeric' }).replace(/^./, c=>c.toUpperCase()) +
+      '<small>' + lista.filter(r=>{ const f = fechaReqDe(r); return f && f.getMonth()===month && f.getFullYear()===year; }).length + ' incidencias en el mes</small>';
+    const primerDia = new Date(year, month, 1);
+    const diasEnMes = new Date(year, month+1, 0).getDate();
+    let html = '';
+    for(let i=0; i<primerDia.getDay(); i++) html += '<div class="cal-cell out"></div>';
+    for(let d=1; d<=diasEnMes; d++){
+      const fecha = new Date(year, month, d);
+      const evs = porDia[key(fecha)] || [];
+      const cls = ['cal-cell'];
+      if(fecha.getDay()===0 || fecha.getDay()===6) cls.push('wknd');
+      if(+fecha === +hoy) cls.push('today');
+      if(+fecha === +calSel) cls.push('sel');
+      const hot = evs.some(vencida);
+      html += '<div class="'+cls.join(' ')+'" onclick="calSelDia('+year+','+month+','+d+')"><div class="cal-dh"><span class="cal-daynum">'+d+'</span>' +
+        (evs.length ? '<span class="cal-cnt'+(hot?' hot':'')+'">'+(hot?'<i class="fas fa-triangle-exclamation"></i> ':'')+evs.length+'</span>' : '') + '</div><div class="cal-events">' +
+        evs.slice(0,3).map(r=>'<div class="cal-ev '+({'Pendiente':'b-pendiente','En proceso':'b-proceso','Resuelta':'b-resuelta','Cancelada':'b-cancelada'}[r.estatus]||'b-pendiente')+'" title="'+esc(r.folio+' · '+r.fraccionamiento+' · '+ubicTxt(r))+'" onclick="event.stopPropagation();abrirDetalle('+idq(r.id)+')">'+esc(r.fraccionamiento)+'</div>').join('') +
+        (evs.length > 3 ? '<div class="cal-more">+'+(evs.length-3)+' más</div>' : '') + '</div></div>';
+    }
+    const resto = (7 - (primerDia.getDay() + diasEnMes) % 7) % 7;
+    for(let i=0; i<resto; i++) html += '<div class="cal-cell out"></div>';
+    grid.innerHTML = html;
+  } else {
+    const sv = calSemana;
+    titleEl.innerHTML = 'Semana ' + sv.num + ' · ' + sv.anio + '<small>' + fechaCorta(sv.inicio) + ' – ' + fechaCorta(sv.fin) + '</small>';
+    let html = '';
+    for(let d = new Date(sv.inicio); d <= sv.fin; d.setDate(d.getDate()+1)){
+      const evs = porDia[key(d)] || [];
+      const esHoy = +soloDia(d) === +hoy;
+      html += '<div class="wk-col'+(esHoy?' today':'')+'"><div class="wk-ch" style="cursor:pointer" onclick="calSelDia('+d.getFullYear()+','+d.getMonth()+','+d.getDate()+')"><div class="dn">'+d.toLocaleDateString('es-MX',{weekday:'short'})+'</div><div class="dd">'+d.getDate()+'</div></div><div class="wk-cb">' +
+        (evs.length ? evs.map(r=>'<div class="wk-card" style="--rc:'+stc(r)+'" onclick="abrirDetalle('+idq(r.id)+')"><div class="a">'+esc(r.folio)+'</div><div class="b">'+esc(r.fraccionamiento)+'</div><div class="c">'+esc(ubicTxt(r) || '—')+'</div><div class="c"><i class="fas fa-helmet-safety"></i> '+esc(r.topografoAsignado || 'Sin asignar')+'</div></div>').join('')
+          : '<div style="text-align:center;color:var(--muted);font-size:11.5px;padding:14px 0">—</div>') + '</div></div>';
+    }
+    document.getElementById('cal-wk-grid').innerHTML = html;
+  }
+
+  // Agenda del día seleccionado
+  const evsSel = porDia[key(calSel)] || [];
+  const svSel = semanaVidusaDe(calSel);
+  document.getElementById('cal-side').innerHTML =
+    '<div class="cs-h"><div class="k">Agenda del día</div><div class="d">'+calSel.toLocaleDateString('es-MX',{weekday:'long', day:'numeric', month:'short'})+'</div><div class="s">Semana Vidusa '+svSel.num+' · '+evsSel.length+' incidencia'+(evsSel.length===1?'':'s')+'</div></div>' +
+    '<div class="cs-list">' + (evsSel.length ? evsSel.map(r=>{
+      const pl = plazoInfo(r);
+      return '<div class="cs-item" style="--rc:'+stc(r)+'" onclick="abrirDetalle('+idq(r.id)+')"><div class="a"><span>'+esc(r.folio)+'</span><span class="est" style="--rc:'+stc(r)+'">'+r.estatus+'</span></div>' +
+        '<div class="b">'+esc(r.fraccionamiento)+'</div><div class="c">'+esc(ubicTxt(r) || '—')+'</div>' +
+        '<div class="c"><i class="fas fa-ruler-combined"></i> '+esc(quePide(r))+'</div>' +
+        '<div class="c"><i class="fas fa-helmet-safety"></i> '+esc(r.topografoAsignado || 'Sin asignar')+' · <span style="color:'+pl.c+'">'+pl.txt+'</span></div></div>';
+    }).join('') : '<div class="vacio" style="color:var(--muted)"><i class="fas fa-mug-hot" style="color:var(--muted)"></i>Sin trabajos este día.<br>Toca otro día del calendario.</div>') + '</div>';
 }
 
 function renderTodas(recs){
@@ -1929,66 +2610,6 @@ function parseFechaFlexible(str){
   return isNaN(d) ? null : d;
 }
 
-function calMonthShift(delta){
-  calDate.setMonth(calDate.getMonth() + delta);
-  renderFromCache();
-}
-function calIrHoy(){
-  const n = new Date();
-  calDate = new Date(n.getFullYear(), n.getMonth(), 1);
-  renderFromCache();
-}
-function calSetProyecto(p){
-  calProyecto = p;
-  renderFromCache();
-}
-
-function renderCalendario(recs){
-  const grid = document.getElementById('cal-grid');
-  const titleEl = document.getElementById('cal-title');
-  const segEl = document.getElementById('cal-segmentador');
-  if(!grid || !titleEl || !segEl) return;
-
-  // Segmentador: un pill por cada Nombre de Proyecto que tenga al menos una incidencia
-  const proyectos = Array.from(new Set(recs.map(r=>r.fraccionamiento).filter(Boolean))).sort();
-  segEl.innerHTML = '<div class="seg-pill'+(calProyecto===''?' sel':'')+'" onclick="calSetProyecto(\'\')">Todos</div>' +
-    proyectos.map(p=>'<div class="seg-pill'+(calProyecto===p?' sel':'')+'" onclick="calSetProyecto(\''+esc(p).replace(/'/g,"\\'")+'\')">'+esc(p)+'</div>').join('');
-
-  const recsFiltrados = calProyecto ? recs.filter(r=>r.fraccionamiento===calProyecto) : recs;
-
-  const year = calDate.getFullYear(), month = calDate.getMonth();
-  titleEl.textContent = calDate.toLocaleDateString('es-MX', { month:'long', year:'numeric' });
-
-  // Agrupar incidencias por día (yyyy-mm-dd) según su Fecha requerida
-  const porDia = {};
-  recsFiltrados.forEach(r=>{
-    const f = parseFechaFlexible(r.fechaRequerida);
-    if(!f) return;
-    const key = f.getFullYear()+'-'+f.getMonth()+'-'+f.getDate();
-    (porDia[key] = porDia[key] || []).push(r);
-  });
-
-  const primerDia = new Date(year, month, 1);
-  const diasEnMes = new Date(year, month+1, 0).getDate();
-  const hoy = new Date();
-  const map = { 'Pendiente':'b-pendiente','En proceso':'b-proceso','Resuelta':'b-resuelta','Cancelada':'b-cancelada' };
-
-  let html = '';
-  // celdas vacías antes del día 1 (empieza en Domingo)
-  for(let i=0; i<primerDia.getDay(); i++){
-    html += '<div class="cal-cell out"></div>';
-  }
-  for(let d=1; d<=diasEnMes; d++){
-    const key = year+'-'+month+'-'+d;
-    const evs = porDia[key] || [];
-    const esHoy = hoy.getFullYear()===year && hoy.getMonth()===month && hoy.getDate()===d;
-    html += '<div class="cal-cell'+(esHoy?' today':'')+'"><div class="cal-daynum">'+d+'</div><div class="cal-events">' +
-      evs.map(r=>'<div class="cal-ev '+(map[r.estatus]||'b-pendiente')+'" title="'+esc(r.fraccionamiento)+' — '+esc(r.calle)+'" onclick="abrirDetalle(\''+r.id+'\')">'+esc(r.folio)+' · '+esc(r.fraccionamiento)+'</div>').join('') +
-      '</div></div>';
-  }
-  grid.innerHTML = html;
-}
-
 async function eliminarRec(id){
   try {
     await apiEliminarIncidencia(id);
@@ -2008,45 +2629,54 @@ async function eliminarRec(id){
 const SIN_LOGIN = true;
 
 if(SIN_LOGIN){
-  const DEMO_KEY = 'topografia_demo_v1';
+  const DEMO_KEY = 'topografia_demo_v3';
   const DEMO_USERS = [
-    { id:'u-admin', nombre:'Administrador', correo:'admin@vidusa.com',  rol:'admin' },
-    { id:'u-obra',  nombre:'Residente Obra', correo:'obra@vidusa.com',  rol:'obra' },
-    { id:'u-topo1', nombre:'Topógrafo 1',   correo:'topo1@vidusa.com', rol:'topografo' },
-    { id:'u-topo2', nombre:'Topógrafo 2',   correo:'topo2@vidusa.com', rol:'topografo' }
+    { id:'u-admin', nombre:'Administrador',   correo:'admin@vidusa.com',  rol:'admin' },
+    { id:'u-obra',  nombre:'Marco Ibarra',    correo:'obra@vidusa.com',   rol:'obra' },
+    { id:'u-obra2', nombre:'Laura Peña',      correo:'obra2@vidusa.com',  rol:'obra' },
+    { id:'u-topo1', nombre:'Carlos Ruiz',     correo:'topo1@vidusa.com',  rol:'topografo' },
+    { id:'u-topo2', nombre:'Ana Torres',      correo:'topo2@vidusa.com',  rol:'topografo' },
+    { id:'u-topo3', nombre:'Jorge Salinas',   correo:'topo3@vidusa.com',  rol:'topografo' }
   ];
   const userById = id => DEMO_USERS.find(u=>u.id===id);
 
+  // Datos de ejemplo relativos a HOY: cre = días desde la creación,
+  // req = fecha requerida, con = fecha en que se resolvió.
   function demoSeed(){
     const hoy = new Date();
     const dias = n => { const d = new Date(hoy); d.setDate(d.getDate()+n); return d; };
-    const base = (n, extra) => Object.assign({
-      id:n, folio:'TOPO-'+String(n).padStart(4,'0'), tipo_proyecto:'Urbanización',
-      manzana:'', calle:'', cajon:'', desc_solicitud:'', desc_actividad:'', comentarios:'',
-      motivo_cancelacion:'', solicitante_id:'u-obra', topografo_id:null, estatus:'Pendiente',
-      solucion:'', calificacion:'', fecha_actividad:null, fecha_requerida:null, programado:'',
-      semana:'', vivienda_trazada:'', fecha_creacion:dias(-3).toISOString(),
-      fecha_limite:dias(4).toISOString(), fecha_contestado:null
-    }, extra);
-    return {
-      nextId: 5,
-      incidencias: [
-        base(1, { fraccionamiento:'MAGNOLIAS', manzana:'12', calle:'Av. Las Flores', cajon:'45',
-          desc_solicitud:'Trazo de guarniciones', topografo_id:'u-topo1', estatus:'En proceso',
-          fecha_requerida:dias(2).toISOString().slice(0,10), semana:'Semana 50' }),
-        base(2, { fraccionamiento:'PALMANOVA', tipo_proyecto:'Vivienda', manzana:'4', calle:'Calle Coral',
-          desc_solicitud:'Trazo de lotes para cimentación', topografo_id:'u-topo2', estatus:'Resuelta',
-          solucion:'Se trazaron 12 lotes', vivienda_trazada:'12', calificacion:'9',
-          fecha_actividad:dias(-1).toISOString().slice(0,10), fecha_contestado:dias(-1).toISOString() }),
-        base(3, { fraccionamiento:'ADARA', manzana:'7', calle:'Privada Sol', cajon:'30',
-          desc_solicitud:'Niveles de banqueta', topografo_id:'u-topo1',
-          fecha_creacion:dias(-9).toISOString(), fecha_limite:dias(-2).toISOString() }),
-        base(4, { fraccionamiento:'SOLANA', manzana:'2', calle:'Calle Luna',
-          desc_solicitud:'Replanteo de mojoneras', estatus:'Cancelada',
-          motivo_cancelacion:'Se reprogramó con otra solicitud' })
-      ],
-      movimientos: []
-    };
+    const dia = n => isoLocal(dias(n));
+    const filas = [
+      ['MAGNOLIAS','Urbanización','12','Av. Las Flores','45','Trazo de guarniciones, Niveles de banqueta','Trazo de guarniciones en ambos lados, lotes 1 al 14.','u-topo1','En proceso',-3,1],
+      ['PALMANOVA','Vivienda','4','Calle Coral','','Trazo de lotes','Trazo de lotes para cimentación de la etapa 3.','u-topo2','Resuelta',-6,-2,-2,'Se trazaron 12 lotes con estación total; se dejaron estacas y referencias.','12'],
+      ['ADARA','Urbanización','7','Privada Sol','30','Niveles de banqueta','Niveles de banqueta frente a lotes 20 al 32.','u-topo1','Pendiente',-9,-3],
+      ['SOLANA','Urbanización','2','Calle Luna','','Replanteo de mojoneras','Replanteo de mojoneras del lindero norte.',null,'Cancelada',-5,0,null,null,null,'Se reprogramó junto con la solicitud de la etapa 2.'],
+      ['PORTO BELO','Vivienda','15','Calle Marina','','Ejes de vivienda','Ejes para arranque de muros, 8 viviendas.','u-topo3','Pendiente',-1,2],
+      ['ALTAVIA','Urbanización','3','Blvd. Altavia','120','Trazo de redes','Trazo de red de drenaje sanitario, tramo PV-4 a PV-9.',null,'Pendiente',0,4,null,null,null,null,'u-obra2'],
+      ['MAGNOLIAS','Vivienda','9','Calle Jazmín','','Trazo de lotes, Ejes de vivienda','Trazo de lotes y ejes, manzana completa.','u-topo2','En proceso',-6,0],
+      ['SAN GABRIEL','Urbanización','1','Av. Principal','80','Levantamiento','Levantamiento de niveles existentes de la avenida.','u-topo3','Resuelta',-12,-8,-7,'Levantamiento entregado en archivo DWG al residente.'],
+      ['LOS LINOS','Urbanización','6','Calle Roble','','Niveles de terracería','Niveles de terracería para plataforma de la manzana 6.','u-topo1','Resuelta',-10,-5,-4,'Se dieron niveles a plataforma; quedó en +0.15 respecto a proyecto.',null,null,'u-obra2'],
+      ['PUERTA ORIENTE','Vivienda','11','Calle Cedro','','Deslinde','Deslinde de lotes 1 al 6 por reclamo de vecino.','u-topo2','Pendiente',-2,6,null,null,null,null,'u-obra2'],
+      ['AMIRA','Urbanización','5','Calle Nogal','60','Trazo de guarniciones','Trazo de guarnición rematando con calle Nogal.','u-topo3','En proceso',-4,-1],
+      ['VISTAS DEL PARQUE','Vivienda','8','Calle Pino','','Trazo de lotes','Trazo de lotes etapa 1.','u-topo1','Resuelta',-15,-11,-9,'Trazo completo de 16 lotes.','16'],
+      ['PALMANOVA','Urbanización','2','Calle Coral','35','Niveles de banqueta','Niveles de banqueta en ambos paramentos.','u-topo2','Resuelta',-3,-1,-1,'Niveles entregados, sin observaciones.'],
+      ['ADARA','Vivienda','10','Privada Luna','','Ejes de vivienda','Ejes para 6 viviendas tipo B.','u-topo3','Pendiente',-8,-2]
+    ];
+    const incidencias = filas.map((f,i)=>{
+      const [frac,tipo,mz,calle,cajon,trab,desc,topo,est,cre,req,con,sol,viv,motivo,solic] = f;
+      const fc = dias(cre); fc.setHours(9,30,0,0);
+      const fl = new Date(fc); fl.setDate(fl.getDate()+DEADLINE_DIAS);
+      const fcon = con != null ? (()=>{ const d = dias(con); d.setHours(17,0,0,0); return d.toISOString(); })() : null;
+      return {
+        id:i+1, folio:'TOPO-'+String(i+1).padStart(4,'0'), fraccionamiento:frac, tipo_proyecto:tipo,
+        manzana:mz, calle, cajon, desc_solicitud:desc, desc_actividad:trab, comentarios:'',
+        motivo_cancelacion:motivo || '', solicitante_id:solic || 'u-obra', topografo_id:topo, estatus:est,
+        solucion:sol || '', calificacion:'', fecha_actividad:con != null ? dia(con) : null, fecha_requerida:dia(req),
+        programado:'Sí', semana:'Semana ' + semanaVidusaDe(dias(req)).num, vivienda_trazada:viv || '',
+        fecha_creacion:fc.toISOString(), fecha_limite:fl.toISOString(), fecha_contestado:fcon
+      };
+    });
+    return { nextId: incidencias.length + 1, incidencias, movimientos: [] };
   }
   function demoLoad(){
     try { const s = JSON.parse(localStorage.getItem(DEMO_KEY)); if(s && s.incidencias) return s; } catch(e){}
