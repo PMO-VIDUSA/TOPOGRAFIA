@@ -1621,9 +1621,147 @@ async function eliminarRec(id){
   }
 }
 
+// ════════════════════════════════════════════════════════════════════
+// MODO SIN LOGIN (temporal) — para revisar el contenido sin Supabase.
+// Entra directo, permite cambiar de rol desde la barra superior y guarda
+// los datos de prueba en el navegador (localStorage).
+// Para volver al login real: poner SIN_LOGIN = false (o borrar este bloque).
+// ════════════════════════════════════════════════════════════════════
+const SIN_LOGIN = true;
+
+if(SIN_LOGIN){
+  const DEMO_KEY = 'topografia_demo_v1';
+  const DEMO_USERS = [
+    { id:'u-admin', nombre:'Administrador', correo:'admin@vidusa.com',  rol:'admin' },
+    { id:'u-obra',  nombre:'Residente Obra', correo:'obra@vidusa.com',  rol:'obra' },
+    { id:'u-topo1', nombre:'Topógrafo 1',   correo:'topo1@vidusa.com', rol:'topografo' },
+    { id:'u-topo2', nombre:'Topógrafo 2',   correo:'topo2@vidusa.com', rol:'topografo' }
+  ];
+  const userById = id => DEMO_USERS.find(u=>u.id===id);
+
+  function demoSeed(){
+    const hoy = new Date();
+    const dias = n => { const d = new Date(hoy); d.setDate(d.getDate()+n); return d; };
+    const base = (n, extra) => Object.assign({
+      id:n, folio:'TOPO-'+String(n).padStart(4,'0'), tipo_proyecto:'Urbanización',
+      manzana:'', calle:'', cajon:'', desc_solicitud:'', desc_actividad:'', comentarios:'',
+      motivo_cancelacion:'', solicitante_id:'u-obra', topografo_id:null, estatus:'Pendiente',
+      solucion:'', calificacion:'', fecha_actividad:null, fecha_requerida:null, programado:'',
+      semana:'', vivienda_trazada:'', fecha_creacion:dias(-3).toISOString(),
+      fecha_limite:dias(4).toISOString(), fecha_contestado:null
+    }, extra);
+    return {
+      nextId: 5,
+      incidencias: [
+        base(1, { fraccionamiento:'MAGNOLIAS', manzana:'12', calle:'Av. Las Flores', cajon:'45',
+          desc_solicitud:'Trazo de guarniciones', topografo_id:'u-topo1', estatus:'En proceso',
+          fecha_requerida:dias(2).toISOString().slice(0,10), semana:'Semana 50' }),
+        base(2, { fraccionamiento:'PALMANOVA', tipo_proyecto:'Vivienda', manzana:'4', calle:'Calle Coral',
+          desc_solicitud:'Trazo de lotes para cimentación', topografo_id:'u-topo2', estatus:'Resuelta',
+          solucion:'Se trazaron 12 lotes', vivienda_trazada:'12', calificacion:'9',
+          fecha_actividad:dias(-1).toISOString().slice(0,10), fecha_contestado:dias(-1).toISOString() }),
+        base(3, { fraccionamiento:'ADARA', manzana:'7', calle:'Privada Sol', cajon:'30',
+          desc_solicitud:'Niveles de banqueta', topografo_id:'u-topo1',
+          fecha_creacion:dias(-9).toISOString(), fecha_limite:dias(-2).toISOString() }),
+        base(4, { fraccionamiento:'SOLANA', manzana:'2', calle:'Calle Luna',
+          desc_solicitud:'Replanteo de mojoneras', estatus:'Cancelada',
+          motivo_cancelacion:'Se reprogramó con otra solicitud' })
+      ],
+      movimientos: []
+    };
+  }
+  function demoLoad(){
+    try { const s = JSON.parse(localStorage.getItem(DEMO_KEY)); if(s && s.incidencias) return s; } catch(e){}
+    const s = demoSeed(); demoSave(s); return s;
+  }
+  function demoSave(s){ try { localStorage.setItem(DEMO_KEY, JSON.stringify(s)); } catch(e){} }
+  function demoRow(o){
+    return Object.assign({}, o, {
+      solicitante: { nombre: (userById(o.solicitante_id)||{}).nombre || '' },
+      topografo:   { nombre: (userById(o.topografo_id)||{}).nombre || '' }
+    });
+  }
+  function demoUpdate(id, cambios){
+    const s = demoLoad();
+    const inc = s.incidencias.find(x=>x.id===Number(id));
+    if(!inc) throw new Error('Incidencia no encontrada');
+    Object.keys(cambios).forEach(k=>{
+      if(cambios[k] === undefined) return;
+      const antes = inc[k] == null ? '' : String(inc[k]);
+      const despues = cambios[k] == null ? '' : String(cambios[k]);
+      if(antes !== despues && k in MOVIMIENTO_LABELS){
+        const nom = v => k==='topografo_id' ? ((userById(v)||{}).nombre || v) : v;
+        s.movimientos.push({ fecha:new Date().toISOString(), folio:inc.folio, usuario_id:CU.id,
+          campo:k, valor_anterior:nom(antes), valor_nuevo:nom(despues) });
+      }
+      inc[k] = cambios[k];
+    });
+    demoSave(s);
+  }
+
+  apiCrearIncidencia = async function(vals, topografo){
+    const s = demoLoad();
+    const limite = new Date(); limite.setDate(limite.getDate() + DEADLINE_DIAS);
+    const id = s.nextId++;
+    const row = Object.assign(recToRow(vals), {
+      id, folio:'TOPO-'+String(id).padStart(4,'0'), solicitante_id:CU.id,
+      topografo_id: topografo ? topografo.id : null, estatus:'Pendiente',
+      solucion:'', fecha_creacion:new Date().toISOString(), fecha_limite:limite.toISOString(), fecha_contestado:null
+    });
+    s.incidencias.push(row); demoSave(s);
+    return apiToRec(demoRow(row));
+  };
+  apiActualizarIncidencia = async function(id, vals){ demoUpdate(id, recToRow(vals)); };
+  apiCambiarEstatus = async function(id, estatus, topografoId, solucion, fechaContestado){
+    demoUpdate(id, { estatus, topografo_id:topografoId, solucion, fecha_contestado:fechaContestado });
+  };
+  apiEliminarIncidencia = async function(id){
+    const s = demoLoad();
+    s.incidencias = s.incidencias.filter(x=>x.id!==Number(id)); demoSave(s);
+  };
+  renderAll = async function(){
+    if(!CU) return;
+    populateFraccSelects();
+    const s = demoLoad();
+    DATA_CACHE.topografos = DEMO_USERS.filter(u=>u.rol==='topografo').map(u=>({id:u.id, nombre:u.nombre}));
+    DATA_CACHE.incidencias = s.incidencias.map(demoRow).map(apiToRec);
+    DATA_CACHE.usuarios = DEMO_USERS.slice();
+    DATA_CACHE.movimientos = s.movimientos.map(m=>({
+      fechaISO:m.fecha, folio:m.folio, usuario:(userById(m.usuario_id)||{}).nombre || '',
+      campo:MOVIMIENTO_LABELS[m.campo] || m.campo, antes:m.valor_anterior, despues:m.valor_nuevo
+    }));
+    renderFromCache();
+  };
+  confirmarCambiarPassword = async function(){
+    toast('Modo sin login: el cambio de contraseña se activa al conectar Supabase.', 'er');
+    cerrarCambiarPassword();
+  };
+
+  function entrarComo(rol){
+    const u = DEMO_USERS.find(x=>x.rol===rol) || DEMO_USERS[0];
+    CU = { id:u.id, username:u.correo, nombre:u.nombre, role:u.rol };
+    editingId = null;
+    enterApp();
+  }
+
+  // Selector de rol en lugar del botón "Salir"
+  const btnSalir = document.querySelector('.btn-logout');
+  const selRol = document.createElement('select');
+  selRol.id = 'demo-rol';
+  selRol.title = 'Ver la app como…';
+  selRol.style.cssText = 'margin-left:10px;padding:6px 10px;border-radius:8px;border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.12);color:#fff;font:inherit;font-size:13px;cursor:pointer';
+  selRol.innerHTML = '<option value="admin">Ver como: Admin</option><option value="obra">Ver como: Obra</option><option value="topografo">Ver como: Topógrafo</option>';
+  selRol.querySelectorAll('option').forEach(o=>{ o.style.color = '#111'; });
+  selRol.onchange = () => entrarComo(selRol.value);
+  if(btnSalir){ btnSalir.replaceWith(selRol); }
+
+  entrarComo('admin');
+}
+
 // restaurar sesión — supabase-js ya guarda el token en localStorage solo;
 // aquí solo comprobamos si sigue viva y recargamos el perfil (nombre/rol).
 (async function(){
+  if(SIN_LOGIN) return;
   const { data } = await sb.auth.getSession();
   const session = data && data.session;
   if(!session) return;
